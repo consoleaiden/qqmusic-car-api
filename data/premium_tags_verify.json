@@ -1,0 +1,618 @@
+{
+ "generatedAt": "2026-12-30T07:55:29.193Z",
+ "api": "GetPremiumAlbumList",
+ "tags": [
+  {
+   "groupId": 6,
+   "groupName": "奖项",
+   "subs": [
+    {
+     "tagId": 11,
+     "tagName": "格莱美"
+    },
+    {
+     "tagId": 17,
+     "tagName": "Pitchfork年度专辑"
+    },
+    {
+     "tagId": 19,
+     "tagName": "滚石年度专辑"
+    },
+    {
+     "tagId": 182,
+     "tagName": "滚石500大专辑"
+    },
+    {
+     "tagId": 141,
+     "tagName": "留声机奖"
+    },
+    {
+     "tagId": 20,
+     "tagName": "NME年度专辑"
+    },
+    {
+     "tagId": 176,
+     "tagName": "台湾200佳专辑"
+    },
+    {
+     "tagId": 89,
+     "tagName": "金曲奖"
+    },
+    {
+     "tagId": 142,
+     "tagName": "BBC音乐杂志奖"
+    },
+    {
+     "tagId": 14,
+     "tagName": "全美奖"
+    },
+    {
+     "tagId": 12,
+     "tagName": "日本唱片大赏"
+    },
+    {
+     "tagId": 162,
+     "tagName": "Freshmusic奖"
+    },
+    {
+     "tagId": 113,
+     "tagName": "阿比鹿奖"
+    },
+    {
+     "tagId": 109,
+     "tagName": "金音奖"
+    },
+    {
+     "tagId": 110,
+     "tagName": "南方音乐盛典"
+    },
+    {
+     "tagId": 13,
+     "tagName": "全英奖"
+    },
+    {
+     "tagId": 106,
+     "tagName": "唱工委奖"
+    },
+    {
+     "tagId": 156,
+     "tagName": "Pitchfork 50佳电影配乐"
+    },
+    {
+     "tagId": 157,
+     "tagName": "Pitchfork 50佳电影原声"
+    },
+    {
+     "tagId": 111,
+     "tagName": "水星奖"
+    },
+    {
+     "tagId": 30,
+     "tagName": "Melon奖"
+    },
+    {
+     "tagId": 171,
+     "tagName": "QQ音乐·融合嘻哈"
+    },
+    {
+     "tagId": 154,
+     "tagName": "Pitchfork年度歌曲"
+    },
+    {
+     "tagId": 158,
+     "tagName": "滚石年度单曲"
+    },
+    {
+     "tagId": 172,
+     "tagName": "NME年度歌曲"
+    }
+   ]
+  },
+  {
+   "groupId": 53,
+   "groupName": "年代",
+   "subs": [
+    {
+     "tagId": 920,
+     "tagName": "10年代"
+    },
+    {
+     "tagId": 919,
+     "tagName": "00年代"
+    },
+    {
+     "tagId": 921,
+     "tagName": "20年代"
+    },
+    {
+     "tagId": 918,
+     "tagName": "90年代"
+    },
+    {
+     "tagId": 917,
+     "tagName": "80年代"
+    },
+    {
+     "tagId": 916,
+     "tagName": "70年代"
+    },
+    {
+     "tagId": 915,
+     "tagName": "60年代"
+    },
+    {
+     "tagId": 914,
+     "tagName": "50年代"
+    }
+   ]
+  },
+  {
+   "groupId": 10,
+   "groupName": "语种",
+   "subs": [
+    {
+     "tagId": 5,
+     "tagName": "英语"
+    },
+    {
+     "tagId": 0,
+     "tagName": "国语"
+    },
+    {
+     "tagId": 9,
+     "tagName": "纯音乐"
+    },
+    {
+     "tagId": 3,
+     "tagName": "日语"
+    },
+    {
+     "tagId": 4,
+     "tagName": "韩语"
+    },
+    {
+     "tagId": 1,
+     "tagName": "粤语"
+    },
+    {
+     "tagId": 2,
+     "tagName": "闽南语"
+    }
+   ]
+  },
+  {
+   "groupId": 1,
+   "groupName": "流派",
+   "subs": [
+    {
+     "tagId": 7,
+     "tagName": "Pop"
+    },
+    {
+     "tagId": 4,
+     "tagName": "Rock"
+    },
+    {
+     "tagId": 11,
+     "tagName": "R&B"
+    },
+    {
+     "tagId": 14,
+     "tagName": "Jazz"
+    },
+    {
+     "tagId": 3,
+     "tagName": "Rap"
+    },
+    {
+     "tagId": 2,
+     "tagName": "Electronic"
+    },
+    {
+     "tagId": 13,
+     "tagName": "Country"
+    },
+    {
+     "tagId": 8,
+     "tagName": "Folk"
+    },
+    {
+     "tagId": 170,
+     "tagName": "K-POP"
+    },
+    {
+     "tagId": 1,
+     "tagName": "EDM"
+    },
+    {
+     "tagId": 290,
+     "tagName": "Soul"
+    },
+    {
+     "tagId": 331,
+     "tagName": "Pop Rock"
+    },
+    {
+     "tagId": 323,
+     "tagName": "Electropop"
+    },
+    {
+     "tagId": 6,
+     "tagName": "Metal"
+    },
+    {
+     "tagId": 15,
+     "tagName": "New Age"
+    },
+    {
+     "tagId": 10,
+     "tagName": "Blues"
+    },
+    {
+     "tagId": 273,
+     "tagName": "Trap Rap"
+    },
+    {
+     "tagId": 275,
+     "tagName": "Pop Rap"
+    },
+    {
+     "tagId": 261,
+     "tagName": "Punk"
+    },
+    {
+     "tagId": 291,
+     "tagName": "Funk"
+    },
+    {
+     "tagId": 333,
+     "tagName": "Classical"
+    },
+    {
+     "tagId": 296,
+     "tagName": "Downtempo"
+    },
+    {
+     "tagId": 332,
+     "tagName": "国风"
+    },
+    {
+     "tagId": 12,
+     "tagName": "Reggae"
+    },
+    {
+     "tagId": 37,
+     "tagName": "中国民族音乐"
+    },
+    {
+     "tagId": 57,
+     "tagName": "World Music"
+    },
+    {
+     "tagId": 400,
+     "tagName": "通俗器乐"
+    }
+   ]
+  }
+ ],
+ "filterCases": [
+  {
+   "desc": "格莱美(奖项)",
+   "tags": [
+    "6:11"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 54362,
+     "album_mid": "002Q1XUj3HBAzw",
+     "album_name": "Fearless (Platinum Edition)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2009-01-01"
+    },
+    {
+     "album_id": 656743,
+     "album_mid": "002Kz5Jo1uzHjz",
+     "album_name": "1989 (Deluxe)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2014-10-27"
+    },
+    {
+     "album_id": 1190041,
+     "album_mid": "002rBshp4WPAut",
+     "album_name": "25",
+     "singer_name": "Adele",
+     "public_time": "2015-11-20"
+    },
+    {
+     "album_id": 1850051,
+     "album_mid": "000chBQY44HBam",
+     "album_name": "÷ (Deluxe)",
+     "singer_name": "Ed Sheeran",
+     "public_time": "2017-03-03"
+    },
+    {
+     "album_id": 13889899,
+     "album_mid": "004JYFa61vPS88",
+     "album_name": "folklore (deluxe version)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2020-07-24"
+    }
+   ]
+  },
+  {
+   "desc": "格莱美 + 00年代",
+   "tags": [
+    "6:11",
+    "53:919"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 8159,
+     "album_mid": "0048mJiu433Dm9",
+     "album_name": "The Emancipation of Mimi",
+     "singer_name": "Mariah Carey",
+     "public_time": "2005-04-12"
+    },
+    {
+     "album_id": 54362,
+     "album_mid": "002Q1XUj3HBAzw",
+     "album_name": "Fearless (Platinum Edition)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2009-01-01"
+    },
+    {
+     "album_id": 81036,
+     "album_mid": "002Pfba24Wkynl",
+     "album_name": "The Fame",
+     "singer_name": "Lady Gaga",
+     "public_time": "2008-08-19"
+    },
+    {
+     "album_id": 153868,
+     "album_mid": "0012Whht0FWbni",
+     "album_name": "Parachutes",
+     "singer_name": "Coldplay",
+     "public_time": "2000-07-10"
+    },
+    {
+     "album_id": 165868,
+     "album_mid": "000NKvAG2DIbUg",
+     "album_name": "Viva La Vida or Death and All His Friends",
+     "singer_name": "Coldplay",
+     "public_time": "2008-06-06"
+    }
+   ]
+  },
+  {
+   "desc": "10年代",
+   "tags": [
+    "53:920"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 56705,
+     "album_mid": "000bviBl4FjTpO",
+     "album_name": "跨时代",
+     "singer_name": "周杰伦",
+     "public_time": "2010-05-18"
+    },
+    {
+     "album_id": 194021,
+     "album_mid": "003Ow85E3pnoqi",
+     "album_name": "十二新作",
+     "singer_name": "周杰伦",
+     "public_time": "2012-12-28"
+    },
+    {
+     "album_id": 852856,
+     "album_mid": "001uqejs3d6EID",
+     "album_name": "哎呦，不错哦",
+     "singer_name": "周杰伦",
+     "public_time": "2014-12-26"
+    },
+    {
+     "album_id": 1458791,
+     "album_mid": "003RMaRI1iFoYd",
+     "album_name": "周杰伦的床边故事",
+     "singer_name": "周杰伦",
+     "public_time": "2016-06-24"
+    },
+    {
+     "album_id": 7064087,
+     "album_mid": "000DMpJ73yeITP",
+     "album_name": "尘",
+     "singer_name": "薛之谦",
+     "public_time": "2019-12-27"
+    }
+   ]
+  },
+  {
+   "desc": "英语",
+   "tags": [
+    "10:5"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 656743,
+     "album_mid": "002Kz5Jo1uzHjz",
+     "album_name": "1989 (Deluxe)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2014-10-27"
+    },
+    {
+     "album_id": 1277848,
+     "album_mid": "004Ws4fG3pT6eA",
+     "album_name": "Nine Track Mind",
+     "singer_name": "Charlie Puth",
+     "public_time": "2016-01-29"
+    },
+    {
+     "album_id": 2795962,
+     "album_mid": "003OK4yP2MBOip",
+     "album_name": "reputation",
+     "singer_name": "Taylor Swift",
+     "public_time": "2017-11-10"
+    },
+    {
+     "album_id": 13889899,
+     "album_mid": "004JYFa61vPS88",
+     "album_name": "folklore (deluxe version)",
+     "singer_name": "Taylor Swift",
+     "public_time": "2020-07-24"
+    },
+    {
+     "album_id": 84447142,
+     "album_mid": "003Q9it10RWLId",
+     "album_name": "KUN",
+     "singer_name": "蔡徐坤",
+     "public_time": "2026-02-06"
+    }
+   ]
+  },
+  {
+   "desc": "Pop 流派",
+   "tags": [
+    "1:7"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 8217,
+     "album_mid": "000I5jJB3blWeN",
+     "album_name": "范特西",
+     "singer_name": "周杰伦",
+     "public_time": "2001-09-14"
+    },
+    {
+     "album_id": 8220,
+     "album_mid": "000MkMni19ClKG",
+     "album_name": "叶惠美",
+     "singer_name": "周杰伦",
+     "public_time": "2003-07-31"
+    },
+    {
+     "album_id": 20612,
+     "album_mid": "003DFRzD192KKD",
+     "album_name": "七里香",
+     "singer_name": "周杰伦",
+     "public_time": "2004-08-03"
+    },
+    {
+     "album_id": 36062,
+     "album_mid": "002Neh8l0uciQZ",
+     "album_name": "魔杰座",
+     "singer_name": "周杰伦",
+     "public_time": "2008-10-15"
+    },
+    {
+     "album_id": 60671,
+     "album_mid": "0024bjiL2aocxT",
+     "album_name": "十一月的萧邦",
+     "singer_name": "周杰伦",
+     "public_time": "2005-11-01"
+    }
+   ]
+  },
+  {
+   "desc": "Pop + 90年代",
+   "tags": [
+    "1:7",
+    "53:918"
+   ],
+   "ret": 0,
+   "has_more": 1,
+   "albums": [
+    {
+     "album_id": 665,
+     "album_mid": "002PjDkE14OUkV",
+     "album_name": "I'm OK",
+     "singer_name": "陶喆",
+     "public_time": "1999-12-10"
+    },
+    {
+     "album_id": 1145,
+     "album_mid": "003j0loN16WKM8",
+     "album_name": "只爱陌生人",
+     "singer_name": "王菲",
+     "public_time": "1999-09-10"
+    },
+    {
+     "album_id": 12166,
+     "album_mid": "000RAQy44TJUWG",
+     "album_name": "新白娘子传奇 电视剧原声带",
+     "singer_name": "华语群星",
+     "public_time": "1992-11-01"
+    },
+    {
+     "album_id": 26161,
+     "album_mid": "004PS00g2zSmPk",
+     "album_name": "Dangerous",
+     "singer_name": "Michael Jackson",
+     "public_time": "1991-11-26"
+    },
+    {
+     "album_id": 104168,
+     "album_mid": "001gn7g54ZEIKb",
+     "album_name": "唱游",
+     "singer_name": "王菲",
+     "public_time": "1998-10-02"
+    }
+   ]
+  }
+ ],
+ "orderCases": [
+  {
+   "order": 0,
+   "ret": 0,
+   "albums": [
+    "Fearless (Platinum Edition)[2009-01-01]",
+    "The Fame[2008-08-19]",
+    "Viva La Vida or Death and All His Friends[2008-06-06]"
+   ]
+  },
+  {
+   "order": 1,
+   "ret": 0,
+   "albums": [
+    "Fearless (Platinum Edition)[2009-01-01]",
+    "The Fame[2008-08-19]",
+    "Parachutes[2000-07-10]"
+   ]
+  },
+  {
+   "order": 2,
+   "ret": 0,
+   "albums": [
+    "Christopher Cross[2009-12-15]",
+    "Mind Control Acoustic[2009-12-23]",
+    "Ligeti, G.: String Quartets Nos. 1 and 2 / Andante and Allegretto (Parker Quartet)[2009-12-01]"
+   ]
+  }
+ ],
+ "page1": {
+  "pageIndex": 1,
+  "ret": 0,
+  "has_more": 1,
+  "albums": [
+   "The Emancipation of Mimi",
+   "American Idiot",
+   "Parachutes"
+  ]
+ },
+ "badTag": {
+  "tags": [
+   "11"
+  ],
+  "ret": 10493448,
+  "msg": "获取至臻专辑失败"
+ }
+}

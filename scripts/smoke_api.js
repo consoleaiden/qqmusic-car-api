@@ -95,6 +95,20 @@ const OPI_GET_PARAMS = {
   'fcg_music_custom_get_singer_list.fcg': { area: -100, page_num: 1, genre: -100, index: 'hot', type: -100 },
   'fcg_music_custom_get_singer_info.fcg': { fav_state: 1, wiki: 1, page_index: 0, singer_id: 0, singer_mid: '0025NhlN2yWrP4', num_per_page: 1, order: 1 },
   'fcg_music_custom_get_singer_album.fcg': { page_index: 0, singer_id: 0, singer_mid: '0025NhlN2yWrP4', num_per_page: 50, order: 0 },
+  // 本轮补抓：MV / 收藏 / 加入歌单（写操作，需登录）
+  'fcg_music_custom_get_mv_toplist.fcg': {},
+  'fcg_music_custom_get_songlist_square.fcg': {},
+  'fcg_music_custom_get_category_page.fcg': {},
+  'fcg_music_get_scene_songlist_category.fcg': {},
+  'fcg_music_custom_get_mv_info.fcg': { format: 264, maxFileType: 50, mv_vid: 't0013t82hr3', dolby: 0 },
+  'fcg_music_custom_fav_mv.fcg': { cmd: 1, idType: 0, list: 't0013t82hr3' },
+  'fcg_music_custom_list_my_fav_mvs.fcg': { page: 0, size: 20 },
+  'fcg_music_custom_get_fav_singerlist.fcg': { page: 0, size: 20 },
+  'fcg_music_custom_fav_singer.fcg': { cmd: 1, singer_ids: '4558' },
+  'fcg_fav_album_opt.fcg': { cmd: 1, albumIds: '1853998' },
+  'fcg_music_custom_oper_song_of_mylike_songlist.fcg': { cmd: 1, song_ids: '102209103', song_mids: '', song_types: '' },
+  'fcg_music_custom_oper_song_of_songlist.fcg': { cmd: 1, song_ids: '9063002', song_mids: '', song_types: '', dissid: '2354674548' },
+  'fcg_music_custom_oper_songlist_square.fcg': { cmd: 3, dissid: '' },
 };
 
 // 开放平台 POST 接口参数模板
@@ -116,8 +130,19 @@ const OPI_POST_PARAMS = {
   GetAlgorithmPlConf: { placeholder: 'aiPlayList' },
   GetPremiumAlbumList: { pageIndex: 1, pageSize: 10, order: 1 },
   GetSquareTab: {},
-  GetSingerSecondPageTopFromOPI: { posFlag: 0 },
+  GetSingerSecondPageTopFromOPI: { posFlag: 2 },
 };
+
+// 写操作接口（会真实修改账号收藏/歌单数据）：默认跳过，避免副作用。
+// 这些接口已用最新登录态单独实测 ret=0（收藏→取消成对验证），
+// 需要实测时设置环境变量 SMOKE_WRITE=1（会真实收藏/取消收藏）。
+const WRITE_APIS = new Set([
+  'fcg_music_custom_fav_mv.fcg',
+  'fcg_music_custom_fav_singer.fcg',
+  'fcg_fav_album_opt.fcg',
+  'fcg_music_custom_oper_song_of_mylike_songlist.fcg',
+  'fcg_music_custom_oper_song_of_songlist.fcg',
+]);
 
 // ---------------------------------------------------------------
 // 动态上下文：订单、AI 会话等需要先建会话再查询的接口
@@ -213,6 +238,10 @@ function summarize(d) {
         }
         if (!p) {
           r.ok = null; r.note = '无参数模板（跳过）';
+          results.push(r); continue;
+        }
+        if (WRITE_APIS.has(cmd) && process.env.SMOKE_WRITE !== '1') {
+          r.ok = null; r.note = '写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测';
           results.push(r); continue;
         }
         if (cmd === 'fcg_music_oauth_get_accesstoken.fcg') p.qqmusic_refresh_token = process.env.CAR_REFRESH_TOKEN;

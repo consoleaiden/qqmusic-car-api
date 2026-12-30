@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T05:10:09.991Z",
+ "generatedAt": "2026-12-30T07:53:40.269Z",
  "base": "u6(default)",
- "total": 70,
- "pass": 68,
+ "total": 82,
+ "pass": 75,
  "fail": 0,
- "skip": 2,
+ "skip": 7,
  "results": [
   {
    "api": "opi:IotCommerceListSoundQualityInfos",
@@ -1272,7 +1272,7 @@
   {
    "api": "opi:fcg_music_custom_get_toplist_info.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "排行榜→榜单详情",
    "http": 200,
    "ret": 0,
    "msg": "ok",
@@ -1299,7 +1299,7 @@
   {
    "api": "opi:fcg_music_custom_get_toplist.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "排行榜",
    "http": 200,
    "ret": 0,
    "msg": "ok",
@@ -1321,7 +1321,7 @@
   {
    "api": "opi:GetAlgorithmPlConf",
    "channel": "opi-post",
-   "page": "未分类",
+   "page": "经典专区",
    "http": 200,
    "ret": 0,
    "msg": "",
@@ -1343,7 +1343,7 @@
   {
    "api": "opi:GetPremiumAlbumList",
    "channel": "opi-post",
-   "page": "未分类",
+   "page": "经典专区",
    "http": 200,
    "ret": 0,
    "msg": "",
@@ -1368,7 +1368,7 @@
   {
    "api": "opi:GetSquareTab",
    "channel": "opi-post",
-   "page": "未分类",
+   "page": "分类歌单",
    "http": 200,
    "ret": 0,
    "msg": "",
@@ -1390,7 +1390,7 @@
   {
    "api": "opi:fcg_music_custom_get_songlist_meta.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "分类歌单",
    "http": 200,
    "ret": 0,
    "msg": "success",
@@ -1413,7 +1413,7 @@
   {
    "api": "opi:GetSingerSecondPageTopFromOPI",
    "channel": "opi-post",
-   "page": "未分类",
+   "page": "歌手",
    "http": 200,
    "ret": 0,
    "msg": "",
@@ -1430,14 +1430,14 @@
    ],
    "note": "",
    "counts": {
-    "newAlbumInfo": 0,
-    "oftenListenSingerList": 7
+    "newAlbumInfo": 1,
+    "oftenListenSingerList": 8
    }
   },
   {
    "api": "opi:fcg_music_custom_get_singer_list.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "歌手",
    "http": 200,
    "ret": 0,
    "msg": "success",
@@ -1461,7 +1461,7 @@
   {
    "api": "opi:fcg_music_custom_get_singer_info.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "歌手→歌手详情",
    "http": 200,
    "ret": 0,
    "msg": "ok",
@@ -1488,7 +1488,7 @@
   {
    "api": "opi:fcg_music_custom_get_singer_album.fcg",
    "channel": "opi-get",
-   "page": "未分类",
+   "page": "歌手→专辑列表",
    "http": 200,
    "ret": 0,
    "msg": "ok",
@@ -1507,6 +1507,196 @@
    "note": "",
    "counts": {
     "album_list": 44
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_oper_song_of_mylike_songlist.fcg",
+   "channel": "opi-get",
+   "page": "播放页/歌曲列表",
+   "ok": null,
+   "note": "写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测"
+  },
+  {
+   "api": "opi:fcg_music_custom_oper_song_of_songlist.fcg",
+   "channel": "opi-get",
+   "page": "播放页→加入歌单/歌单详情",
+   "ok": null,
+   "note": "写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测"
+  },
+  {
+   "api": "opi:fcg_music_custom_get_mv_info.fcg",
+   "channel": "opi-get",
+   "page": "MV→播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "success",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "mv_list"
+   ],
+   "note": "",
+   "counts": {
+    "mv_list": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_fav_mv.fcg",
+   "channel": "opi-get",
+   "page": "MV",
+   "ok": null,
+   "note": "写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测"
+  },
+  {
+   "api": "opi:fcg_fav_album_opt.fcg",
+   "channel": "opi-get",
+   "page": "专辑",
+   "ok": null,
+   "note": "写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测"
+  },
+  {
+   "api": "opi:fcg_music_custom_get_mv_toplist.fcg",
+   "channel": "opi-get",
+   "page": "MV",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "list"
+   ],
+   "note": "",
+   "counts": {
+    "list": 60
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_list_my_fav_mvs.fcg",
+   "channel": "opi-get",
+   "page": "我的收藏→MV",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "hasmore",
+    "total",
+    "mvList"
+   ],
+   "note": "",
+   "counts": {
+    "mvList": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_fav_singerlist.fcg",
+   "channel": "opi-get",
+   "page": "我的收藏→歌手",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "singer_list",
+    "hasMore",
+    "total"
+   ],
+   "note": "",
+   "counts": {
+    "singer_list": 2
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_fav_singer.fcg",
+   "channel": "opi-get",
+   "page": "歌手",
+   "ok": null,
+   "note": "写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测"
+  },
+  {
+   "api": "opi:fcg_music_custom_get_songlist_square.fcg",
+   "channel": "opi-get",
+   "page": "分类歌单",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "data",
+    "msg",
+    "ret",
+    "sub_ret"
+   ],
+   "note": "",
+   "counts": {
+    "data": 10
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_category_page.fcg",
+   "channel": "opi-get",
+   "page": "分类歌单",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "categorys"
+   ],
+   "note": "",
+   "counts": {
+    "categorys": 3
+   }
+  },
+  {
+   "api": "opi:fcg_music_get_scene_songlist_category.fcg",
+   "channel": "opi-get",
+   "page": "分类歌单",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "group_list"
+   ],
+   "note": "",
+   "counts": {
+    "group_list": 2
    }
   }
  ]

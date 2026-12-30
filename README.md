@@ -10,15 +10,16 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 抓包请求（两轮） | `flows_car.jsonl` 1111 + `flows_car2.jsonl` 170 条 |
+| 抓包请求（两轮） | `flows_car.jsonl` 1111 + `flows_car2.jsonl` 2213 条 |
 | UI 遍历动作 | 260 条（`data/ui_actions.json`） |
-| 汇总 API | **103 个**（`data/apis.json`） |
-| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 31 / opi-post 18 / other 28 / cdn 5 |
-| 全量真打冒烟（带登录凭证） | **PASS 68 / FAIL 0 / SKIP 2 / TOTAL 70**（`data/test_report.json`） |
-| 零环境依赖（匿名）可测 | **49 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
+| 汇总 API | **116 个**（`data/apis.json`） |
+| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 43 / opi-post 18 / other 29 / cdn 5 |
+| 全量真打冒烟（带登录凭证） | **PASS 75 / FAIL 0 / SKIP 7 / TOTAL 82**（`data/test_report.json`） |
+| 零环境依赖（匿名）可测 | **54 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
 
-两条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg`（登录维护类，需 refresh_token，未提供则跳过）、
-`opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）。
+七条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg`（登录维护类，需 refresh_token，未提供则跳过）、
+`opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）、以及 5 个写操作
+（收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单）—— 冒烟默认跳过避免修改账号数据，均已用最新登录态单独实测 ret=0（收藏→取消成对验证）。
 
 ## 本地测试平台（无环境依赖，零 npm 依赖）
 
@@ -29,9 +30,9 @@ node server.js                # 默认 http://127.0.0.1:8787
 
 启动后**不需要任何环境变量**，直接打开 <http://127.0.0.1:8787>：
 
-- 左侧按 4 条通道分组列出全部 70 个接口，绿色「匿名可测」= 不登录也能取到真实数据（49 个），黄色「需登录」= 需登录态/动态上下文；
+- 左侧按 4 条通道分组列出全部 82 个接口，绿色「匿名可测」= 不登录也能取到真实数据（54 个），黄色「需登录」= 需登录态/动态上下文；
 - 点任意接口 → 右侧自动带出参数模板 → 「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
-- 「匿名自测」一键跑完 49 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
+- 「匿名自测」一键跑完 54 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
 - 提供 REST 入口，方便从命令行/脚本调用：
 
 ```bash
@@ -110,16 +111,18 @@ lib/zzc.js              zzc 签名与保序 JSON（JObj）
 scripts/build_catalog.py  抓包 JSONL → data/apis.json + data/ui_actions.json（自动脱敏）
 scripts/gen_docs.py       apis.json → docs/API.md
 scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
-data/apis.json            103 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
+data/apis.json            116 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
 data/ui_actions.json      260 条 UI 动作 → API 映射
-data/test_report.json     最后一次全量实测结果（PASS 68 / FAIL 0 / SKIP 2）
+data/test_report.json     最后一次全量实测结果（PASS 75 / FAIL 0 / SKIP 7）
 docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细）
+docs/premium_tags.md      经典专区→至臻专辑：4 组分类标签(67 项) + 按所选标签筛选专辑列表参数与实测
 samples/                  脱敏后的请求/响应样例
 ```
 
 ## 文档导航
 
 - `docs/API.md`：0 架构与请求格式 → 1 功能板块→API 对照总表 → 2~7 分通道接口明细（含参数样例、响应字段）
+- `docs/premium_tags.md`：经典专区「至臻专辑」分类标签（奖项/年代/语种/流派）与筛选入参 `tags` 的完整对照表
 - 每个接口标注来自哪个页面、哪个板块、哪个按钮（`data/ui_actions.json` 可回溯到 UI 动作）
 
 ## 已知限制

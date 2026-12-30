@@ -81,7 +81,38 @@ opi:IotCommerceQueryUnblockInfo
 opi:ListMemberGuideItems
 opi:ListPopupQueue
 opi:GetSearchEntryConf
-opi:GetSimpleTrackInfoForSdkInit""".split())
+opi:GetSimpleTrackInfoForSdkInit
+opi:fcg_music_custom_get_mv_toplist.fcg
+opi:fcg_music_custom_get_mv_info.fcg
+opi:fcg_music_custom_get_songlist_square.fcg
+opi:fcg_music_custom_get_category_page.fcg
+opi:fcg_music_get_scene_songlist_category.fcg""".split())
+
+# 抓包未直接出现（或仅探针确认），但已用最新 token 实测 ret=0 的接口，人工补录进目录
+# 字段: api, method, channel, param_names, resp_keys, ret, note
+SUPPLEMENT_APIS = [
+    ("opi:fcg_music_custom_get_mv_toplist.fcg", "GET", "opi-get",
+     ["format", "maxFileType", "mv_vid", "dolby"], ["data", "mv_list"], 0,
+     "MV 榜单（实测匿名 ret=0；无参即可拿到榜单列表）"),
+    ("opi:fcg_music_custom_list_my_fav_mvs.fcg", "GET", "opi-get",
+     ["page", "size"], ["data", "total", "mv_list"], 0,
+     "收藏的 MV 列表（需登录；实测 ret=0，返回 total/mv_list）"),
+    ("opi:fcg_music_custom_get_fav_singerlist.fcg", "GET", "opi-get",
+     ["page", "size"], ["data", "total", "singer_list"], 0,
+     "收藏(关注)的歌手列表（需登录；实测 ret=0）"),
+    ("opi:fcg_music_custom_fav_singer.fcg", "GET", "opi-get",
+     ["cmd", "singer_ids"], ["ret", "msg"], 0,
+     "关注/取消关注歌手（需登录；cmd=1 关注 / cmd=2 取消；cmd=0 报 10101）"),
+    ("opi:fcg_music_custom_get_songlist_square.fcg", "GET", "opi-get",
+     [], ["data", "diss_info", "has_more"], 0,
+     "歌单广场列表（实测匿名 ret=0）"),
+    ("opi:fcg_music_custom_get_category_page.fcg", "GET", "opi-get",
+     [], ["data", "categorys"], 0,
+     "内容分类页：儿童/听书/播客（实测匿名 ret=0）"),
+    ("opi:fcg_music_get_scene_songlist_category.fcg", "GET", "opi-get",
+     [], ["data", "group_list"], 0,
+     "场景歌单分类：心情等（实测匿名 ret=0）"),
+]
 
 
 def redact_value(key, val):
@@ -219,6 +250,30 @@ PAGE_TABLE = {
     "opi:fcg_music_custom_get_area.fcg": ["推荐/搜索", "内容专区(排行榜/分类)"],
     "opi:fcg_music_custom_get_otherplat_listeninglist.fcg": ["推荐/我的", "其他平台迁移歌单"],
     "opi:fcg_music_custom_get_therapy_list.fcg": ["推荐", "疗愈/助眠列表"],
+    # 排行榜 / 经典专区 / 分类歌单 / 歌手 / MV / 收藏写操作
+    "opi:fcg_music_custom_get_toplist.fcg": ["排行榜", "排行榜分类列表(巅峰榜/地区榜/特色榜/全球榜 共23个榜)"],
+    "opi:fcg_music_custom_get_toplist_info.fcg": ["排行榜→榜单详情", "榜单详情(热歌榜 top_id=26/飙升榜62/新歌榜27…, 含歌单与播放量)"],
+    "opi:fcg_music_custom_get_songlist_meta.fcg": ["分类歌单", "cmd=1 歌单全部分类(推荐/热门/主题/场景/心情/年代/流派/语种)；cmd=2 某分类下歌单列表(category_id)"],
+    "opi:GetSquareTab": ["分类歌单", "歌单广场顶部 Tab"],
+    "opi:fcg_music_custom_oper_songlist_square.fcg": ["我的", "歌单广场操作(cmd=3 广场列表 / cmd=1 收藏歌单 / cmd=2 取消收藏歌单)"],
+    "opi:fcg_music_custom_get_singer_list.fcg": ["歌手", "歌手分类列表(area 地区/genre 流派/index 首字母/type 类型/page_num 分页)"],
+    "opi:fcg_music_custom_get_singer_info.fcg": ["歌手→歌手详情", "歌手详情(简介/歌曲列表 songlist、song_sum、fav_state)"],
+    "opi:fcg_music_custom_get_singer_album.fcg": ["歌手→专辑列表", "歌手全部专辑(album_list/total)"],
+    "opi:GetSingerSecondPageTopFromOPI": ["歌手", "歌手二级页头部(相关歌手/新专辑)"],
+    "opi:GetPremiumAlbumList": ["经典专区", "至臻专辑分类标签(tags[4组]+albums+has_more)；传 tags=[\"分类id:子标签id\"] 按所选标签筛选专辑列表；order 0默认/1最新/2最热；pageIndex 从 0 分页"],
+    "opi:GetAlgorithmPlConf": ["经典专区", "经典推荐卡片(placeholder=aiPlayList，响应为 code 字段)"],
+    "opi:fcg_music_custom_get_songlist_square.fcg": ["分类歌单", "歌单广场列表(匿名可用)"],
+    "opi:fcg_music_custom_get_category_page.fcg": ["分类歌单", "内容分类页(儿童/听书/播客，匿名可用)"],
+    "opi:fcg_music_get_scene_songlist_category.fcg": ["分类歌单", "场景歌单分类(心情等，匿名可用)"],
+    "opi:fcg_music_custom_get_mv_toplist.fcg": ["MV", "MV 榜单列表"],
+    "opi:fcg_music_custom_get_mv_info.fcg": ["MV→播放页", "MV 详情与播放地址(mv_list: 蓝光/HQ/超清/标清 URL)"],
+    "opi:fcg_music_custom_fav_mv.fcg": ["MV", "收藏/取消收藏 MV(cmd=0 收藏 / cmd=1 取消收藏, list=vid)"],
+    "opi:fcg_music_custom_list_my_fav_mvs.fcg": ["我的收藏→MV", "收藏的 MV 列表"],
+    "opi:fcg_music_custom_get_fav_singerlist.fcg": ["我的收藏→歌手", "收藏(关注)的歌手列表"],
+    "opi:fcg_music_custom_fav_singer.fcg": ["歌手", "关注/取消关注歌手(cmd=1 关注 / cmd=2 取消, singer_ids)"],
+    "opi:fcg_fav_album_opt.fcg": ["专辑", "收藏/取消收藏专辑(cmd=1 收藏 / cmd=2 取消, albumIds)"],
+    "opi:fcg_music_custom_oper_song_of_mylike_songlist.fcg": ["播放页/歌曲列表", "收藏/取消收藏歌曲(cmd=1 收藏 / cmd=2 取消, song_ids)"],
+    "opi:fcg_music_custom_oper_song_of_songlist.fcg": ["播放页→加入歌单/歌单详情", "加入歌单/从歌单移除歌曲(cmd=1 加入 / cmd=2 移除, song_ids + dissid)"],
     "opi:fcg_music_custom_buy_record.fcg": ["我的", "购买记录"],
     "opi:fcg_music_custom_individual_radio.fcg": ["推荐", "个性电台"],
     "opi:GetAIDJSongText": ["播放页→AI 伴听", "AI DJ 歌曲解说文本"],
@@ -396,6 +451,28 @@ def main():
             return ["推荐/播放页", "广告请求"]
         return None
 
+    # 人工补录（实测可用但抓包未出现）
+    for api_key, method, channel, params, resp_keys, ret, note in SUPPLEMENT_APIS:
+        e = apis.setdefault(api_key, {
+            "api": api_key,
+            "channel": channel,
+            "host": "qplaycloud-quic.y.qq.com",
+            "module": None,
+            "method": "GET",
+            "opi_cmd": api_key.split(":", 1)[1],
+            "count": 0,
+            "quantities": {},
+            "methods": {method},
+            "samples": [],
+            "response": {"keys": resp_keys, "ret": ret},
+        })
+        e["quantities"]["query"] = [{"name": p, "sample": ""} for p in params]
+        e["samples"].append({"method": method, "param": None, "seq": None, "note": note})
+        e["verified_live"] = True
+        e["count"] = max(e.get("count", 0), 1)
+        if api_key not in order:
+            order.append(api_key)
+
     # 页面归属
     for k, e in apis.items():
         page = PAGE_TABLE.get(k) or extra_page(k)
@@ -443,7 +520,22 @@ def main():
         ("播放页 → AI 伴听(歌词解说/TTS/对话)", "opi:GetAIDJSongText、opi:GetAiDJSongTTS、opi:AIDJAiAssist、opi:PollAIDJAiAssistMessageChunk", "songId/sessionId/text/msgID", "开放平台 POST", "已实测 PASS"),
         ("搜索 → 入口/热搜/联想/结果", "opi:GetSearchEntryConf、opi:fcg_music_custom_get_hotkeylist.fcg、opi:fcg_music_custom_get_smartbox.fcg、opi:fcg_music_custom_search.fcg", "w/t(num,p,t)/mod", "开放平台 GET/POST", "已实测 PASS"),
         ("搜索 → 歌手索引", "opi:fcg_music_custom_query_singer_list.fcg", "query/page/page_size", "开放平台 GET", "已实测 PASS"),
-        ("搜索 → 排行榜/分类歌单", "opi:GetCommerceCardInfo / host:y.qq.com H5（由 web 容器渲染）", "", "", ""),
+        ("推荐 → 排行榜（分类列表）", "opi:fcg_music_custom_get_toplist.fcg", "{}", "开放平台 GET", "已实测 PASS"),
+        ("排行榜 → 榜单详情（热歌/飙升/新歌…）", "opi:fcg_music_custom_get_toplist_info.fcg", "top_id=26/62/27…&page=0&page_size=50", "开放平台 GET", "已实测 PASS"),
+        ("推荐 → 经典专区（经典推荐+至臻专辑）", "opi:GetPremiumAlbumList（标签+专辑）、opi:GetAlgorithmPlConf(placeholder=aiPlayList)", "pageIndex/pageSize/order", "开放平台 POST", "已实测 PASS"),
+        ("经典专区 → 至臻专辑 分类标签（奖项/年代/语种/流派）", "opi:GetPremiumAlbumList 返回的 tags（4 组：奖项25项/年代8项/语种7项/流派27项，格式 tagId:tagName / subTags[].tagId）", "pageIndex=0&pageSize=20&order=0", "开放平台 POST", "已实测 PASS"),
+        ("经典专区 → 至臻专辑 按所选标签筛选专辑列表", "opi:GetPremiumAlbumList 传 tags 数组，元素格式「分类id:子标签id」如 [\"6:11\"]（格莱美）/ [\"6:11\",\"53:919\"]（格莱美+00年代）/ [\"53:920\"]（10年代）", "pageIndex&pageSize&order(0默认/1最新/2最热)&tags", "开放平台 POST", "已实测 PASS"),
+        ("推荐 → 分类歌单（全部歌单分类）", "opi:fcg_music_custom_get_songlist_meta.fcg(cmd=1 全部分类 / cmd=2 分类下歌单)；opi:GetSquareTab；opi:fcg_music_custom_get_songlist_square.fcg", "category_id=100823/59…&cmd=1/2&size&page", "开放平台 GET/POST", "已实测 PASS"),
+        ("歌手 → 歌手列表/分类", "opi:fcg_music_custom_get_singer_list.fcg（area 地区/genre 流派/index 首字母/type/page_num）", "area=-100&genre=-100&index=hot&type=-100", "开放平台 GET", "已实测 PASS"),
+        ("歌手 → 歌手详情（歌曲列表）", "opi:fcg_music_custom_get_singer_info.fcg（songlist/song_sum/fav_state）、opi:GetSingerSecondPageTopFromOPI", "singer_mid=0025NhlN2yWrP4&num_per_page=100", "开放平台 GET/POST", "已实测 PASS"),
+        ("歌手 → 歌手专辑列表", "opi:fcg_music_custom_get_singer_album.fcg", "singer_mid&page_index&num_per_page", "开放平台 GET", "已实测 PASS"),
+        ("搜索 → 搜索联想", "opi:fcg_music_custom_get_smartbox.fcg", "w=周杰伦", "开放平台 GET", "已实测 PASS"),
+        ("收藏/取消收藏 歌曲", "opi:fcg_music_custom_oper_song_of_mylike_songlist.fcg", "cmd=1 收藏/2 取消&song_ids", "开放平台 GET", "已实测 PASS（需登录）"),
+        ("收藏/取消收藏 专辑", "opi:fcg_fav_album_opt.fcg", "cmd=1 收藏/2 取消&albumIds", "开放平台 GET", "已实测 PASS（需登录）"),
+        ("收藏/取消收藏 歌手（关注）", "opi:fcg_music_custom_fav_singer.fcg；列表 opi:fcg_music_custom_get_fav_singerlist.fcg", "cmd=1 关注/2 取消&singer_ids", "开放平台 GET", "已实测 PASS（需登录）"),
+        ("加入歌单/从歌单移除", "opi:fcg_music_custom_oper_song_of_songlist.fcg", "cmd=1 加入/2 移除&song_ids&dissid", "开放平台 GET", "已实测 PASS（需登录）"),
+        ("收藏/取消收藏 歌单", "opi:fcg_music_custom_oper_songlist_square.fcg", "cmd=1 收藏/2 取消&dissid；cmd=3 广场列表", "开放平台 GET", "已实测 PASS（需登录）"),
+        ("MV → 榜单/详情播放/收藏", "opi:fcg_music_custom_get_mv_toplist.fcg、opi:fcg_music_custom_get_mv_info.fcg、opi:fcg_music_custom_fav_mv.fcg（cmd=0 收藏/1 取消）、opi:fcg_music_custom_list_my_fav_mvs.fcg", "mv_vid=t0013t82hr3&format=264&maxFileType=50；list=vid", "开放平台 GET", "已实测 PASS"),
         ("设置 → 音质/音效/装扮/更新", "opi:IotCommerceListSoundQualityInfos、opi:GetPlayerStyleList、host:c6.y.qq.com/upgrade/fcgi-bin/fcg_unite_update", "", "开放平台/u6", "已实测 PASS"),
         ("全局 → 首页配置", "music.qqmusicCar.UniteConfSvr/GetUniteConfV3、GetTextConf", "{}", "车机 musics.fcg", "已实测 PASS"),
         ("全局 → 统一配置(收拾台)", "UniteConfig.UniteConfigRead/GetUniteConfig", "timestamp/ct/cv", "车机 musics.fcg", "已实测 PASS"),

@@ -7,7 +7,7 @@
    "../apk-car/flows_car.jsonl",
    "../apk-car/flows_car2.jsonl"
   ],
-  "api_count": 103
+  "api_count": 116
  },
  "apis": [
   {
@@ -17,7 +17,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 3,
+   "count": 5,
    "quantities": {
     "query": [
      {
@@ -52,7 +52,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 3,
+   "count": 5,
    "quantities": {
     "query": [
      {
@@ -80,7 +80,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 3,
+   "count": 4,
    "quantities": {
     "query": [
      {
@@ -117,7 +117,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "IotCommerceListSoundQualityInfos",
-   "count": 3,
+   "count": 4,
    "quantities": {},
    "methods": [
     "POST"
@@ -168,7 +168,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetCommerceGlobalConf",
-   "count": 3,
+   "count": 5,
    "quantities": {},
    "methods": [
     "POST"
@@ -219,7 +219,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetPlayerStyleList",
-   "count": 7,
+   "count": 13,
    "quantities": {},
    "methods": [
     "POST"
@@ -241,9 +241,8 @@
    },
    "cgi": {
     "opi_cmd": "GetPlayerStyleList",
-    "page_index": 0,
-    "type": 2,
-    "page_size": 30
+    "id": 8000001,
+    "type": 1
    },
    "comm_keys": [
     "aes_version",
@@ -282,7 +281,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_oauth_get_accesstoken.fcg",
-   "count": 3,
+   "count": 6,
    "quantities": {
     "query": [
      {
@@ -415,7 +414,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_get_cdn_config.fcg",
-   "count": 4,
+   "count": 8,
    "quantities": {
     "query": [
      {
@@ -560,7 +559,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_individual_radio.fcg",
-   "count": 3,
+   "count": 5,
    "quantities": {
     "query": [
      {
@@ -693,7 +692,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 6,
+   "count": 9,
    "quantities": {},
    "methods": [
     "POST"
@@ -714,7 +713,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 3,
+   "count": 5,
    "quantities": {},
    "methods": [
     "POST"
@@ -735,7 +734,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 59,
+   "count": 116,
    "quantities": {},
    "methods": [
     "POST"
@@ -760,7 +759,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 3,
+   "count": 5,
    "quantities": {},
    "methods": [
     "POST"
@@ -781,7 +780,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 9,
+   "count": 21,
    "quantities": {},
    "methods": [
     "POST"
@@ -806,7 +805,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 50,
+   "count": 107,
    "quantities": {
     "query": [
      {
@@ -846,7 +845,7 @@
    "response": {
     "keys": [],
     "ret": null,
-    "sample_seq": 175
+    "sample_seq": 861
    },
    "page": "静态资源",
    "feature": "封面/歌单图/音频流 CDN",
@@ -859,7 +858,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 2,
+   "count": 4,
    "quantities": {},
    "methods": [
     "POST"
@@ -902,7 +901,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 4,
+   "count": 7,
    "quantities": {
     "query": [
      {
@@ -930,7 +929,7 @@
    "response": {
     "keys": [],
     "ret": null,
-    "sample_seq": 176
+    "sample_seq": 862
    },
    "page": "静态资源",
    "feature": "封面/歌单图/音频流 CDN",
@@ -943,7 +942,7 @@
    "module": "music.qqmusicCar.HomePageSvr",
    "method": "GetNavTabConf",
    "opi_cmd": null,
-   "count": 2,
+   "count": 4,
    "quantities": {},
    "methods": [
     "POST"
@@ -958,6 +957,16 @@
      "method": "POST",
      "param": {},
      "seq": 45
+    },
+    {
+     "method": "POST",
+     "param": {},
+     "seq": 660
+    },
+    {
+     "method": "POST",
+     "param": {},
+     "seq": 714
     }
    ],
    "response": {
@@ -986,7 +995,7 @@
    "module": "music.qqmusicCar.HomePageSvr",
    "method": "GetRecmPageConfV3",
    "opi_cmd": null,
-   "count": 5,
+   "count": 9,
    "quantities": {},
    "methods": [
     "POST"
@@ -1044,7 +1053,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 604,
+   "count": 814,
    "quantities": {},
    "methods": [
     "GET"
@@ -1065,7 +1074,7 @@
    "module": "music.qqmusicCar.AdvertConfSvr",
    "method": "GetAdvertConf",
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1080,6 +1089,11 @@
      "method": "POST",
      "param": {},
      "seq": 51
+    },
+    {
+     "method": "POST",
+     "param": {},
+     "seq": 716
     }
    ],
    "response": {
@@ -1109,7 +1123,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1130,7 +1144,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 4,
+   "count": 7,
    "quantities": {
     "query": [
      {
@@ -1158,7 +1172,7 @@
    "module": "UniteConfig.UniteConfigRead",
    "method": "GetUniteConfig",
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1181,6 +1195,15 @@
       "cv": 3190002
      },
      "seq": 89
+    },
+    {
+     "method": "POST",
+     "param": {
+      "timestamp": "1798536701000",
+      "ct": 26,
+      "cv": 3190002
+     },
+     "seq": 727
     }
    ],
    "response": {
@@ -1210,7 +1233,7 @@
    "module": "music.qqmusicCar.UniteConfSvr",
    "method": "GetTextConf",
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1225,6 +1248,11 @@
      "method": "POST",
      "param": {},
      "seq": 88
+    },
+    {
+     "method": "POST",
+     "param": {},
+     "seq": 726
     }
    ],
    "response": {
@@ -1253,7 +1281,7 @@
    "module": "music.qqmusicCar.UniteConfSvr",
    "method": "GetUniteConfV3",
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1268,6 +1296,11 @@
      "method": "POST",
      "param": {},
      "seq": 87
+    },
+    {
+     "method": "POST",
+     "param": {},
+     "seq": 728
     }
    ],
    "response": {
@@ -1300,7 +1333,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 4,
+   "count": 7,
    "quantities": {},
    "methods": [
     "POST"
@@ -1325,7 +1358,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_report_iot_device_info.fcg",
-   "count": 2,
+   "count": 3,
    "quantities": {
     "query": [
      {
@@ -1389,7 +1422,7 @@
    "module": "music.qqmusicCar.UniteConfSvr",
    "method": "GetOrnamentConf",
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -1408,6 +1441,13 @@
       "type": 0
      },
      "seq": 97
+    },
+    {
+     "method": "POST",
+     "param": {
+      "type": 0
+     },
+     "seq": 733
     }
    ],
    "response": {
@@ -1436,7 +1476,7 @@
    "module": "music.qqmusicCar.MinePageSvr",
    "method": "GetMineConfV3",
    "opi_cmd": null,
-   "count": 4,
+   "count": 6,
    "quantities": {},
    "methods": [
     "POST"
@@ -1496,7 +1536,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 50,
+   "count": 56,
    "quantities": {},
    "methods": [
     "POST"
@@ -2259,7 +2299,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "GET"
@@ -2280,7 +2320,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 29,
+   "count": 74,
    "quantities": {},
    "methods": [
     "POST"
@@ -2794,7 +2834,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 50,
+   "count": 53,
    "quantities": {
     "query": [
      {
@@ -2822,7 +2862,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 27,
+   "count": 28,
    "quantities": {
     "query": [
      {
@@ -2854,7 +2894,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_search.fcg",
-   "count": 8,
+   "count": 9,
    "quantities": {
     "query": [
      {
@@ -3027,7 +3067,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetSearchEntryConf",
-   "count": 5,
+   "count": 6,
    "quantities": {},
    "methods": [
     "POST"
@@ -3086,7 +3126,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_hotkeylist.fcg",
-   "count": 5,
+   "count": 6,
    "quantities": {
     "query": [
      {
@@ -3224,7 +3264,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_rpc_green_vip_info.fcg",
-   "count": 4,
+   "count": 9,
    "quantities": {
     "query": [
      {
@@ -3433,7 +3473,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_lyric.fcg",
-   "count": 12,
+   "count": 49,
    "quantities": {
     "query": [
      {
@@ -3586,7 +3626,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_report_play_recently.fcg",
-   "count": 14,
+   "count": 56,
    "quantities": {
     "query": [
      {
@@ -3726,7 +3766,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_report_listening_music.fcg",
-   "count": 12,
+   "count": 48,
    "quantities": {
     "query": [
      {
@@ -4231,7 +4271,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_song_info_batch.fcg",
-   "count": 34,
+   "count": 66,
    "quantities": {
     "query": [
      {
@@ -4470,7 +4510,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetSimpleTrackInfoForSdkInit",
-   "count": 6,
+   "count": 10,
    "quantities": {},
    "methods": [
     "POST"
@@ -4493,10 +4533,59 @@
    "cgi": {
     "opi_cmd": "GetSimpleTrackInfoForSdkInit",
     "song_id": [
-     760535113
+     757829686,
+     755429827,
+     759574664,
+     740317597,
+     756094561,
+     758084167,
+     270384016,
+     399042346,
+     291038126,
+     711740688,
+     737108503,
+     575791995,
+     731759374,
+     205358861,
+     699891389,
+     746753771,
+     633154988,
+     632759154,
+     633654035,
+     632529087,
+     632453432,
+     633315271,
+     203820926,
+     202110714,
+     818972,
+     255627961,
+     106667380,
+     435649,
+     616957288,
+     202822721,
+     659766545,
+     702529,
+     576406107,
+     592107202,
+     201450673,
+     1114852,
+     106638230,
+     2635298,
+     437534,
+     230481558,
+     447861,
+     719498696,
+     545232374,
+     592107201,
+     1114854,
+     270384187,
+     270383995,
+     743577731,
+     270384124
     ],
     "player_status": 0,
-    "simple_mode": 1
+    "simple_mode": 1,
+    "song_token": "<REDACTED>"
    },
    "comm_keys": [
     "aes_version",
@@ -4535,7 +4624,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_album_detail.fcg",
-   "count": 44,
+   "count": 51,
    "quantities": {
     "query": [
      {
@@ -4721,7 +4810,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "ListMemberGuideItems",
-   "count": 20,
+   "count": 33,
    "quantities": {},
    "methods": [
     "POST"
@@ -4744,8 +4833,97 @@
     "opi_cmd": "ListMemberGuideItems",
     "params": [
      {
-      "itemId": "79877527",
+      "position": 1
+     },
+     {
+      "position": 2
+     },
+     {
+      "position": 3
+     },
+     {
+      "position": 4
+     },
+     {
+      "position": 5
+     },
+     {
+      "position": 6
+     },
+     {
+      "position": 7
+     },
+     {
+      "position": 8
+     },
+     {
+      "position": 9
+     },
+     {
+      "position": 10
+     },
+     {
+      "position": 11
+     },
+     {
+      "position": 12
+     },
+     {
+      "position": 13
+     },
+     {
+      "position": 15
+     },
+     {
+      "position": 17
+     },
+     {
+      "position": 19
+     },
+     {
       "position": 20
+     },
+     {
+      "position": 21
+     },
+     {
+      "position": 22
+     },
+     {
+      "position": 23
+     },
+     {
+      "position": 24
+     },
+     {
+      "position": 25
+     },
+     {
+      "position": 26
+     },
+     {
+      "position": 27
+     },
+     {
+      "position": 28
+     },
+     {
+      "position": 35
+     },
+     {
+      "position": 34
+     },
+     {
+      "position": 36
+     },
+     {
+      "position": 37
+     },
+     {
+      "position": 38
+     },
+     {
+      "position": 39
      }
     ]
    },
@@ -4928,7 +5106,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetCommerceCardInfo",
-   "count": 8,
+   "count": 12,
    "quantities": {},
    "methods": [
     "POST"
@@ -4991,7 +5169,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_songlist_detail.fcg",
-   "count": 9,
+   "count": 12,
    "quantities": {
     "query": [
      {
@@ -5161,7 +5339,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_area.fcg",
-   "count": 8,
+   "count": 12,
    "quantities": {
     "query": [
      {
@@ -5366,7 +5544,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_otherplat_listeninglist.fcg",
-   "count": 2,
+   "count": 5,
    "quantities": {
     "query": [
      {
@@ -5504,7 +5682,7 @@
    "module": null,
    "method": null,
    "opi_cmd": null,
-   "count": 1,
+   "count": 2,
    "quantities": {
     "query": [
      {
@@ -5552,7 +5730,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "ListPopupQueue",
-   "count": 1,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -5615,7 +5793,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_get_fav_album_list.fcg",
-   "count": 3,
+   "count": 10,
    "quantities": {
     "query": [
      {
@@ -5758,7 +5936,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_get_long_audio_fav_list.fcg",
-   "count": 2,
+   "count": 5,
    "quantities": {
     "query": [
      {
@@ -5900,7 +6078,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_songlist_self.fcg",
-   "count": 1,
+   "count": 3,
    "quantities": {
     "query": [
      {
@@ -6029,7 +6207,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_buy_record.fcg",
-   "count": 1,
+   "count": 3,
    "quantities": {
     "query": [
      {
@@ -6171,7 +6349,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_oper_songlist_square.fcg",
-   "count": 1,
+   "count": 4,
    "quantities": {
     "query": [
      {
@@ -6298,7 +6476,7 @@
     "sample_seq": 47
    },
    "page": "我的",
-   "feature": "歌单广场操作(cmd=3)",
+   "feature": "歌单广场操作(cmd=3 广场列表 / cmd=1 收藏歌单 / cmd=2 取消收藏歌单)",
    "anon": false
   },
   {
@@ -6367,7 +6545,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_get_ocs_config.fcg",
-   "count": 1,
+   "count": 2,
    "quantities": {
     "query": [
      {
@@ -6509,7 +6687,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_play_recently.fcg",
-   "count": 19,
+   "count": 33,
    "quantities": {
     "query": [
      {
@@ -6647,7 +6825,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_therapy_list.fcg",
-   "count": 1,
+   "count": 2,
    "quantities": {
     "query": [
      {
@@ -6777,7 +6955,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_toplist_info.fcg",
-   "count": 2,
+   "count": 8,
    "quantities": {
     "query": [
      {
@@ -6918,8 +7096,8 @@
     "ret": 0,
     "sample_seq": 186
    },
-   "page": "未分类",
-   "feature": "",
+   "page": "排行榜→榜单详情",
+   "feature": "榜单详情(热歌榜 top_id=26/飙升榜62/新歌榜27…, 含歌单与播放量)",
    "anon": true
   },
   {
@@ -6929,7 +7107,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_toplist.fcg",
-   "count": 1,
+   "count": 3,
    "quantities": {
     "query": [
      {
@@ -7047,8 +7225,8 @@
     "ret": 0,
     "sample_seq": 201
    },
-   "page": "未分类",
-   "feature": "",
+   "page": "排行榜",
+   "feature": "排行榜分类列表(巅峰榜/地区榜/特色榜/全球榜 共23个榜)",
    "anon": true
   },
   {
@@ -7058,7 +7236,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetAlgorithmPlConf",
-   "count": 1,
+   "count": 4,
    "quantities": {},
    "methods": [
     "POST"
@@ -7107,8 +7285,8 @@
     "uid",
     "user_login_type"
    ],
-   "page": "未分类",
-   "feature": "",
+   "page": "经典专区",
+   "feature": "经典推荐卡片(placeholder=aiPlayList，响应为 code 字段)",
    "anon": true
   },
   {
@@ -7118,7 +7296,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetPremiumAlbumList",
-   "count": 2,
+   "count": 5,
    "quantities": {},
    "methods": [
     "POST"
@@ -7141,7 +7319,7 @@
    },
    "cgi": {
     "opi_cmd": "GetPremiumAlbumList",
-    "pageIndex": 1,
+    "pageIndex": 0,
     "pageSize": 20,
     "order": 0
    },
@@ -7171,8 +7349,8 @@
     "uid",
     "user_login_type"
    ],
-   "page": "未分类",
-   "feature": "",
+   "page": "经典专区",
+   "feature": "至臻专辑分类标签(tags[4组]+albums+has_more)；传 tags=[\"分类id:子标签id\"] 按所选标签筛选专辑列表；order 0默认/1最新/2最热；pageIndex 从 0 分页",
    "anon": true
   },
   {
@@ -7182,7 +7360,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "GetSquareTab",
-   "count": 2,
+   "count": 3,
    "quantities": {},
    "methods": [
     "POST"
@@ -7230,8 +7408,8 @@
     "uid",
     "user_login_type"
    ],
-   "page": "未分类",
-   "feature": "",
+   "page": "分类歌单",
+   "feature": "歌单广场顶部 Tab",
    "anon": true
   },
   {
@@ -7241,7 +7419,7 @@
    "module": null,
    "method": null,
    "opi_cmd": "fcg_music_custom_get_songlist_meta.fcg",
-   "count": 4,
+   "count": 6,
    "quantities": {
     "query": [
      {
@@ -7376,8 +7554,8 @@
     "ret": 0,
     "sample_seq": 290
    },
-   "page": "未分类",
-   "feature": "",
+   "page": "分类歌单",
+   "feature": "cmd=1 歌单全部分类(推荐/热门/主题/场景/心情/年代/流派/语种)；cmd=2 某分类下歌单列表(category_id)",
    "anon": true
   },
   {
@@ -7437,8 +7615,8 @@
     "uid",
     "user_login_type"
    ],
-   "page": "未分类",
-   "feature": "",
+   "page": "歌手",
+   "feature": "歌手二级页头部(相关歌手/新专辑)",
    "anon": false
   },
   {
@@ -7587,8 +7765,8 @@
     "ret": 0,
     "sample_seq": 325
    },
-   "page": "未分类",
-   "feature": "",
+   "page": "歌手",
+   "feature": "歌手分类列表(area 地区/genre 流派/index 首字母/type 类型/page_num 分页)",
    "anon": true
   },
   {
@@ -7757,8 +7935,8 @@
     "ret": 0,
     "sample_seq": 328
    },
-   "page": "未分类",
-   "feature": "",
+   "page": "歌手→歌手详情",
+   "feature": "歌手详情(简介/歌曲列表 songlist、song_sum、fav_state)",
    "anon": true
   },
   {
@@ -7908,8 +8086,1041 @@
     "ret": 0,
     "sample_seq": 331
    },
+   "page": "歌手→专辑列表",
+   "feature": "歌手全部专辑(album_list/total)",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_oper_song_of_mylike_songlist.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": "fcg_music_custom_oper_song_of_mylike_songlist.fcg",
+   "count": 2,
+   "quantities": {
+    "query": [
+     {
+      "name": "cmd",
+      "sample": "1"
+     },
+     {
+      "name": "song_ids",
+      "sample": "334382135"
+     },
+     {
+      "name": "song_mids",
+      "sample": ""
+     },
+     {
+      "name": "song_types",
+      "sample": ""
+     },
+     {
+      "name": "opi_cmd",
+      "sample": "fcg_music_custom_oper_so…<TRUNC>"
+     },
+     {
+      "name": "qqmusic_access_token",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "aes_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "app_id",
+      "sample": "10012"
+     },
+     {
+      "name": "brand",
+      "sample": ""
+     },
+     {
+      "name": "bus_cv",
+      "sample": "3190002"
+     },
+     {
+      "name": "car_type",
+      "sample": ""
+     },
+     {
+      "name": "chid",
+      "sample": "10049404"
+     },
+     {
+      "name": "client_ip",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "ct",
+      "sample": "sdk_android"
+     },
+     {
+      "name": "cv",
+      "sample": "50362"
+     },
+     {
+      "name": "device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "login_type",
+      "sample": "5"
+     },
+     {
+      "name": "qqmusic_open_appid",
+      "sample": "10012"
+     },
+     {
+      "name": "qqmusic_open_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "opi_device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "qimei36",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "screen_id",
+      "sample": ""
+     },
+     {
+      "name": "sign_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "stream_format",
+      "sample": "1"
+     },
+     {
+      "name": "timestamp",
+      "sample": "1798608228"
+     },
+     {
+      "name": "uid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "user_login_type",
+      "sample": "6"
+     },
+     {
+      "name": "tech_version",
+      "sample": "sdk|<REDACTED>"
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "vcheck",
+     "traceId",
+     "ts",
+     "ret",
+     "sub_ret",
+     "msg"
+    ],
+    "ret": 0,
+    "sample_seq": 555
+   },
+   "page": "播放页/歌曲列表",
+   "feature": "收藏/取消收藏歌曲(cmd=1 收藏 / cmd=2 取消, song_ids)",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_oper_song_of_songlist.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": "fcg_music_custom_oper_song_of_songlist.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "cmd",
+      "sample": "1"
+     },
+     {
+      "name": "song_ids",
+      "sample": "764256"
+     },
+     {
+      "name": "dissid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "song_mids",
+      "sample": ""
+     },
+     {
+      "name": "song_types",
+      "sample": ""
+     },
+     {
+      "name": "opi_cmd",
+      "sample": "fcg_music_custom_oper_so…<TRUNC>"
+     },
+     {
+      "name": "qqmusic_access_token",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "aes_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "app_id",
+      "sample": "10012"
+     },
+     {
+      "name": "brand",
+      "sample": ""
+     },
+     {
+      "name": "bus_cv",
+      "sample": "3190002"
+     },
+     {
+      "name": "car_type",
+      "sample": ""
+     },
+     {
+      "name": "chid",
+      "sample": "10049404"
+     },
+     {
+      "name": "client_ip",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "ct",
+      "sample": "sdk_android"
+     },
+     {
+      "name": "cv",
+      "sample": "50362"
+     },
+     {
+      "name": "device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "login_type",
+      "sample": "5"
+     },
+     {
+      "name": "qqmusic_open_appid",
+      "sample": "10012"
+     },
+     {
+      "name": "qqmusic_open_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "opi_device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "qimei36",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "screen_id",
+      "sample": ""
+     },
+     {
+      "name": "sign_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "stream_format",
+      "sample": "1"
+     },
+     {
+      "name": "timestamp",
+      "sample": "1798608364"
+     },
+     {
+      "name": "uid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "user_login_type",
+      "sample": "6"
+     },
+     {
+      "name": "tech_version",
+      "sample": "sdk|<REDACTED>"
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "vcheck",
+     "traceId",
+     "ts",
+     "ret",
+     "sub_ret",
+     "msg"
+    ],
+    "ret": 0,
+    "sample_seq": 583
+   },
+   "page": "播放页→加入歌单/歌单详情",
+   "feature": "加入歌单/从歌单移除歌曲(cmd=1 加入 / cmd=2 移除, song_ids + dissid)",
+   "anon": false
+  },
+  {
+   "api": "host:fireye-1258344705.cos.accelerate.myqcloud.com/sdk_configs/8e6b82e26e/config_rule_203.json",
+   "channel": "other",
+   "host": "fireye-1258344705.cos.accelerate.myqcloud.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": null,
+   "count": 2,
+   "quantities": {},
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "MemoryPlugin",
+     "TracePlugin",
+     "ProcessExitReasonPlugin",
+     "FDPlugin",
+     "CosUploadPlugin",
+     "CommCfgPlugin",
+     "PageReportPlugin",
+     "SkyLadderPlugin",
+     "IOPlugin",
+     "DiskMonitorPlugin"
+    ],
+    "ret": null,
+    "sample_seq": 679
+   },
    "page": "未分类",
    "feature": "",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_get_mv_info.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": "fcg_music_custom_get_mv_info.fcg",
+   "count": 2,
+   "quantities": {
+    "query": [
+     {
+      "name": "format",
+      "sample": "264"
+     },
+     {
+      "name": "maxFileType",
+      "sample": "50"
+     },
+     {
+      "name": "mv_vid",
+      "sample": "t0013t82hr3"
+     },
+     {
+      "name": "dolby",
+      "sample": "0"
+     },
+     {
+      "name": "opi_cmd",
+      "sample": "fcg_music_custom_get_mv_info.fcg"
+     },
+     {
+      "name": "qqmusic_access_token",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "aes_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "app_id",
+      "sample": "10012"
+     },
+     {
+      "name": "brand",
+      "sample": ""
+     },
+     {
+      "name": "bus_cv",
+      "sample": "3190002"
+     },
+     {
+      "name": "car_type",
+      "sample": ""
+     },
+     {
+      "name": "chid",
+      "sample": "10049404"
+     },
+     {
+      "name": "client_ip",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "ct",
+      "sample": "sdk_android"
+     },
+     {
+      "name": "cv",
+      "sample": "50362"
+     },
+     {
+      "name": "device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "login_type",
+      "sample": "5"
+     },
+     {
+      "name": "qqmusic_open_appid",
+      "sample": "10012"
+     },
+     {
+      "name": "qqmusic_open_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "opi_device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "qimei36",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "screen_id",
+      "sample": ""
+     },
+     {
+      "name": "sign_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "stream_format",
+      "sample": "1"
+     },
+     {
+      "name": "timestamp",
+      "sample": "1798608874"
+     },
+     {
+      "name": "uid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "user_login_type",
+      "sample": "6"
+     },
+     {
+      "name": "tech_version",
+      "sample": "sdk|<REDACTED>"
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "vcheck",
+     "traceId",
+     "ts",
+     "ret",
+     "sub_ret",
+     "msg",
+     "mv_list"
+    ],
+    "ret": 0,
+    "sample_seq": 766
+   },
+   "page": "MV→播放页",
+   "feature": "MV 详情与播放地址(mv_list: 蓝光/HQ/超清/标清 URL)",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_fav_mv.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": "fcg_music_custom_fav_mv.fcg",
+   "count": 2,
+   "quantities": {
+    "query": [
+     {
+      "name": "cmd",
+      "sample": "0"
+     },
+     {
+      "name": "idType",
+      "sample": "0"
+     },
+     {
+      "name": "list",
+      "sample": "t0013t82hr3"
+     },
+     {
+      "name": "opi_cmd",
+      "sample": "fcg_music_custom_fav_mv.fcg"
+     },
+     {
+      "name": "qqmusic_access_token",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "aes_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "app_id",
+      "sample": "10012"
+     },
+     {
+      "name": "brand",
+      "sample": ""
+     },
+     {
+      "name": "bus_cv",
+      "sample": "3190002"
+     },
+     {
+      "name": "car_type",
+      "sample": ""
+     },
+     {
+      "name": "chid",
+      "sample": "10049404"
+     },
+     {
+      "name": "client_ip",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "ct",
+      "sample": "sdk_android"
+     },
+     {
+      "name": "cv",
+      "sample": "50362"
+     },
+     {
+      "name": "device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "login_type",
+      "sample": "5"
+     },
+     {
+      "name": "qqmusic_open_appid",
+      "sample": "10012"
+     },
+     {
+      "name": "qqmusic_open_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "opi_device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "qimei36",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "screen_id",
+      "sample": ""
+     },
+     {
+      "name": "sign_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "stream_format",
+      "sample": "1"
+     },
+     {
+      "name": "timestamp",
+      "sample": "1798609057"
+     },
+     {
+      "name": "uid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "user_login_type",
+      "sample": "6"
+     },
+     {
+      "name": "tech_version",
+      "sample": "sdk|<REDACTED>"
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "vcheck",
+     "traceId",
+     "ts",
+     "ret",
+     "sub_ret",
+     "msg"
+    ],
+    "ret": 0,
+    "sample_seq": 769
+   },
+   "page": "MV",
+   "feature": "收藏/取消收藏 MV(cmd=0 收藏 / cmd=1 取消收藏, list=vid)",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_fav_album_opt.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": null,
+   "opi_cmd": "fcg_fav_album_opt.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "albumIds",
+      "sample": "1853998"
+     },
+     {
+      "name": "cmd",
+      "sample": "2"
+     },
+     {
+      "name": "opi_cmd",
+      "sample": "fcg_fav_album_opt.fcg"
+     },
+     {
+      "name": "qqmusic_access_token",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "aes_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "app_id",
+      "sample": "10012"
+     },
+     {
+      "name": "brand",
+      "sample": ""
+     },
+     {
+      "name": "bus_cv",
+      "sample": "3190002"
+     },
+     {
+      "name": "car_type",
+      "sample": ""
+     },
+     {
+      "name": "chid",
+      "sample": "10049404"
+     },
+     {
+      "name": "client_ip",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "ct",
+      "sample": "sdk_android"
+     },
+     {
+      "name": "cv",
+      "sample": "50362"
+     },
+     {
+      "name": "device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "login_type",
+      "sample": "5"
+     },
+     {
+      "name": "qqmusic_open_appid",
+      "sample": "10012"
+     },
+     {
+      "name": "qqmusic_open_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "opi_device_id",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "qimei36",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "screen_id",
+      "sample": ""
+     },
+     {
+      "name": "sign_version",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "stream_format",
+      "sample": "1"
+     },
+     {
+      "name": "timestamp",
+      "sample": "1798612057"
+     },
+     {
+      "name": "uid",
+      "sample": "<REDACTED>"
+     },
+     {
+      "name": "user_login_type",
+      "sample": "6"
+     },
+     {
+      "name": "tech_version",
+      "sample": "sdk|<REDACTED>"
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [],
+   "response": {
+    "keys": [
+     "vcheck",
+     "traceId",
+     "ts",
+     "failedAlbumIds",
+     "failedAlbumMids",
+     "msg",
+     "ret",
+     "sub_ret"
+    ],
+    "ret": 0,
+    "sample_seq": 855
+   },
+   "page": "专辑",
+   "feature": "收藏/取消收藏专辑(cmd=1 收藏 / cmd=2 取消, albumIds)",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_get_mv_toplist.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_get_mv_toplist.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "format",
+      "sample": ""
+     },
+     {
+      "name": "maxFileType",
+      "sample": ""
+     },
+     {
+      "name": "mv_vid",
+      "sample": ""
+     },
+     {
+      "name": "dolby",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "MV 榜单（实测匿名 ret=0；无参即可拿到榜单列表）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "mv_list"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "MV",
+   "feature": "MV 榜单列表",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_list_my_fav_mvs.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_list_my_fav_mvs.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "page",
+      "sample": ""
+     },
+     {
+      "name": "size",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "收藏的 MV 列表（需登录；实测 ret=0，返回 total/mv_list）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "total",
+     "mv_list"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "我的收藏→MV",
+   "feature": "收藏的 MV 列表",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_get_fav_singerlist.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_get_fav_singerlist.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "page",
+      "sample": ""
+     },
+     {
+      "name": "size",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "收藏(关注)的歌手列表（需登录；实测 ret=0）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "total",
+     "singer_list"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "我的收藏→歌手",
+   "feature": "收藏(关注)的歌手列表",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_fav_singer.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_fav_singer.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "cmd",
+      "sample": ""
+     },
+     {
+      "name": "singer_ids",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "关注/取消关注歌手（需登录；cmd=1 关注 / cmd=2 取消；cmd=0 报 10101）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "ret",
+     "msg"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "歌手",
+   "feature": "关注/取消关注歌手(cmd=1 关注 / cmd=2 取消, singer_ids)",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_custom_get_songlist_square.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_get_songlist_square.fcg",
+   "count": 1,
+   "quantities": {
+    "query": []
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "歌单广场列表（实测匿名 ret=0）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "diss_info",
+     "has_more"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "分类歌单",
+   "feature": "歌单广场列表(匿名可用)",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_get_category_page.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_get_category_page.fcg",
+   "count": 1,
+   "quantities": {
+    "query": []
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "内容分类页：儿童/听书/播客（实测匿名 ret=0）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "categorys"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "分类歌单",
+   "feature": "内容分类页(儿童/听书/播客，匿名可用)",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_get_scene_songlist_category.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_get_scene_songlist_category.fcg",
+   "count": 1,
+   "quantities": {
+    "query": []
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "场景歌单分类：心情等（实测匿名 ret=0）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "data",
+     "group_list"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "分类歌单",
+   "feature": "场景歌单分类(心情等，匿名可用)",
    "anon": true
   }
  ],
@@ -8097,11 +9308,116 @@
    "note": "已实测 PASS"
   },
   {
-   "feature": "搜索 → 排行榜/分类歌单",
-   "api": "opi:GetCommerceCardInfo / host:y.qq.com H5（由 web 容器渲染）",
-   "param": "",
-   "channel": "",
-   "note": ""
+   "feature": "推荐 → 排行榜（分类列表）",
+   "api": "opi:fcg_music_custom_get_toplist.fcg",
+   "param": "{}",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "排行榜 → 榜单详情（热歌/飙升/新歌…）",
+   "api": "opi:fcg_music_custom_get_toplist_info.fcg",
+   "param": "top_id=26/62/27…&page=0&page_size=50",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "推荐 → 经典专区（经典推荐+至臻专辑）",
+   "api": "opi:GetPremiumAlbumList（标签+专辑）、opi:GetAlgorithmPlConf(placeholder=aiPlayList)",
+   "param": "pageIndex/pageSize/order",
+   "channel": "开放平台 POST",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "经典专区 → 至臻专辑 分类标签（奖项/年代/语种/流派）",
+   "api": "opi:GetPremiumAlbumList 返回的 tags（4 组：奖项25项/年代8项/语种7项/流派27项，格式 tagId:tagName / subTags[].tagId）",
+   "param": "pageIndex=0&pageSize=20&order=0",
+   "channel": "开放平台 POST",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "经典专区 → 至臻专辑 按所选标签筛选专辑列表",
+   "api": "opi:GetPremiumAlbumList 传 tags 数组，元素格式「分类id:子标签id」如 [\"6:11\"]（格莱美）/ [\"6:11\",\"53:919\"]（格莱美+00年代）/ [\"53:920\"]（10年代）",
+   "param": "pageIndex&pageSize&order(0默认/1最新/2最热)&tags",
+   "channel": "开放平台 POST",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "推荐 → 分类歌单（全部歌单分类）",
+   "api": "opi:fcg_music_custom_get_songlist_meta.fcg(cmd=1 全部分类 / cmd=2 分类下歌单)；opi:GetSquareTab；opi:fcg_music_custom_get_songlist_square.fcg",
+   "param": "category_id=100823/59…&cmd=1/2&size&page",
+   "channel": "开放平台 GET/POST",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "歌手 → 歌手列表/分类",
+   "api": "opi:fcg_music_custom_get_singer_list.fcg（area 地区/genre 流派/index 首字母/type/page_num）",
+   "param": "area=-100&genre=-100&index=hot&type=-100",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "歌手 → 歌手详情（歌曲列表）",
+   "api": "opi:fcg_music_custom_get_singer_info.fcg（songlist/song_sum/fav_state）、opi:GetSingerSecondPageTopFromOPI",
+   "param": "singer_mid=0025NhlN2yWrP4&num_per_page=100",
+   "channel": "开放平台 GET/POST",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "歌手 → 歌手专辑列表",
+   "api": "opi:fcg_music_custom_get_singer_album.fcg",
+   "param": "singer_mid&page_index&num_per_page",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "搜索 → 搜索联想",
+   "api": "opi:fcg_music_custom_get_smartbox.fcg",
+   "param": "w=周杰伦",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
+  },
+  {
+   "feature": "收藏/取消收藏 歌曲",
+   "api": "opi:fcg_music_custom_oper_song_of_mylike_songlist.fcg",
+   "param": "cmd=1 收藏/2 取消&song_ids",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS（需登录）"
+  },
+  {
+   "feature": "收藏/取消收藏 专辑",
+   "api": "opi:fcg_fav_album_opt.fcg",
+   "param": "cmd=1 收藏/2 取消&albumIds",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS（需登录）"
+  },
+  {
+   "feature": "收藏/取消收藏 歌手（关注）",
+   "api": "opi:fcg_music_custom_fav_singer.fcg；列表 opi:fcg_music_custom_get_fav_singerlist.fcg",
+   "param": "cmd=1 关注/2 取消&singer_ids",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS（需登录）"
+  },
+  {
+   "feature": "加入歌单/从歌单移除",
+   "api": "opi:fcg_music_custom_oper_song_of_songlist.fcg",
+   "param": "cmd=1 加入/2 移除&song_ids&dissid",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS（需登录）"
+  },
+  {
+   "feature": "收藏/取消收藏 歌单",
+   "api": "opi:fcg_music_custom_oper_songlist_square.fcg",
+   "param": "cmd=1 收藏/2 取消&dissid；cmd=3 广场列表",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS（需登录）"
+  },
+  {
+   "feature": "MV → 榜单/详情播放/收藏",
+   "api": "opi:fcg_music_custom_get_mv_toplist.fcg、opi:fcg_music_custom_get_mv_info.fcg、opi:fcg_music_custom_fav_mv.fcg（cmd=0 收藏/1 取消）、opi:fcg_music_custom_list_my_fav_mvs.fcg",
+   "param": "mv_vid=t0013t82hr3&format=264&maxFileType=50；list=vid",
+   "channel": "开放平台 GET",
+   "note": "已实测 PASS"
   },
   {
    "feature": "设置 → 音质/音效/装扮/更新",
