@@ -31,7 +31,9 @@ node server.js                # 默认 http://127.0.0.1:8787
 启动后**不需要任何环境变量**，直接打开 <http://127.0.0.1:8787>：
 
 - 左侧按 4 条通道分组列出全部 82 个接口，绿色「匿名可测」= 不登录也能取到真实数据（54 个），黄色「需登录」= 需登录态/动态上下文；
-- 点任意接口 → 右侧自动带出参数模板 → 「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
+- 点任意接口 → 右侧显示 **功能描述 + 注意事项 + 参数说明表**（参数名 / 类型 / 必填 / 默认值 / 说明·枚举 / 操作），
+  默认模板参数已预填进参数 JSON；仅文档记录的可选参数（如 `tags`、`exclude_types`）显示绿色「+ 加入」按钮，点击即可加入请求；
+  随后「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
 - 「匿名自测」一键跑完 54 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
 - 提供 REST 入口，方便从命令行/脚本调用：
 
@@ -107,14 +109,17 @@ server.js               本地测试平台（REST + 静态页，零 npm 依赖�
 public/index.html       测试平台前端（接口列表 / 发送请求 / 数据浏览 / 自测结果）
 lib/car.js              三条通道：carCgi / h5Cgi / openApi + opiSign + 便捷封装
 lib/templates.js        测试平台内置参数模板（含 anon 匿名可用标记）
+lib/param_docs.js       82 个接口的功能描述 + 参数文档（类型/必填/默认值/枚举/说明，共 199 个参数）
 lib/zzc.js              zzc 签名与保序 JSON（JObj）
 scripts/build_catalog.py  抓包 JSONL → data/apis.json + data/ui_actions.json（自动脱敏）
-scripts/gen_docs.py       apis.json → docs/API.md
+scripts/gen_param_docs.js  param_docs.js + templates.js + apis.json → data/param_docs.json
+scripts/gen_docs.py       apis.json + param_docs.json → docs/API.md
 scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
 data/apis.json            116 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
+data/param_docs.json      82 个接口的功能描述与参数说明（测试台与 API.md 共用）
 data/ui_actions.json      260 条 UI 动作 → API 映射
 data/test_report.json     最后一次全量实测结果（PASS 75 / FAIL 0 / SKIP 7）
-docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细）
+docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细；每个接口含功能详述与参数表）
 docs/premium_tags.md      经典专区→至臻专辑：4 组分类标签(67 项) + 按所选标签筛选专辑列表参数与实测
 samples/                  脱敏后的请求/响应样例
 ```

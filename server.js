@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { carCgi, h5Cgi, openApi } = require('./lib/car');
 const T = require('./lib/templates');
+const PD = require('./lib/param_docs');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -20,6 +21,30 @@ const argv = process.argv.slice(2);
 const arg = (name, dflt) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] ? argv[i + 1] : dflt; };
 const PORT = parseInt(arg('port', process.env.PORT || '8787'), 10);
 const HOST = arg('host', '127.0.0.1');
+
+// ───────────── 参数规格：模板默认值 + param_docs 说明 ─────────────
+function typeOf(v) {
+  if (Array.isArray(v)) return 'array';
+  if (typeof v === 'number') return 'int';
+  if (typeof v === 'boolean') return 'bool';
+  if (v && typeof v === 'object') return 'object';
+  return 'string';
+}
+function paramSpec(id, t) {
+  const doc = (PD[id] && PD[id].params) || {};
+  const def = t.param || {};
+  const out = [];
+  for (const k of Object.keys(def)) {
+    const d = doc[k] || {};
+    out.push({ name: k, type: d.t || typeOf(def[k]), def: def[k], req: !!d.req, en: d.en || '', desc: d.d || '' });
+  }
+  for (const k of Object.keys(doc)) {
+    if (Object.prototype.hasOwnProperty.call(def, k)) continue;
+    const d = doc[k] || {};
+    out.push({ name: k, type: d.t || 'string', def: null, req: !!d.req, en: d.en || '', desc: d.d || '', optional: true });
+  }
+  return out;
+}
 
 // ───────────── 接口索引：把 apis.json 与内置模板合并 ─────────────
 function buildIndex() {
@@ -33,6 +58,9 @@ function buildIndex() {
       id, channel: a.channel, page: a.page || '', title: t.title,
       module: a.module || null, method: a.method || null, opi_cmd: a.opi_cmd || null,
       anon: !!t.anon, param: t.param || {},
+      desc: (PD[id] && PD[id].desc) || '',
+      note: (PD[id] && PD[id].note) || t.note || '',
+      params: paramSpec(id, t),
     });
   }
   // 目录里有、模板里没的（理论上没有）也列出来，标为不可匿名
@@ -41,6 +69,7 @@ function buildIndex() {
     if (!T[a.api]) items.push({
       id: a.api, channel: a.channel, page: a.page || '', title: '', module: a.module || null,
       method: a.method || null, opi_cmd: a.opi_cmd || null, anon: false, param: {},
+      desc: (PD[a.api] && PD[a.api].desc) || '', note: '', params: [],
     });
   }
   return items;

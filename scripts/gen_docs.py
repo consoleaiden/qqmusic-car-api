@@ -8,6 +8,13 @@ from collections import OrderedDict
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 doc = json.load(open(os.path.join(BASE, "data", "apis.json"), encoding="utf-8"))
 
+# 参数元数据（由 scripts/gen_param_docs.js 生成；没有则跳过参数说明表）
+PD_PATH = os.path.join(BASE, "data", "param_docs.json")
+PD = {}
+if os.path.exists(PD_PATH):
+    for it in json.load(open(PD_PATH, encoding="utf-8")).get("apis", []):
+        PD[it["id"]] = it
+
 GROUPS = [
     ("车机 musics.fcg 专属模块（car.y.qq.com → 可经 u6 cgiKey+zzc 调用）", lambda e: e["channel"] == "car-cgi"),
     ("u6 商业/VIP 模块（原版 car.y.qq.com 之外另有 u6 通道）", lambda e: e["channel"] == "u6-musics"),
@@ -100,6 +107,28 @@ for title, pred in GROUPS:
             A(f"- module：`{e['module']}`　method：`{e['method']}`")
         if e.get("opi_cmd"):
             A(f"- opi_cmd：`{e['opi_cmd']}`")
+        pd = PD.get(e["api"])
+        if pd:
+            A("")
+            A(f"> **功能详述**：{pd.get('desc','')}")
+            if pd.get("note"):
+                A(f"> 提示：{pd.get('note')}")
+            A("")
+            ps = pd.get("params") or []
+            if ps:
+                A("| 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |")
+                A("| --- | --- | --- | --- | --- |")
+                for pp in ps:
+                    dv = pp.get("def")
+                    if pp.get("optional") or dv is None:
+                        dvs = "可选，不传"
+                    else:
+                        dvs = json.dumps(dv, ensure_ascii=False)
+                    if len(dvs) > 60:
+                        dvs = dvs[:57] + "…"
+                    en = f"<br>枚举：{pp.get('en')}" if pp.get("en") else ""
+                    A(f"| `{pp['name']}` | {pp.get('type','string')} | {'是' if pp.get('req') else '否'} | `{dvs}` | {pp.get('desc','')}{en} |")
+                A("")
         if e.get("samples"):
             A("- 请求参数样例（已脱敏）：")
             A("  ```json")
