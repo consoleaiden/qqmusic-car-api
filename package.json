@@ -1,0 +1,17 @@
+{
+  "name": "qqmusic-car-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QQ 音乐车机版（com.tencent.qqmusiccar 3.19.0.2）API 逆向与实测：三条通道请求层 + 93 个 API 目录 + 全量冒烟",
+  "main": "lib/car.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "smoke": "node scripts/smoke_api.js",
+    "smoke:car": "node scripts/smoke_api.js --channel car-cgi",
+    "smoke:u6": "node scripts/smoke_api.js --channel u6-musics",
+    "smoke:opi-get": "node scripts/smoke_api.js --channel opi-get",
+    "smoke:opi-post": "node scripts/smoke_api.js --channel opi-post"
+  },
+  "keywords": ["qqmusic", "qqmusic-car", "api", "reverse-engineering", "cgi"],
+  "license": "MIT"
+}

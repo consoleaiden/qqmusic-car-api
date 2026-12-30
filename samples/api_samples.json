@@ -1,0 +1,140 @@
+[
+ {
+  "api": "music.qqmusicCar.HomePageSvr/GetNavTabConf",
+  "channel": "car-cgi",
+  "host": "car.y.qq.com",
+  "module": "music.qqmusicCar.HomePageSvr",
+  "method": "GetNavTabConf",
+  "opi_cmd": null,
+  "page": "全局",
+  "feature": "顶部导航 Tab 配置(我的/推荐/全景声/高品质/听书)",
+  "samples": [
+   {
+    "method": "POST",
+    "param": {},
+    "seq": 22
+   }
+  ],
+  "response": {
+   "keys": [
+    "code",
+    "ts",
+    "start_ts",
+    "traceid",
+    "music.qqmusicCar.HomePageSvr.GetNavTabConf"
+   ],
+   "ret": 0,
+   "data_keys": [
+    "errMsg",
+    "naviList"
+   ],
+   "sample_seq": 22
+  }
+ },
+ {
+  "api": "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+  "channel": "u6-musics",
+  "host": "u6.y.qq.com",
+  "module": "music.vipsalecgi.CarCashierCgi",
+  "method": "GetCarVipCashier",
+  "opi_cmd": null,
+  "page": "我的→会员中心(H5)",
+  "feature": "车机会员收银台",
+  "samples": [
+   {
+    "method": "POST",
+    "param": {
+     "thirdPartyChannelID": "10049404",
+     "priceOfferGroupIDs": [
+      1000126,
+      1000127,
+      1000376,
+      1000380
+     ],
+     "reportSource": "jqy_car_apk",
+     "channelFilter": 1
+    },
+    "seq": 50
+   }
+  ],
+  "response": {
+   "keys": [
+    "code",
+    "ts",
+    "start_ts",
+    "traceid",
+    "req_0",
+    "req_1",
+    "req_2",
+    "req_3",
+    "req_4",
+    "req_5"
+   ],
+   "ret": 0,
+   "data_keys": [
+    "cashier",
+    "banners",
+    "channelID",
+    "priorities",
+    "extra"
+   ],
+   "sample_seq": 50
+  }
+ },
+ {
+  "api": "opi:fcg_music_custom_search.fcg",
+  "channel": "opi-get",
+  "host": "qplaycloud-quic.y.qq.com",
+  "module": null,
+  "method": null,
+  "opi_cmd": "fcg_music_custom_search.fcg",
+  "page": "搜索",
+  "feature": "搜索结果(t=999综合/0歌曲/3歌单/8专辑/15歌手/12有声/视频)",
+  "samples": [],
+  "response": {
+   "keys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "cur_num",
+    "cur_page",
+    "total_num",
+    "keyword",
+    "list",
+    "other_zhida_list",
+    "zhida",
+    "searchId",
+    "has_more"
+   ],
+   "ret": 0,
+   "sample_seq": 559
+  }
+ },
+ {
+  "api": "opi:IotCommerceListSoundQualityInfos",
+  "channel": "opi-post",
+  "host": "qplaycloud-quic.y.qq.com",
+  "module": null,
+  "method": null,
+  "opi_cmd": "IotCommerceListSoundQualityInfos",
+  "page": "设置→音质 / 播放页音质",
+  "feature": "可用音质档位列表",
+  "samples": [],
+  "response": {
+   "keys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "soundQualityItems"
+   ],
+   "ret": 0,
+   "sample_seq": 4
+  }
+ }
+]

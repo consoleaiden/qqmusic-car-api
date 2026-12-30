@@ -1,0 +1,1273 @@
+{
+ "generatedAt": "2026-12-30T04:39:49.565Z",
+ "base": "u6(default)",
+ "total": 60,
+ "pass": 58,
+ "fail": 0,
+ "skip": 2,
+ "results": [
+  {
+   "api": "opi:IotCommerceListSoundQualityInfos",
+   "channel": "opi-post",
+   "page": "设置→音质 / 播放页音质",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "soundQualityItems"
+   ],
+   "note": "",
+   "counts": {
+    "soundQualityItems": 21
+   }
+  },
+  {
+   "api": "opi:GetCommerceGlobalConf",
+   "channel": "opi-post",
+   "page": "设置→音质 / 会员",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "clientParams"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:GetPlayerStyleList",
+   "channel": "opi-post",
+   "page": "设置→装扮中心 / 播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "player_style_list",
+    "has_more"
+   ],
+   "note": "",
+   "counts": {
+    "player_style_list": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_oauth_get_accesstoken.fcg",
+   "channel": "opi-get",
+   "page": "全局(登录)",
+   "ok": null,
+   "note": "登录维护接口（刷新 token），需 CAR_REFRESH_TOKEN（已提供则自动测）"
+  },
+  {
+   "api": "opi:fcg_music_get_cdn_config.fcg",
+   "channel": "opi-get",
+   "page": "全局",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "cdnConfig"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_individual_radio.fcg",
+   "channel": "opi-get",
+   "page": "推荐",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "songlist"
+   ],
+   "note": "",
+   "counts": {
+    "songlist": 5
+   }
+  },
+  {
+   "api": "music.qqmusicCar.HomePageSvr/GetNavTabConf",
+   "channel": "car-cgi",
+   "page": "全局",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "naviList"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "naviList": 5
+   }
+  },
+  {
+   "api": "music.qqmusicCar.HomePageSvr/GetRecmPageConfV3",
+   "channel": "car-cgi",
+   "page": "推荐",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "freeModeConf",
+    "topRecmList",
+    "midRecmList",
+    "bottomRecmList",
+    "themedPlayList",
+    "recModeList"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "topRecmList": 5,
+    "midRecmList": 10,
+    "bottomRecmList": 0,
+    "themedPlayList": 5
+   }
+  },
+  {
+   "api": "music.qqmusicCar.AdvertConfSvr/GetAdvertConf",
+   "channel": "car-cgi",
+   "page": "推荐/首页",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "timestamp",
+    "infos",
+    "errMsg"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "infos": 3
+   }
+  },
+  {
+   "api": "UniteConfig.UniteConfigRead/GetUniteConfig",
+   "channel": "car-cgi",
+   "page": "全局",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "code",
+    "config",
+    "timestamp"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.qqmusicCar.UniteConfSvr/GetTextConf",
+   "channel": "car-cgi",
+   "page": "全局",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "texts"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.qqmusicCar.UniteConfSvr/GetUniteConfV3",
+   "channel": "car-cgi",
+   "page": "全局",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "globalSwitchConfs",
+    "settingPageConfs",
+    "globalPopBoxConfs",
+    "flowControlConf",
+    "globalFileConfs"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "globalSwitchConfs": 33,
+    "settingPageConfs": 27,
+    "globalPopBoxConfs": 0
+   }
+  },
+  {
+   "api": "opi:fcg_music_report_iot_device_info.fcg",
+   "channel": "opi-get",
+   "page": "全局",
+   "ok": null,
+   "note": "无参数模板（跳过）"
+  },
+  {
+   "api": "music.qqmusicCar.UniteConfSvr/GetOrnamentConf",
+   "channel": "car-cgi",
+   "page": "我的",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "ornament_conf"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.qqmusicCar.MinePageSvr/GetMineConfV3",
+   "channel": "car-cgi",
+   "page": "我的",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "show_sku_type",
+    "gap_day",
+    "more_package_url",
+    "guide_text",
+    "guide_jump_url",
+    "button_text",
+    "button_jump_url",
+    "guide_pics"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "guide_pics": 3
+   }
+  },
+  {
+   "api": "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+   "channel": "u6-musics",
+   "page": "我的→会员中心(H5)",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "cashier",
+    "banners",
+    "channelID",
+    "priorities",
+    "extra"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.salecgi.ScanOrderCgi/PlaceScanOrder",
+   "channel": "u6-musics",
+   "page": "我的→会员中心(H5)",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "scanOrderID"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "userInfo.BaseUserInfoServer/get_user_baseinfo_v2",
+   "channel": "u6-musics",
+   "page": "全局",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "code",
+    "map_userinfo",
+    "map_celebrity_info"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.shortUrl.sUrl/LongToShort",
+   "channel": "u6-musics",
+   "page": "我的→会员中心(H5)",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "shortUrl",
+    "QRCode",
+    "msg"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.salecgi.ScanOrderCgi/GetScanOrderState",
+   "channel": "u6-musics",
+   "page": "我的→会员中心(H5)",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "state",
+    "scanned",
+    "orderID"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.salecgi.ScanOrderCgi/GetScanOrder",
+   "channel": "u6-musics",
+   "page": "我的→会员中心(H5)",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "order"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.qqmusicCar.SingerInfoSvr/GetSingerInfo",
+   "channel": "car-cgi",
+   "page": "歌手页",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "singer",
+    "album_num",
+    "concern_num",
+    "concern_status"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.longRadioCar.LongRadioCarContent/GetChannelPage",
+   "channel": "car-cgi",
+   "page": "听书",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "v_shelf",
+    "channelId",
+    "channelIndex",
+    "channelName",
+    "fromId",
+    "channelList",
+    "load_mark",
+    "page",
+    "title",
+    "userPreference"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "v_shelf": 5
+   }
+  },
+  {
+   "api": "music.longRadioCar.LongRadioCarCategoryRelationServer/getFstClsInfo",
+   "channel": "car-cgi",
+   "page": "听书",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "v_fst",
+    "msg"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "v_fst": 11
+   }
+  },
+  {
+   "api": "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo",
+   "channel": "car-cgi",
+   "page": "听书",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "total",
+    "msg",
+    "radioList",
+    "v_filter",
+    "v_snd",
+    "title",
+    "abt",
+    "hasMore",
+    "nextBegin"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "radioList": 5,
+    "v_filter": 1,
+    "v_snd": 14
+   }
+  },
+  {
+   "api": "music.longRadioCar.LongRadioCarModule/GetModuleContentPage",
+   "channel": "car-cgi",
+   "page": "听书",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "contentList",
+    "ext",
+    "nextPage",
+    "hasMore",
+    "title"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "contentList": 41
+   }
+  },
+  {
+   "api": "music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop",
+   "channel": "car-cgi",
+   "page": "听书",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "topList",
+    "navList"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_search.fcg",
+   "channel": "opi-get",
+   "page": "搜索",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "cur_num",
+    "cur_page",
+    "total_num",
+    "keyword",
+    "list",
+    "other_zhida_list"
+   ],
+   "note": "",
+   "counts": {
+    "list": 10,
+    "other_zhida_list": 1
+   }
+  },
+  {
+   "api": "opi:GetSearchEntryConf",
+   "channel": "opi-post",
+   "page": "搜索",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "searchEntryConfList"
+   ],
+   "note": "",
+   "counts": {
+    "searchEntryConfList": 3
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_hotkeylist.fcg",
+   "channel": "opi-get",
+   "page": "搜索",
+   "http": 200,
+   "ret": 0,
+   "msg": "success",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "list",
+    "newLists"
+   ],
+   "note": "",
+   "counts": {
+    "list": 0,
+    "newLists": 5
+   }
+  },
+  {
+   "api": "opi:fcg_music_rpc_green_vip_info.fcg",
+   "channel": "opi-get",
+   "page": "我的/会员",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "green_vip_flag",
+    "year_green_vip_flag",
+    "green_vip_start_time",
+    "green_vip_end_time",
+    "super_green_vip_flag",
+    "super_green_vip_start_time"
+   ],
+   "note": "",
+   "counts": {
+    "profit_info": 19
+   }
+  },
+  {
+   "api": "opi:GetAIDJSongText",
+   "channel": "opi-post",
+   "page": "播放页→AI 伴听",
+   "http": 200,
+   "ret": 0,
+   "msg": "pending",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "text",
+    "textType",
+    "expireTime"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_lyric.fcg",
+   "channel": "opi-get",
+   "page": "播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "song_id",
+    "song_lyric",
+    "song_translate_lyric",
+    "song_translate_enc_lyric",
+    "song_rome_enc_lyric",
+    "song_qrc_enc_lyric"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_report_play_recently.fcg",
+   "channel": "opi-get",
+   "page": "播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_report_listening_music.fcg",
+   "channel": "opi-get",
+   "page": "播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "needPlayList"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_smartbox.fcg",
+   "channel": "opi-get",
+   "page": "搜索",
+   "http": 200,
+   "ret": 0,
+   "msg": "OK",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "item",
+    "hintItems"
+   ],
+   "note": "",
+   "counts": {
+    "item": 20,
+    "hintItems": 20
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_query_singer_list.fcg",
+   "channel": "opi-get",
+   "page": "搜索结果→歌手",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "singer_list",
+    "has_more",
+    "passback"
+   ],
+   "note": "",
+   "counts": {
+    "singer_list": 8
+   }
+  },
+  {
+   "api": "opi:IotCommerceQueryUnblockInfo",
+   "channel": "opi-post",
+   "page": "播放页",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "method",
+    "toast",
+    "confirm",
+    "webview"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_song_info_batch.fcg",
+   "channel": "opi-get",
+   "page": "播放/列表",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "songlist"
+   ],
+   "note": "",
+   "counts": {
+    "songlist": 1
+   }
+  },
+  {
+   "api": "opi:GetAiDJSongTTS",
+   "channel": "opi-post",
+   "page": "播放页→AI 伴听",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "ttsUrls",
+    "ttl",
+    "ttsText"
+   ],
+   "note": "",
+   "counts": {
+    "ttsUrls": 1,
+    "ttsText": 1
+   }
+  },
+  {
+   "api": "opi:GetSimpleTrackInfoForSdkInit",
+   "channel": "opi-post",
+   "page": "播放/列表",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "songlist",
+    "simple_songlist"
+   ],
+   "note": "",
+   "counts": {
+    "songlist": 0,
+    "simple_songlist": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_album_detail.fcg",
+   "channel": "opi-get",
+   "page": "专辑页/听书详情/有声详情",
+   "http": 200,
+   "ret": 0,
+   "msg": "success",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "album_id",
+    "album_mid",
+    "album_name",
+    "album_trans_name",
+    "company_id",
+    "company_name"
+   ],
+   "note": "",
+   "counts": {
+    "singers": 1,
+    "songlist": 1
+   }
+  },
+  {
+   "api": "opi:ListMemberGuideItems",
+   "channel": "opi-post",
+   "page": "会员/高品质",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "items"
+   ],
+   "note": "",
+   "counts": {
+    "items": 1
+   }
+  },
+  {
+   "api": "opi:AIDJAiAssist",
+   "channel": "opi-post",
+   "page": "播放页→AI 伴听",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "sessionID",
+    "userMsgID",
+    "safety",
+    "respMsg",
+    "config"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:PollAIDJAiAssistMessageChunk",
+   "channel": "opi-post",
+   "page": "播放页→AI 伴听",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "retCode",
+    "retMsg",
+    "safety",
+    "respMsg"
+   ],
+   "note": "",
+   "counts": {
+    "respMsg": 1
+   }
+  },
+  {
+   "api": "opi:GetCommerceCardInfo",
+   "channel": "opi-post",
+   "page": "播放页/会员",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "cardType",
+    "vipCard",
+    "activityCard"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_songlist_detail.fcg",
+   "channel": "opi-get",
+   "page": "歌单详情",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "diss_id",
+    "diss_title",
+    "hot",
+    "owner_flag",
+    "pic_url",
+    "total_num"
+   ],
+   "note": "",
+   "counts": {
+    "song_list": 30
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_area.fcg",
+   "channel": "opi-get",
+   "page": "推荐/搜索",
+   "http": 200,
+   "ret": 0,
+   "msg": "成功",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "area",
+    "msg",
+    "ret",
+    "sub_ret"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "music.qqmusicCar.HifiPageSvr/Get51AlbumInfo",
+   "channel": "car-cgi",
+   "page": "全景声",
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "errMsg",
+    "info",
+    "timestamp",
+    "total",
+    "hasMore"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {
+    "info": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_otherplat_listeninglist.fcg",
+   "channel": "opi-get",
+   "page": "推荐/我的",
+   "http": 200,
+   "ret": 0,
+   "msg": "暂无播放记录",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "ct",
+    "cv",
+    "updateTimestampSec",
+    "playList",
+    "listeningSongID",
+    "text"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:ListPopupQueue",
+   "channel": "opi-post",
+   "page": "首页冷启动",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "popUpItems"
+   ],
+   "note": "",
+   "counts": {
+    "popUpItems": 0
+   }
+  },
+  {
+   "api": "opi:fcg_get_fav_album_list.fcg",
+   "channel": "opi-get",
+   "page": "我的收藏→专辑",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "albums",
+    "hasMore",
+    "msg",
+    "ret",
+    "sub_ret",
+    "total"
+   ],
+   "note": "",
+   "counts": {
+    "albums": 0
+   }
+  },
+  {
+   "api": "opi:fcg_get_long_audio_fav_list.fcg",
+   "channel": "opi-get",
+   "page": "我的收藏→有声",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "hasMore",
+    "msg",
+    "ret",
+    "sub_ret",
+    "total"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_songlist_self.fcg",
+   "channel": "opi-get",
+   "page": "我的",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "data"
+   ],
+   "note": "",
+   "counts": {
+    "data": 8
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_buy_record.fcg",
+   "channel": "opi-get",
+   "page": "我的",
+   "http": 200,
+   "ret": 0,
+   "msg": "暂无购买记录",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "nextPageToken",
+    "total",
+    "pageNum",
+    "albums",
+    "songs",
+    "books"
+   ],
+   "note": "",
+   "counts": {
+    "albums": 0,
+    "songs": 0
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_oper_songlist_square.fcg",
+   "channel": "opi-get",
+   "page": "我的",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "order_list"
+   ],
+   "note": "",
+   "counts": {
+    "order_list": 5
+   }
+  },
+  {
+   "api": "opi:IotCommerceRegisterPushDeviceInfo",
+   "channel": "opi-post",
+   "page": "全局",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_get_ocs_config.fcg",
+   "channel": "opi-get",
+   "page": "全局",
+   "http": 200,
+   "ret": 0,
+   "msg": "GetCustomSoundConf fail.未配置相应的音效，请确认",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "vipProfit",
+    "vipIcon",
+    "clientParams",
+    "atmosConfig",
+    "excellentConfig",
+    "volume"
+   ],
+   "note": "",
+   "counts": {
+    "atmosConfig": 1,
+    "soundEffectinfos": 0,
+    "switchSong": 4,
+    "soundEffectCategories": 5
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_play_recently.fcg",
+   "channel": "opi-get",
+   "page": "最近播放",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "data",
+    "updateTime"
+   ],
+   "note": "",
+   "counts": {}
+  },
+  {
+   "api": "opi:fcg_music_custom_get_therapy_list.fcg",
+   "channel": "opi-get",
+   "page": "推荐",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "list",
+    "enter_page_file"
+   ],
+   "note": "",
+   "counts": {
+    "list": 3
+   }
+  }
+ ]
+}

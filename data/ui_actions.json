@@ -1,0 +1,1585 @@
+[
+ {
+  "label": "tab_mine",
+  "action": "tap 648,124",
+  "apis": [
+   "music.qqmusicCar.MinePageSvr/GetMineConfV3"
+  ]
+ },
+ {
+  "label": "mine_recently_played",
+  "action": "tap 784,644",
+  "apis": []
+ },
+ {
+  "label": "mine_recently_played",
+  "action": "tap 700,670",
+  "apis": []
+ },
+ {
+  "label": "recent_tab_all",
+  "action": "tap 644,229",
+  "apis": [
+   "y.qq.com/m/resource/calendar/1230_300.jpg"
+  ]
+ },
+ {
+  "label": "recent_tab_album",
+  "action": "tap 956,229",
+  "apis": []
+ },
+ {
+  "label": "recent_tab_playlist",
+  "action": "tap 1112,229",
+  "apis": []
+ },
+ {
+  "label": "recent_tab_audio",
+  "action": "tap 1292,229",
+  "apis": []
+ },
+ {
+  "label": "recent_tab_podcast",
+  "action": "tap 1472,229",
+  "apis": []
+ },
+ {
+  "label": "recent_tab_mv",
+  "action": "tap 1622,229",
+  "apis": []
+ },
+ {
+  "label": "back_from_recent",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "mine_fav_cover",
+  "action": "tap 1131,666",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_song",
+  "action": "tap 800,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_album",
+  "action": "tap 956,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_album",
+  "action": "tap 800,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_playlist",
+  "action": "tap 956,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_audio",
+  "action": "tap 1112,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_podcast",
+  "action": "tap 1268,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_mv",
+  "action": "tap 1418,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_singer",
+  "action": "tap 1568,229",
+  "apis": []
+ },
+ {
+  "label": "fav_tab_51",
+  "action": "tap 1716,229",
+  "apis": []
+ },
+ {
+  "label": "back_fav",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "mine_local_music",
+  "action": "tap 1621,644",
+  "apis": []
+ },
+ {
+  "label": "back_local",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "mine_tab_audio",
+  "action": "tap 894,894",
+  "apis": []
+ },
+ {
+  "label": "mine_tab_podcast",
+  "action": "tap 1066,894",
+  "apis": []
+ },
+ {
+  "label": "mine_tab_purchased",
+  "action": "tap 1238,894",
+  "apis": []
+ },
+ {
+  "label": "mine_tab_weiyun",
+  "action": "tap 1470,894",
+  "apis": []
+ },
+ {
+  "label": "mine_tab_selfplaylist",
+  "action": "tap 686,894",
+  "apis": []
+ },
+ {
+  "label": "mine_playlist_2017",
+  "action": "tap 776,1024",
+  "apis": []
+ },
+ {
+  "label": "back_playlist",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "mine_vip_center",
+  "action": "tap 1534,427",
+  "apis": [
+   "y.qq.com/n2/m/basic/client/carvip/vip_center/index.html",
+   "y.qq.com/m/basic/client/carvip/vip_center/index.08b061993.css",
+   "y.qq.com/m/basic/client/carvip/vip_center/index.c8c30676f.js",
+   "y.qq.com/favicon.ico",
+   "y.qq.com/lib/commercial/tracer/dyeing.json",
+   "stat.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+   "userInfo.VipQueryServer/SRFVipQuery_V2",
+   "music.giftsQuery.GiftsQuerySvr/CountAvailableAsserts",
+   "music.vipsalecgi.CarPlayCgi/GetWelfareActivityPage",
+   "music.vipsalecgi.CarCashierCgi/GetCarDeviceVipCashier",
+   "music.vipsalecgi.CarCashierCgi/GetCarVipShop",
+   "y.qq.com/mediastyle/global/fonts/gilroy-bold.otf",
+   "music.salecgi.ScanOrderCgi/PlaceScanOrder",
+   "music.vipcgi.AuthTokenCgi/GenAuthToken",
+   "stat6.y.qq.com/ext/fcgi-bin/fcg_web_access_stat.fcg",
+   "userInfo.BaseUserInfoServer/get_user_baseinfo_v2",
+   "stat6.y.qq.com/h5/",
+   "music.shortUrl.sUrl/LongToShort",
+   "music.salecgi.ScanOrderCgi/GetScanOrderState",
+   "music.salecgi.ScanOrderCgi/GetScanOrder"
+  ]
+ },
+ {
+  "label": "back_vip_center",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "mine_custom_theme",
+  "action": "tap 774,425",
+  "apis": []
+ },
+ {
+  "label": "theme_tab_player",
+  "action": "tap 368,249",
+  "apis": []
+ },
+ {
+  "label": "theme_tab_lyric",
+  "action": "tap 629,249",
+  "apis": []
+ },
+ {
+  "label": "theme_tab_desktop_lyric",
+  "action": "tap 923,249",
+  "apis": []
+ },
+ {
+  "label": "back_theme",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_theme2",
+  "action": "key 4",
+  "apis": [
+   "report.tencentmusic.com/api/v1/perf"
+  ]
+ },
+ {
+  "label": "tab_quanjing",
+  "action": "tap 990,124",
+  "apis": []
+ },
+ {
+  "label": "tab_quanjing",
+  "action": "tap 990,124",
+  "apis": []
+ },
+ {
+  "label": "tab_recommend",
+  "action": "tap 812,124",
+  "apis": [
+   "music.qqmusicCar.HomePageSvr/GetRecmPageConfV3"
+  ]
+ },
+ {
+  "label": "rec_daily30",
+  "action": "tap 1650,620",
+  "apis": []
+ },
+ {
+  "label": "back_daily",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_baowan",
+  "action": "tap 1650,810",
+  "apis": []
+ },
+ {
+  "label": "back_tmp",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_foryou",
+  "action": "tap 800,720",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj"
+  ]
+ },
+ {
+  "label": "back_tmp",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_report",
+  "action": "tap 1220,720",
+  "apis": []
+ },
+ {
+  "label": "back_tmp",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_everyone_more",
+  "action": "tap 810,960",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0002ymtMP3BMjmw.mgg"
+  ]
+ },
+ {
+  "label": "back_tmp",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "enter_play_page",
+  "action": "tap 800,720",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0002ymtMP3BMjmw.mgg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0000GH0jS4AODgw.mgg"
+  ]
+ },
+ {
+  "label": "play_sound_quality",
+  "action": "tap 451,736",
+  "apis": []
+ },
+ {
+  "label": "close_quality",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_sound_effect",
+  "action": "tap 738,736",
+  "apis": []
+ },
+ {
+  "label": "close_sound_effect",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_vocal_accompany",
+  "action": "tap 1033,736",
+  "apis": []
+ },
+ {
+  "label": "cancel_vocal",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "play_more_singer",
+  "action": "tap 692,272",
+  "apis": [
+   "music.qqmusicCar.SingerInfoSvr/GetSingerInfo"
+  ]
+ },
+ {
+  "label": "singer_tab_album",
+  "action": "tap 1426,124",
+  "apis": []
+ },
+ {
+  "label": "singer_album_detail",
+  "action": "tap 696,742",
+  "apis": []
+ },
+ {
+  "label": "back_album",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_singer",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more2",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_album",
+  "action": "tap 871,272",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0000GH0jS4AODgw.mgg",
+   "isure6-stream-xyy6.tencentmusic.com/RS02062qMc5Q17VMqm.mp3"
+  ]
+ },
+ {
+  "label": "back_album2",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more3",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_climax",
+  "action": "tap 1051,272",
+  "apis": [
+   "y.qq.com/n2/m/basic/client/carvip/home/index.html",
+   "y.qq.com/favicon.ico",
+   "y.qq.com/lib/commercial/tracer/dyeing.json",
+   "stat.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+   "userInfo.VipQueryServer/SRFVipQuery_V2",
+   "music.vipsalecgi.CarPlayCgi/GetWelfareActivityPage",
+   "y.qq.com/mediastyle/global/fonts/gilroy-bold.otf",
+   "music.salecgi.ScanOrderCgi/PlaceScanOrder",
+   "music.vipcgi.AuthTokenCgi/GenAuthToken",
+   "stat6.y.qq.com/h5/",
+   "music.shortUrl.sUrl/LongToShort",
+   "music.salecgi.ScanOrderCgi/GetScanOrderState",
+   "music.salecgi.ScanOrderCgi/GetScanOrder"
+  ]
+ },
+ {
+  "label": "back_vip_h5",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more4",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_transition",
+  "action": "tap 1229,272",
+  "apis": []
+ },
+ {
+  "label": "close_transition",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more5",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_play_settings",
+  "action": "tap 692,508",
+  "apis": []
+ },
+ {
+  "label": "back_play_settings",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more6",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_download",
+  "action": "tap 871,508",
+  "apis": []
+ },
+ {
+  "label": "close_download",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more7",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_desktop_lyric",
+  "action": "tap 1051,508",
+  "apis": []
+ },
+ {
+  "label": "back_theme2",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more8",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_pref",
+  "action": "tap 1229,508",
+  "apis": []
+ },
+ {
+  "label": "close_pref",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_more9",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "more_add_playlist",
+  "action": "tap 692,734",
+  "apis": []
+ },
+ {
+  "label": "close_addpl",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_queue",
+  "action": "tap 1033,905",
+  "apis": []
+ },
+ {
+  "label": "close_queue",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "play_next",
+  "action": "tap 822,905",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0001Vcl6H3NYk6c.mgg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0002aIs0t1Erd2V.mgg"
+  ]
+ },
+ {
+  "label": "play_ai_companion",
+  "action": "tap 960,122",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0001Vcl6H3NYk6c.mgg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0002zDsy81Z0tPi.mgg"
+  ]
+ },
+ {
+  "label": "ai_more_settings",
+  "action": "tap 1188,122",
+  "apis": []
+ },
+ {
+  "label": "back_ai_settings",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "ai_keyboard_input",
+  "action": "tap 1108,122",
+  "apis": []
+ },
+ {
+  "label": "hifi_tab_hires",
+  "action": "tap 964,271",
+  "apis": []
+ },
+ {
+  "label": "hifi_tab_vinyl",
+  "action": "tap 1221,271",
+  "apis": []
+ },
+ {
+  "label": "hifi_open_super",
+  "action": "tap 923,399",
+  "apis": [
+   "y.qq.com/n2/m/basic/client/carvip/home/index.html",
+   "y.qq.com/lib/commercial/tracer/dyeing.json",
+   "stat.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+   "userInfo.VipQueryServer/SRFVipQuery_V2",
+   "music.vipsalecgi.CarPlayCgi/GetWelfareActivityPage",
+   "y.qq.com/mediastyle/global/fonts/gilroy-bold.otf",
+   "music.salecgi.ScanOrderCgi/PlaceScanOrder",
+   "music.vipcgi.AuthTokenCgi/GenAuthToken",
+   "stat6.y.qq.com/h5/",
+   "music.shortUrl.sUrl/LongToShort",
+   "music.salecgi.ScanOrderCgi/GetScanOrderState",
+   "music.salecgi.ScanOrderCgi/GetScanOrder",
+   "stat6.y.qq.com/ext/fcgi-bin/fcg_web_access_stat.fcg"
+  ]
+ },
+ {
+  "label": "close_vip_h5",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tab_tingshu",
+  "action": "tap 1360,124",
+  "apis": [
+   "music.longRadioCar.LongRadioCarContent/GetChannelPage"
+  ]
+ },
+ {
+  "label": "tingshu_all_categories",
+  "action": "tap 784,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getFstClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_cat_fantasy",
+  "action": "tap 899,332",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_sort_hot",
+  "action": "tap 1805,242",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_filter_paid",
+  "action": "tap 800,242",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_book_first",
+  "action": "tap 500,400",
+  "apis": []
+ },
+ {
+  "label": "back_ai_play",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_book_detail",
+  "action": "tap 631,373",
+  "apis": []
+ },
+ {
+  "label": "back_book",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_cat",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_cat2",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_crosstalk",
+  "action": "tap 1220,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarModule/GetModuleContentPage"
+  ]
+ },
+ {
+  "label": "back_crosstalk",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_all_novel",
+  "action": "tap 1656,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "back_novel",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_recent_more",
+  "action": "tap 744,500",
+  "apis": []
+ },
+ {
+  "label": "back_recent",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_rank_more",
+  "action": "tap 780,824",
+  "apis": [
+   "music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop"
+  ]
+ },
+ {
+  "label": "toplist_soaring",
+  "action": "tap 1156,124",
+  "apis": [
+   "music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop"
+  ]
+ },
+ {
+  "label": "toplist_new",
+  "action": "tap 1364,124",
+  "apis": [
+   "music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop"
+  ]
+ },
+ {
+  "label": "toplist_vip",
+  "action": "tap 1572,124",
+  "apis": [
+   "music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop"
+  ]
+ },
+ {
+  "label": "toplist_cat_child",
+  "action": "tap 1004,238",
+  "apis": []
+ },
+ {
+  "label": "back_toplist",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_book2",
+  "action": "tap 893,938",
+  "apis": []
+ },
+ {
+  "label": "back_tingshu1",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_tingshu2",
+  "action": "key 4",
+  "apis": [
+   "report.tencentmusic.com/api/v1/perf"
+  ]
+ },
+ {
+  "label": "open_search",
+  "action": "tap 346,124",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg"
+  ]
+ },
+ {
+  "label": "search_entry_singer",
+  "action": "tap 786,276",
+  "apis": []
+ },
+ {
+  "label": "singer_region_hk",
+  "action": "tap 962,551",
+  "apis": []
+ },
+ {
+  "label": "singer_letter_a",
+  "action": "tap 85,338",
+  "apis": []
+ },
+ {
+  "label": "back_singer_index",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "search_entry_rank",
+  "action": "tap 1225,276",
+  "apis": []
+ },
+ {
+  "label": "rank_tab_region",
+  "action": "tap 1186,124",
+  "apis": []
+ },
+ {
+  "label": "rank_tab_special",
+  "action": "tap 1394,124",
+  "apis": []
+ },
+ {
+  "label": "rank_tab_global",
+  "action": "tap 1602,124",
+  "apis": []
+ },
+ {
+  "label": "rank_hot_more",
+  "action": "tap 1110,284",
+  "apis": []
+ },
+ {
+  "label": "back_rankdetail",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_rankpage",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "search_entry_playlist",
+  "action": "tap 1660,276",
+  "apis": [
+   "qpic.y.qq.com/music_cover/R8unPZMA4Vp5v2Ms96bst5GAERXWCwoJDvmAiaia59dO5IElcoPHIdMQ/600",
+   "qpic.y.qq.com/music_cover/ibRicXzwICiaZxRibImyVxsRBb2WNyzWyrHKibLC0icFL2OwecfzxEdz5Naw/600",
+   "music-file.y.qq.com/songlist/u/oK4Aow4ioKol7z/25e3f/ee83f8c2cf0c90b6c698002359f4cbfa3de5556e_ef144.jpg",
+   "music-file.y.qq.com/songlist/u/oK4ioinqoi-i/24b6e/cadab726241a891385dd7a454a7f49c7f6a53968_1846fe.jpg",
+   "music-file.y.qq.com/songlist/u/oinA7Knl7eSz7n/22f4f/2644c81c0ada320c79e86d11d9a958a2182c40d8_7c2f5.jpg",
+   "music-file.y.qq.com/songlist/u/owSi7KSzoens/12710/5a59e8e298224261287c00ac10a368e30e63982b_97185.jpg",
+   "qpic.y.qq.com/music_cover/QrmdXDG3R4jGSEzqu0qtRzNWvTf32HkJU3rWqwbxss4I4fKGvicOx1w/600",
+   "qpic.y.qq.com/music_cover/su98DebxVOjibiaGVPqmIG63yBiaa9naRk2fdajRZ5O3qUOMXsVVicGicXg/600"
+  ]
+ },
+ {
+  "label": "back_playlist_cat",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "search_hot_jay",
+  "action": "tap 750,764",
+  "apis": []
+ },
+ {
+  "label": "sres_song",
+  "action": "tap 800,230",
+  "apis": [
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg"
+  ]
+ },
+ {
+  "label": "sres_playlist",
+  "action": "tap 956,230",
+  "apis": [
+   "qpic.y.qq.com/music_cover/7OvyVEUhXlyQibJIaz19cNYYic39BbJhSvPClOXZtxG9gIJuDVb8e3Jw/300",
+   "qpic.y.qq.com/music_cover/HiaFYUGPwiasibw4gxunoicHFOiaoJwMiaiahRTHXDy91P3oFibDQOmKDbbZSg/300",
+   "qpic.y.qq.com/music_cover/Ae03ichy4MAUwVvicZ0QcqkSDiaJDxG6mYqKyO8pJp09lbtemwcOjo8FA/300",
+   "qpic.y.qq.com/music_cover/gaSSCRswoq7NlpHA8vK1PlQBJ2PTPia46icDP0S5LXEvDwJF2lgPh6fQ/300",
+   "qpic.y.qq.com/music_cover/R8unPZMA4Vp5v2Ms96bst2FDyE3xBhbQUYaJUCZWr74jLDHAmuYCcQ/300",
+   "qpic.y.qq.com/music_cover/NJjuMOxtdpFtqDEZIb8Ne42xr7OBkQ4RO2YHXqOK5BETWTvRGk0MibA/300",
+   "qpic.y.qq.com/music_cover/5jiaDnKlkfGK2PCM0wThsY8uCV5Qon538va29lZQpvfSrTDVSACiayVw/300",
+   "qpic.y.qq.com/music_cover/uvH5nu0r0BWSXZwgPDicONAoLbwp2P0hDnzmcdzTtYUB6dMhS2TXtXQ/300"
+  ]
+ },
+ {
+  "label": "sres_album",
+  "action": "tap 1112,230",
+  "apis": []
+ },
+ {
+  "label": "sres_singer",
+  "action": "tap 1268,230",
+  "apis": []
+ },
+ {
+  "label": "sres_audio",
+  "action": "tap 1424,230",
+  "apis": []
+ },
+ {
+  "label": "sres_video",
+  "action": "tap 1580,230",
+  "apis": []
+ },
+ {
+  "label": "back_search_results",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "search_hot2",
+  "action": "tap 734,840",
+  "apis": [
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg"
+  ]
+ },
+ {
+  "label": "back_search_page",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "focus_search_box",
+  "action": "tap 600,128",
+  "apis": []
+ },
+ {
+  "label": "open_search2",
+  "action": "tap 346,124",
+  "apis": [
+   "opi:GetSearchEntryConf",
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg"
+  ]
+ },
+ {
+  "label": "search_input",
+  "action": "tap 600,128",
+  "apis": []
+ },
+ {
+  "label": "search_submit",
+  "action": "tap 1740,128",
+  "apis": [
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg"
+  ]
+ },
+ {
+  "label": "close_profile_popup",
+  "action": "key 4",
+  "apis": [
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "open_search3",
+  "action": "tap 346,124",
+  "apis": [
+   "opi:GetSearchEntryConf",
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg",
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "search_input_focus",
+  "action": "tap 600,128",
+  "apis": [
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "search_submit2",
+  "action": "tap 1750,124",
+  "apis": [
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg",
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "close_profile2",
+  "action": "key 4",
+  "apis": [
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "open_search4",
+  "action": "tap 346,124",
+  "apis": [
+   "opi:GetSearchEntryConf",
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg",
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "search_input_focus2",
+  "action": "tap 1100,128",
+  "apis": [
+   "opi:GetAIDJSongText"
+  ]
+ },
+ {
+  "label": "search_submit3",
+  "action": "tap 1750,124",
+  "apis": [
+   "qplaycloud-quic.y.qq.com/rpc_proxy/fcgi-bin/music_open_api.fcg",
+   "music-file.y.qq.com/songlist/u/oKcPoKvloivPNv/14cbe/cb26e6939135d701ba255ab0dedb2e24738d1d46_9e536.jpg",
+   "qpic.y.qq.com/music_cover/A6u5f5F3n4xPN8yctxNbUicDiaibzNO73IvUCjtTiccHNUIiaEO9YiaLeD6Q/300",
+   "music-file.y.qq.com/songlist/u/oinPoeE5Nv/23953/ee994ef7cb4497160ea54ee0035315f4d48967bd_70c6e.jpg",
+   "qpic.y.qq.com/music_cover/BGlQeLRTQ4RaF3Srlh58LE93aN7UnwKEK7BnCNnLOjVK2H0zzELvwQ/300",
+   "music-file.y.qq.com/songlist/u/owvq7wvzowvzNv/23908/bafd0b96ef909787d8f73ae7b271f9118a253fe1_4f0ed.jpg"
+  ]
+ },
+ {
+  "label": "love_tab_song",
+  "action": "tap 800,230",
+  "apis": [
+   "opi:fcg_music_custom_search.fcg"
+  ]
+ },
+ {
+  "label": "love_tab_playlist",
+  "action": "tap 956,230",
+  "apis": [
+   "opi:fcg_music_custom_search.fcg",
+   "qpic.y.qq.com/music_cover/PiajxSqBRaEI16wJPUajaWGd8qbN2vywBnsEAmEyPTmg/300",
+   "qpic.y.qq.com/music_cover/bdnWSryb0bvqP74ia8DEuoXWHYO5jONF4Ve4cjftwh26t6I9VIapwrw/300",
+   "qpic.y.qq.com/music_cover/A5fBXjEaHjkk8wvaDYiaGMveYujgkqFA2rCaqL5qoYc1JdsUoYcjsEw/300"
+  ]
+ },
+ {
+  "label": "love_tab_album",
+  "action": "tap 1112,230",
+  "apis": [
+   "opi:fcg_music_custom_search.fcg"
+  ]
+ },
+ {
+  "label": "love_tab_singer",
+  "action": "tap 1268,230",
+  "apis": [
+   "opi:fcg_music_custom_query_singer_list.fcg"
+  ]
+ },
+ {
+  "label": "love_tab_audio",
+  "action": "tap 1424,230",
+  "apis": [
+   "opi:fcg_music_custom_search.fcg"
+  ]
+ },
+ {
+  "label": "love_tab_video",
+  "action": "tap 1580,230",
+  "apis": [
+   "opi:fcg_music_custom_search.fcg"
+  ]
+ },
+ {
+  "label": "love_tab_local",
+  "action": "tap 1760,230",
+  "apis": []
+ },
+ {
+  "label": "love_tab_song2",
+  "action": "tap 800,230",
+  "apis": []
+ },
+ {
+  "label": "search_result_play_song",
+  "action": "tap 900,456",
+  "apis": [
+   "opi:IotCommerceQueryUnblockInfo",
+   "opi:fcg_music_custom_report_play_recently.fcg",
+   "opi:fcg_music_custom_get_lyric.fcg",
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "opi:fcg_music_custom_get_song_info_batch.fcg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "isure6-stream-xyy6.tencentmusic.com/O4M00020FFtc2Jcb9w.mgg",
+   "y.qq.com/n2/m/basic/client/carvip/home/index.html",
+   "isure6-stream-xyy6.tencentmusic.com/RS02060wwO7B0yv8jm.mp3",
+   "opi:fcg_music_custom_report_listening_music.fcg",
+   "y.qq.com/favicon.ico",
+   "y.qq.com/lib/commercial/tracer/dyeing.json",
+   "stat.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "music.vipsalecgi.CarCashierCgi/GetCarVipCashier",
+   "userInfo.VipQueryServer/SRFVipQuery_V2",
+   "music.vipsalecgi.CarPlayCgi/GetWelfareActivityPage",
+   "y.qq.com/mediastyle/global/fonts/gilroy-bold.otf",
+   "music.salecgi.ScanOrderCgi/PlaceScanOrder",
+   "music.vipcgi.AuthTokenCgi/GenAuthToken",
+   "stat6.y.qq.com/h5/",
+   "music.shortUrl.sUrl/LongToShort",
+   "music.salecgi.ScanOrderCgi/GetScanOrderState",
+   "music.salecgi.ScanOrderCgi/GetScanOrder",
+   "stat6.y.qq.com/ext/fcgi-bin/fcg_web_access_stat.fcg"
+  ]
+ },
+ {
+  "label": "back_car_vip",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_to_prev",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "enter_play_page2",
+  "action": "tap 800,720",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "search_back",
+  "action": "tap 620,124",
+  "apis": [
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "opi:fcg_music_custom_report_play_recently.fcg",
+   "opi:fcg_music_custom_get_lyric.fcg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0000Ub3TZ1y4OrH.mgg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0004cvqfi373upB.mgg",
+   "opi:AIDJAiAssist",
+   "opi:PollAIDJAiAssistMessageChunk",
+   "opi:fcg_music_custom_report_listening_music.fcg"
+  ]
+ },
+ {
+  "label": "search_back2",
+  "action": "tap 620,124",
+  "apis": [
+   "opi:GetCommerceCardInfo",
+   "music.qqmusicCar.MinePageSvr/GetMineConfV3"
+  ]
+ },
+ {
+  "label": "tab_mine2",
+  "action": "tap 648,124",
+  "apis": []
+ },
+ {
+  "label": "tab_mine3",
+  "action": "tap 648,124",
+  "apis": []
+ },
+ {
+  "label": "bottom_tab_recommend",
+  "action": "tap 812,1050",
+  "apis": [
+   "opi:fcg_music_custom_get_songlist_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "common_back",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "bottom_tab_tingshu",
+  "action": "tap 1360,1050",
+  "apis": [
+   "opi:fcg_music_custom_get_songlist_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "bottom_back",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "bottom_tab_hifi",
+  "action": "tap 990,1050",
+  "apis": [
+   "opi:fcg_music_custom_get_songlist_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "top_back",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "bottom_tab_quanjing",
+  "action": "tap 990,1050",
+  "apis": [
+   "opi:fcg_music_custom_get_songlist_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "close_songlist",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "close_songlist2",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "close_songlist3",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "tab_recommend2",
+  "action": "tap 812,124",
+  "apis": [
+   "music.qqmusicCar.HomePageSvr/GetRecmPageConfV3",
+   "opi:fcg_music_custom_get_song_info_batch.fcg"
+  ]
+ },
+ {
+  "label": "rec_foryou2",
+  "action": "tap 740,620",
+  "apis": []
+ },
+ {
+  "label": "daily30",
+  "action": "tap 1700,620",
+  "apis": []
+ },
+ {
+  "label": "daily30_more",
+  "action": "tap 1810,620",
+  "apis": []
+ },
+ {
+  "label": "daily30_play",
+  "action": "tap 1750,620",
+  "apis": []
+ },
+ {
+  "label": "back_daily30",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_report2",
+  "action": "tap 1220,650",
+  "apis": []
+ },
+ {
+  "label": "back_report",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_everyone",
+  "action": "tap 1650,790",
+  "apis": []
+ },
+ {
+  "label": "back_everyone",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "rec_also_like",
+  "action": "tap 600,850",
+  "apis": [
+   "opi:fcg_music_custom_report_listening_music.fcg"
+  ]
+ },
+ {
+  "label": "rec_also_like_next",
+  "action": "tap 1590,850",
+  "apis": []
+ },
+ {
+  "label": "rec_also_like_song",
+  "action": "tap 450,1000",
+  "apis": []
+ },
+ {
+  "label": "back_to_rec",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tab_quanjing2",
+  "action": "tap 990,124",
+  "apis": [
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "qj_tab_5_1",
+  "action": "tap 1346,260",
+  "apis": [
+   "music.qqmusicCar.HifiPageSvr/Get51AlbumInfo"
+  ]
+ },
+ {
+  "label": "back_qj",
+  "action": "key 4",
+  "apis": [
+   "report.tencentmusic.com/api/v1/perf"
+  ]
+ },
+ {
+  "label": "tab_hifi",
+  "action": "tap 1186,124",
+  "apis": []
+ },
+ {
+  "label": "tab_tingshu2",
+  "action": "tap 1360,124",
+  "apis": [
+   "music.longRadioCar.LongRadioCarContent/GetChannelPage",
+   "opi:fcg_music_custom_get_song_info_batch.fcg"
+  ]
+ },
+ {
+  "label": "tingshu_all_cats",
+  "action": "tap 784,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getFstClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_cat_zhentan",
+  "action": "tap 1051,332",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_filter_free",
+  "action": "tap 1112,242",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "tingshu_filter_vip",
+  "action": "tap 1279,242",
+  "apis": []
+ },
+ {
+  "label": "tingshu_sort_new",
+  "action": "tap 1476,242",
+  "apis": []
+ },
+ {
+  "label": "tingshu_book_open",
+  "action": "tap 631,373",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "back_tingshu_detail",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_recent_more2",
+  "action": "tap 744,500",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "back_recent",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_rank_more2",
+  "action": "tap 780,824",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "back_rank",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_toplist_tab",
+  "action": "tap 1156,124",
+  "apis": []
+ },
+ {
+  "label": "toplist_soaring2",
+  "action": "tap 1156,124",
+  "apis": []
+ },
+ {
+  "label": "back_tingshu",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_rank_open",
+  "action": "tap 900,900",
+  "apis": []
+ },
+ {
+  "label": "back_tingshu",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_xiangsheng",
+  "action": "tap 1220,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarModule/GetModuleContentPage"
+  ]
+ },
+ {
+  "label": "back_tingshu",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_all_novel2",
+  "action": "tap 1656,309",
+  "apis": [
+   "music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo"
+  ]
+ },
+ {
+  "label": "back_tingshu",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tingshu_continue_play",
+  "action": "tap 893,640",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "opi:ListMemberGuideItems"
+  ]
+ },
+ {
+  "label": "audio_play",
+  "action": "tap 770,1050",
+  "apis": [
+   "opi:fcg_music_custom_get_album_detail.fcg",
+   "stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg",
+   "opi:fcg_music_custom_get_song_info_batch.fcg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0000sHw1Y2KQWWy.mgg",
+   "stat6.y.qq.com/android/fcgi-bin/imusic_tj",
+   "opi:fcg_music_custom_individual_radio.fcg",
+   "opi:fcg_music_custom_report_play_recently.fcg",
+   "opi:fcg_music_custom_get_lyric.fcg",
+   "isure6-stream-xyy6.tencentmusic.com/O4M0000AFOg82Uw3Zi.mgg",
+   "opi:fcg_music_custom_report_listening_music.fcg"
+  ]
+ },
+ {
+  "label": "audio_more",
+  "action": "tap 1810,124",
+  "apis": []
+ },
+ {
+  "label": "center_dismiss",
+  "action": "tap 960,540",
+  "apis": []
+ },
+ {
+  "label": "open_settings",
+  "action": "tap 1832,124",
+  "apis": []
+ },
+ {
+  "label": "set_quality",
+  "action": "tap 697,312",
+  "apis": []
+ },
+ {
+  "label": "back_set1",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "set_effect",
+  "action": "tap 958,312",
+  "apis": []
+ },
+ {
+  "label": "eq_open",
+  "action": "tap 513,94",
+  "apis": []
+ },
+ {
+  "label": "back_eq",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_eq2",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "set_style",
+  "action": "tap 1481,312",
+  "apis": []
+ },
+ {
+  "label": "back_style",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "back_settings",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "open_search5",
+  "action": "tap 346,124",
+  "apis": []
+ },
+ {
+  "label": "back_from_search",
+  "action": "tap 620,124",
+  "apis": []
+ },
+ {
+  "label": "tab_hifi_page",
+  "action": "tap 1182,124",
+  "apis": []
+ },
+ {
+  "label": "hifi_hires",
+  "action": "tap 964,271",
+  "apis": []
+ },
+ {
+  "label": "hifi_vinyl",
+  "action": "tap 1221,271",
+  "apis": []
+ },
+ {
+  "label": "vinyl_card1",
+  "action": "tap 835,800",
+  "apis": []
+ },
+ {
+  "label": "back_vinyl",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "vinyl_play",
+  "action": "tap 1816,800",
+  "apis": []
+ },
+ {
+  "label": "vinyl_play_all",
+  "action": "tap 764,610",
+  "apis": []
+ },
+ {
+  "label": "close_vip_popup",
+  "action": "tap 100,501",
+  "apis": []
+ },
+ {
+  "label": "back_tohifi",
+  "action": "key 4",
+  "apis": []
+ },
+ {
+  "label": "tab_mine_final",
+  "action": "tap 648,124",
+  "apis": []
+ },
+ {
+  "label": "mine_recently_played2",
+  "action": "tap 784,640",
+  "apis": []
+ },
+ {
+  "label": "mine_recent_open",
+  "action": "tap 750,640",
+  "apis": []
+ },
+ {
+  "label": "rp_song",
+  "action": "tap 800,229",
+  "apis": []
+ },
+ {
+  "label": "rp_album",
+  "action": "tap 956,229",
+  "apis": []
+ },
+ {
+  "label": "rp_playlist",
+  "action": "tap 1112,229",
+  "apis": []
+ },
+ {
+  "label": "rp_audio",
+  "action": "tap 1292,229",
+  "apis": []
+ },
+ {
+  "label": "rp_podcast",
+  "action": "tap 1472,229",
+  "apis": []
+ },
+ {
+  "label": "rp_mv",
+  "action": "tap 1622,229",
+  "apis": []
+ }
+]

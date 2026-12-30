@@ -1,0 +1,22 @@
+# 依赖与产物
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 凭证 / 抓包原始数据：绝不提交
+.env
+.env.*
+*_env*.json
+apk-car/
+*.jsonl
+*.apk
+*.dex
+*.so
+*.mitm*
+*.pcap
+cookies*.txt
+
+# 本地临时
+tmp/
+out/
