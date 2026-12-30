@@ -6,6 +6,8 @@
   "main": "lib/car.js",
   "engines": { "node": ">=18" },
   "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --port 8787",
     "smoke": "node scripts/smoke_api.js",
     "smoke:car": "node scripts/smoke_api.js --channel car-cgi",
     "smoke:u6": "node scripts/smoke_api.js --channel u6-musics",

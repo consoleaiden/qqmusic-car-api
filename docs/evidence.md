@@ -54,7 +54,7 @@ X-QYOPI-Sign: <hex hmac-sha256>
 
 ## 3. 实测结果
 
-见 `data/test_report.json`：**PASS 58 / FAIL 0 / SKIP 2 / TOTAL 60**。
+见 `data/test_report.json`：**PASS 68 / FAIL 0 / SKIP 2 / TOTAL 70**。
 SKIP 两项及原因：
 - `opi:fcg_music_oauth_get_accesstoken.fcg` — 登录维护（刷新 token），需 `CAR_REFRESH_TOKEN`
 - `opi:fcg_music_report_iot_device_info.fcg` — 设备信息上报，抓包未带业务参数样本

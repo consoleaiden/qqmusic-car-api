@@ -32,6 +32,58 @@ def is_sensitive(key):
     return any(s == k or s in k for s in SENSITIVE)
 
 
+# 无登录凭证（无任何环境变量）也能拿到数据的接口（实测清单，见 README / 本地测试台）
+ANON_APIS = set("""music.qqmusicCar.HomePageSvr/GetNavTabConf
+music.qqmusicCar.HomePageSvr/GetRecmPageConfV3
+music.qqmusicCar.AdvertConfSvr/GetAdvertConf
+music.qqmusicCar.MinePageSvr/GetMineConfV3
+music.qqmusicCar.UniteConfSvr/GetUniteConfV3
+music.qqmusicCar.UniteConfSvr/GetTextConf
+music.qqmusicCar.UniteConfSvr/GetOrnamentConf
+music.qqmusicCar.HifiPageSvr/Get51AlbumInfo
+music.qqmusicCar.SingerInfoSvr/GetSingerInfo
+music.longRadioCar.LongRadioCarContent/GetChannelPage
+music.longRadioCar.LongRadioCarCategoryRelationServer/getFstClsInfo
+music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo
+music.longRadioCar.LongRadioCarModule/GetModuleContentPage
+music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop
+UniteConfig.UniteConfigRead/GetUniteConfig
+music.vipsalecgi.CarCashierCgi/GetCarVipCashier
+music.salecgi.ScanOrderCgi/PlaceScanOrder
+music.salecgi.ScanOrderCgi/GetScanOrderState
+music.salecgi.ScanOrderCgi/GetScanOrder
+music.shortUrl.sUrl/LongToShort
+opi:fcg_music_custom_search.fcg
+opi:fcg_music_custom_get_smartbox.fcg
+opi:fcg_music_custom_get_hotkeylist.fcg
+opi:fcg_music_custom_query_singer_list.fcg
+opi:fcg_music_custom_get_song_info_batch.fcg
+opi:fcg_music_custom_get_lyric.fcg
+opi:fcg_music_custom_get_album_detail.fcg
+opi:fcg_music_custom_get_songlist_detail.fcg
+opi:fcg_music_custom_individual_radio.fcg
+opi:fcg_music_custom_get_area.fcg
+opi:fcg_music_get_cdn_config.fcg
+opi:fcg_music_get_ocs_config.fcg
+opi:fcg_music_custom_get_toplist_info.fcg
+opi:fcg_music_custom_get_toplist.fcg
+opi:fcg_music_custom_get_songlist_meta.fcg
+opi:fcg_music_custom_get_singer_list.fcg
+opi:fcg_music_custom_get_singer_info.fcg
+opi:fcg_music_custom_get_singer_album.fcg
+opi:GetAlgorithmPlConf
+opi:GetPremiumAlbumList
+opi:GetSquareTab
+opi:IotCommerceListSoundQualityInfos
+opi:GetCommerceGlobalConf
+opi:GetPlayerStyleList
+opi:IotCommerceQueryUnblockInfo
+opi:ListMemberGuideItems
+opi:ListPopupQueue
+opi:GetSearchEntryConf
+opi:GetSimpleTrackInfoForSdkInit""".split())
+
+
 def redact_value(key, val):
     if is_sensitive(key):
         return "<REDACTED>"
@@ -352,6 +404,7 @@ def main():
         e["methods"] = sorted(e["methods"])
         # 控制样例数量
         e["samples"] = e["samples"][:4]
+        e["anon"] = k in ANON_APIS
 
     # 探索日志：label → apis（保留作页面覆盖证据）
     ui = []

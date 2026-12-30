@@ -89,6 +89,12 @@ const OPI_GET_PARAMS = {
   'fcg_music_custom_report_play_recently.fcg': { id: 371951260, type: 2 },
   'fcg_music_custom_report_listening_music.fcg': { PauseFlag: 'false', PlayList: '371951260,', RemainingTime: '180000', Songid: '371951260', Songmid: '001jiVJZ45D0Ee', SongPlayTime: '180000', Songtype: '13', speed: '1.0' },
   'fcg_music_oauth_get_accesstoken.fcg': { cmd: 'refreshToken' },
+  'fcg_music_custom_get_toplist_info.fcg': { page_size: 50, page: 0, top_id: 62 },
+  'fcg_music_custom_get_toplist.fcg': {},
+  'fcg_music_custom_get_songlist_meta.fcg': { category_id: 100823, cmd: 2, size: 20, page: 0 },
+  'fcg_music_custom_get_singer_list.fcg': { area: -100, page_num: 1, genre: -100, index: 'hot', type: -100 },
+  'fcg_music_custom_get_singer_info.fcg': { fav_state: 1, wiki: 1, page_index: 0, singer_id: 0, singer_mid: '0025NhlN2yWrP4', num_per_page: 1, order: 1 },
+  'fcg_music_custom_get_singer_album.fcg': { page_index: 0, singer_id: 0, singer_mid: '0025NhlN2yWrP4', num_per_page: 50, order: 0 },
 };
 
 // 开放平台 POST 接口参数模板
@@ -107,6 +113,10 @@ const OPI_POST_PARAMS = {
   GetSimpleTrackInfoForSdkInit: { song_id: [1340103], player_status: 0, simple_mode: 1 },
   AIDJAiAssist: { userMsgText: '', sessionID: '00000000-0000-0000-0000-000000000000', option: { context: { intent: 'continue' } } },
   PollAIDJAiAssistMessageChunk: { abortReason: 0, lastChunkIdx: 0, msgID: '00000000-0000-0000-0000-000000000000_0_0' },
+  GetAlgorithmPlConf: { placeholder: 'aiPlayList' },
+  GetPremiumAlbumList: { pageIndex: 1, pageSize: 10, order: 1 },
+  GetSquareTab: {},
+  GetSingerSecondPageTopFromOPI: { posFlag: 0 },
 };
 
 // ---------------------------------------------------------------
@@ -226,9 +236,11 @@ function summarize(d) {
         r.http = out.status;
         r.ret = out.ret;
         r.msg = out.msg;
-        r.ok = out.ret === 0;
+        const dr = out.data && typeof out.data === 'object' ? out.data : {};
+        r.ok = out.ret === 0 || (out.ret === undefined && dr.code === 0);
+        r.ret = out.ret === undefined ? dr.code : out.ret;
         r.dataKeys = out.data ? Object.keys(out.data).slice(0, 12) : null;
-        r.note = r.ok ? '' : String(out.msg);
+        r.note = r.ok ? '' : String(out.msg || dr.msg || '');
         if (out.data) r.counts = countArrays(out.data);
       }
     } catch (err) {

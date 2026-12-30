@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+'use strict';
+// QQ 音乐车机版 API 本地测试平台（零依赖，Node >= 18，仅用内置 http / fetch）
+// 启动：node server.js [--port 8787] [--host 127.0.0.1]
+// 打开：http://127.0.0.1:8787
+// 说明：默认不读取任何登录凭证（匿名模式），因此“无环境依赖 API”可直接拿到数据。
+//       整个平台完全自包含：只依赖 lib/car.js + lib/templates.js + data/apis.json，不需要 scripts/ 下的东西。
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { carCgi, h5Cgi, openApi } = require('./lib/car');
+const T = require('./lib/templates');
+
+const ROOT = __dirname;
+const PUBLIC = path.join(ROOT, 'public');
+const apps = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'apis.json'), 'utf8')).apis;
+
+const argv = process.argv.slice(2);
+const arg = (name, dflt) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] ? argv[i + 1] : dflt; };
+const PORT = parseInt(arg('port', process.env.PORT || '8787'), 10);
+const HOST = arg('host', '127.0.0.1');
+
+// ───────────── 接口索引：把 apis.json 与内置模板合并 ─────────────
+function buildIndex() {
+  const byApi = new Map();
+  for (const a of apps) if (a.channel !== 'cdn' && a.channel !== 'other') byApi.set(a.api, a);
+  const items = [];
+  for (const [id, t] of Object.entries(T)) {
+    const a = byApi.get(id);
+    if (!a) continue; // 模板里有、目录里没有的（老版本差异）直接忽略
+    items.push({
+      id, channel: a.channel, page: a.page || '', title: t.title,
+      module: a.module || null, method: a.method || null, opi_cmd: a.opi_cmd || null,
+      anon: !!t.anon, param: t.param || {},
+    });
+  }
+  // 目录里有、模板里没的（理论上没有）也列出来，标为不可匿名
+  for (const a of apps) {
+    if (a.channel === 'cdn' || a.channel === 'other') continue;
+    if (!T[a.api]) items.push({
+      id: a.api, channel: a.channel, page: a.page || '', title: '', module: a.module || null,
+      method: a.method || null, opi_cmd: a.opi_cmd || null, anon: false, param: {},
+    });
+  }
+  return items;
+}
+const INDEX = buildIndex();
+const CHANNEL_NAME = {
+  'car-cgi': '车机模块 carCgi',
+  'u6-musics': '会员 H5 h5Cgi',
+  'opi-get': '开放平台 GET',
+  'opi-post': '开放平台 POST',
+};
+
+// ───────────── 公共响应 ─────────────
+const json = (res, code, obj) => {
+  const body = Buffer.from(JSON.stringify(obj));
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': body.length, 'Cache-Control': 'no-store' });
+  res.end(body);
+};
+
+function readBody(req, limit = 2 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    let n = 0; const chunks = [];
+    req.on('data', (c) => { n += c.length; if (n > limit) { reject(new Error('请求体过大')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8') || ''));
+    req.on('error', reject);
+  });
+}
+
+// ───────────── 动态上下文：订单 ID / AI msgID ─────────────
+// 注意：扫码订单在新建后短时间内可能尚未落库（GetScanOrder 返回 14942724），
+// 因此这里每次都新建一个订单并校验其可查，成功后才缓存（约 3 分钟过期）。
+let ctx = { scanOrderID: null, aiMsgID: null, at: 0 };
+async function ensureScanOrder(force = false) {
+  if (!force && ctx.scanOrderID && Date.now() - ctx.at < 3 * 60 * 1000) return ctx.scanOrderID;
+  const param = T['music.salecgi.ScanOrderCgi/PlaceScanOrder'].param;
+  for (let i = 0; i < 4; i++) {
+    const out = await h5Cgi('music.salecgi.ScanOrderCgi', 'PlaceScanOrder', param);
+    const id = (out.data && out.data.scanOrderID) || null;
+    if (!id) continue;
+    const probe = await h5Cgi('music.salecgi.ScanOrderCgi', 'GetScanOrder', { scanOrderID: id });
+    if (probe.code === 0) { ctx.scanOrderID = id; ctx.at = Date.now(); return id; }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  throw new Error('未能创建可查询的扫码订单（PlaceScanOrder 连续未落库）');
+}
+async function ensureAiMsg(force = false) {
+  if (!force && ctx.aiMsgID && Date.now() - ctx.at < 10 * 60 * 1000) return ctx.aiMsgID;
+  const a = await openApi('AIDJAiAssist', T['opi:AIDJAiAssist'].param, { body: true });
+  const d = a.data || {};
+  const r = d.respMsg || {};
+  const id = r.msgId || (Array.isArray(r) && r[0] && r[0].msgId) || d.userMsgID || null;
+  if (!id) throw new Error('AIDJAiAssist 未返回 msgId（ret=' + a.ret + ' ' + (a.msg || '') + '）');
+  ctx.aiMsgID = id; ctx.at = Date.now();
+  return id;
+}
+
+const NOW = Date.now();
+function resolveParam(item, rawParam) {
+  const p = rawParam && typeof rawParam === 'object' ? rawParam : item.param;
+  // 深拷贝 + 替换占位符
+  let s = JSON.stringify(p)
+    .replace(/__NOW__/g, String(NOW))
+    .replace(/__AUTO__/g, item.anon ? 'AUTO' : 'AUTO');
+  const out = JSON.parse(s);
+  return out;
+}
+
+// ───────────── 调用单个接口 ─────────────
+function callOne(item, param) {
+  if (item.channel === 'car-cgi') return carCgi(item.module, item.method, param);
+  if (item.channel === 'u6-musics') {
+    const needH5 = ['GetCarVipCashier', 'PlaceScanOrder', 'GetScanOrder', 'GetScanOrderState', 'LongToShort', 'get_user_baseinfo_v2'].includes(item.method);
+    return needH5 ? h5Cgi(item.module, item.method, param) : carCgi(item.module, item.method, param);
+  }
+  if (item.channel === 'opi-get') return openApi(item.opi_cmd, param);
+  if (item.channel === 'opi-post') return openApi(item.opi_cmd, param, { body: true });
+  throw new Error('不支持的通道: ' + item.channel);
+}
+
+function shapeResult(item, out, param, ms) {
+  let ok, detail;
+  if (item.channel === 'opi-get' || item.channel === 'opi-post') {
+    const dr = out.data && typeof out.data === 'object' ? out.data : {};
+    ok = out.ret === 0 || (out.ret === undefined && dr.code === 0);
+    detail = { ret: out.ret === undefined ? dr.code : out.ret, sub_ret: dr.sub_ret, msg: out.msg || dr.msg || '', traceId: dr.traceId };
+  } else {
+    ok = out.code === 0;
+    detail = { code: out.code, outer: out.outer, msg: out.error && out.error.message || '' };
+  }
+  return {
+    api: item.id, ok, needsAuth: !ok && !!item.anon, channel: item.channel, title: item.title,
+    http: out.status, ms: ms || out.ms || 0, detail, param,
+    url: out.url, data: out.data === undefined ? out.raw : out.data, ts: Date.now(),
+  };
+}
+
+async function runItem(id, rawParam) {
+  const item = INDEX.find((x) => x.id === id);
+  if (!item) throw new Error('未知接口: ' + id);
+  const param = resolveParam(item, rawParam);
+  // 动态占位符解析
+  for (const k of Object.keys(param)) {
+    if (param[k] === '__AUTO__' || param[k] === 'AUTO') {
+      if (id.includes('PollAIDJAiAssistMessageChunk')) param[k] = await ensureAiMsg(false);
+      else if (id.includes('ScanOrderCgi')) param[k] = await ensureScanOrder(false);
+    }
+  }
+  const t0 = Date.now();
+  let out;
+  try {
+    out = await callOne(item, param);
+  } catch (e) {
+    return { api: id, ok: false, channel: item.channel, title: item.title, error: String(e.message || e), param, ms: Date.now() - t0, ts: Date.now() };
+  }
+  // 订单失效/未落库（14942724）：强制换一个刚创建的新订单再试（最多 3 次）
+  if (out.code === 14942724 && id.includes('ScanOrderCgi') && !id.includes('PlaceScanOrder')) {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const fresh = await ensureScanOrder(true);
+        param.scanOrderID = fresh;
+        out = await callOne(item, param);
+        if (out.code === 0) break;
+      } catch (e) { /* 继续重试 */ }
+    }
+  }
+  return shapeResult(item, out, param, Date.now() - t0);
+}
+
+// ───────────── 批量自测 ─────────────
+async function runSelftest({ ids, onlyAnon, channel } = {}) {
+  let list = INDEX.filter((x) => x.anon || !onlyAnon);
+  if (onlyAnon) list = list.filter((x) => x.anon);
+  if (channel) list = list.filter((x) => x.channel === channel);
+  if (ids && ids.length) list = INDEX.filter((x) => ids.includes(x.id));
+  const results = [];
+  for (const item of list) {
+    let r;
+    try { r = await runItem(item.id); } catch (e) { r = { api: item.id, ok: false, error: String(e.message || e) }; }
+    results.push(r);
+    const tag = r.ok ? 'PASS' : 'FAIL';
+    console.log(`${tag} ${String(r.channel || '').padEnd(10)} ${item.id.padEnd(60)} ${r.ok ? (r.ms + 'ms') : (r.detail && r.detail.msg) || r.error || ''}`);
+  }
+  const pass = results.filter((r) => r.ok).length;
+  return { generatedAt: new Date().toISOString(), mode: onlyAnon ? 'anonymous' : 'all', total: results.length, pass, fail: results.length - pass, results };
+}
+
+// ───────────── 路由 ─────────────
+const routes = {
+  'GET /api/health': () => ({ ok: true, name: 'qqmusic-car-api local test platform', apis: INDEX.length, anon: INDEX.filter((x) => x.anon).length, node: process.version }),
+  'GET /api/apis': () => ({
+    total: INDEX.length,
+    anonCount: INDEX.filter((x) => x.anon).length,
+    channels: Object.keys(CHANNEL_NAME),
+    items: INDEX,
+  }),
+  'GET /api/catalog': (req, res, { query }) => {
+    const id = query.get('id');
+    const a = apps.find((x) => x.api === id);
+    return a || { error: 'not found' };
+  },
+  'POST /api/call': async (req, body) => {
+    const { id, param } = body || {};
+    if (!id) return { error: '缺少 id' };
+    return runItem(id, param);
+  },
+  'POST /api/selftest': async (req, body) => runSelftest(body || {}),
+  'GET /api/context': () => ({ scanOrderID: ctx.scanOrderID, aiMsgID: ctx.aiMsgID, at: ctx.at }),
+};
+
+function serveStatic(req, res, pathname) {
+  let p = pathname === '/' ? '/index.html' : pathname;
+  const fp = path.join(PUBLIC, p);
+  if (!fp.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
+  fs.readFile(fp, (err, buf) => {
+    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('404'); }
+    const ext = path.extname(fp);
+    const type = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' }[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+    res.end(buf);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
+  const pathname = decodeURIComponent(u.pathname);
+  const key = `${req.method} ${pathname}`;
+  try {
+    if (routes[key]) {
+      let body = {};
+      if (req.method === 'POST') {
+        const raw = await readBody(req);
+        body = raw ? JSON.parse(raw) : {};
+        // 兼容表单
+        if (body && typeof body === 'object' && body.__form) body = JSON.parse(body.__form);
+      }
+      const out = await routes[key](req, body, { query: u.searchParams });
+      return json(res, 200, out);
+    }
+    if (pathname === '/api/selftest' && req.method === 'GET') {
+      const out = await runSelftest({ onlyAnon: u.searchParams.get('anon') !== '0' });
+      return json(res, 200, out);
+    }
+    if (req.method === 'GET') return serveStatic(req, res, pathname);
+    json(res, 404, { error: 'not found' });
+  } catch (e) {
+    json(res, 500, { error: String(e && e.message || e) });
+  }
+});
+
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`\n  QQ 音乐车机版 API 本地测试平台`);
+    console.log(`  → http://${HOST === '0.0.0.0' ? '127.0.0.1' : HOST}:${PORT}`);
+    console.log(`  共 ${INDEX.length} 个接口，其中 ${INDEX.filter((x) => x.anon).length} 个无环境依赖（匿名可测）\n`);
+  });
+}
+module.exports = { server, runSelftest, runItem, INDEX };

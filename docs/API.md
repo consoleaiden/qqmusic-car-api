@@ -50,7 +50,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 
 ## 1. 功能板块 → API 对照总表
 
-| 页面/板块/按钮 | API | 关键参数 | 通道 | 实测 |
+| 页面/板块/按钮 | API | 关键参数 | 通道 | 实测（带登录凭证）/ 匿名 |
 | --- | --- | --- | --- | --- |
 | 顶部导航 Tab 我的/推荐/全景声/高品质/听书（无底部导航栏） | `music.qqmusicCar.HomePageSvr/GetNavTabConf` | {} | 车机 musics.fcg | 已实测 PASS |
 | 我的 → 最近播放（歌曲/专辑/歌单/有声/播客/MV） | `opi:fcg_music_custom_get_play_recently.fcg` | type=1/2/3/4/6/12 | 开放平台 GET | 已实测 PASS |
@@ -91,7 +91,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `UniteConfig.UniteConfigRead/GetUniteConfig`
 
 - 功能：统一配置(主题/装扮/活动)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`UniteConfig.UniteConfigRead`　method：`GetUniteConfig`
 - 请求参数样例（已脱敏）：
   ```json
@@ -104,7 +104,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.HomePageSvr/GetNavTabConf`
 
 - 功能：顶部导航 Tab 配置(我的/推荐/全景声/高品质/听书)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.HomePageSvr`　method：`GetNavTabConf`
 - 请求参数样例（已脱敏）：
   ```json
@@ -117,7 +117,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.UniteConfSvr/GetTextConf`
 
 - 功能：文案配置
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.UniteConfSvr`　method：`GetTextConf`
 - 请求参数样例（已脱敏）：
   ```json
@@ -130,7 +130,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.UniteConfSvr/GetUniteConfV3`
 
 - 功能：统一配置 V3
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.UniteConfSvr`　method：`GetUniteConfV3`
 - 请求参数样例（已脱敏）：
   ```json
@@ -145,7 +145,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.HifiPageSvr/Get51AlbumInfo`
 
 - 功能：5.1 环绕声专辑
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：8 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：8 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.HifiPageSvr`　method：`Get51AlbumInfo`
 - 请求参数样例（已脱敏）：
   ```json
@@ -160,7 +160,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.longRadioCar.LongRadioCarCategoryRelationServer/getFstClsInfo`
 
 - 功能：全部分类→一级分类
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.longRadioCar.LongRadioCarCategoryRelationServer`　method：`getFstClsInfo`
 - 请求参数样例（已脱敏）：
   ```json
@@ -173,7 +173,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.longRadioCar.LongRadioCarCategoryRelationServer/getSndClsInfo`
 
 - 功能：分类列表(玄幻/悬疑推理/全部小说)+ 筛选/排序(付费方式/热门/最新)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：14 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：14 次　匿名可测：是（无需登录即可取数）
 - module：`music.longRadioCar.LongRadioCarCategoryRelationServer`　method：`getSndClsInfo`
 - 请求参数样例（已脱敏）：
   ```json
@@ -186,7 +186,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.longRadioCar.LongRadioCarContent/GetChannelPage`
 
 - 功能：听书首页 v_shelf(全部分类/相声小品/全部小说/最近播放/热门小说榜)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
 - module：`music.longRadioCar.LongRadioCarContent`　method：`GetChannelPage`
 - 请求参数样例（已脱敏）：
   ```json
@@ -199,7 +199,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.longRadioCar.LongRadioCarModule/GetModuleContentPage`
 
 - 功能：模块内容页(相声小品)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.longRadioCar.LongRadioCarModule`　method：`GetModuleContentPage`
 - 请求参数样例（已脱敏）：
   ```json
@@ -212,7 +212,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.longRadioCar.LongRadioCarToplist/LongRadioCarGetTop`
 
 - 功能：热门小说榜/飙升榜/新书榜/VIP 榜
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
 - module：`music.longRadioCar.LongRadioCarToplist`　method：`LongRadioCarGetTop`
 - 请求参数样例（已脱敏）：
   ```json
@@ -227,7 +227,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.MinePageSvr/GetMineConfV3`
 
 - 功能：我的页配置(最近播放/我的收藏/本地音乐/自建歌单/会员中心/定制主题)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：3 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.MinePageSvr`　method：`GetMineConfV3`
 - 请求参数样例（已脱敏）：
   ```json
@@ -240,7 +240,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.UniteConfSvr/GetOrnamentConf`
 
 - 功能：装扮中心/播放器样式
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.UniteConfSvr`　method：`GetOrnamentConf`
 - 请求参数样例（已脱敏）：
   ```json
@@ -255,7 +255,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.HomePageSvr/GetRecmPageConfV3`
 
 - 功能：首页推荐卡片配置(For You/每日30首/听歌报告/百万收藏)
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：4 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：5 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.HomePageSvr`　method：`GetRecmPageConfV3`
 - 请求参数样例（已脱敏）：
   ```json
@@ -270,7 +270,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.AdvertConfSvr/GetAdvertConf`
 
 - 功能：广告位配置
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.AdvertConfSvr`　method：`GetAdvertConf`
 - 请求参数样例（已脱敏）：
   ```json
@@ -285,11 +285,12 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.qqmusicCar.SingerInfoSvr/GetSingerInfo`
 
 - 功能：播放页更多→歌手
-- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：1 次
+- 宿主：`car.y.qq.com`　通道：`car-cgi`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
 - module：`music.qqmusicCar.SingerInfoSvr`　method：`GetSingerInfo`
 - 请求参数样例（已脱敏）：
   ```json
   {"singer_mid": "004Nd1Ks0sVf8b"}
+  {"singer_mid": "0025NhlN2yWrP4"}
   ```
 - 响应字段（ret=0）：`code`、`ts`、`start_ts`、`traceid`、`music.qqmusicCar.SingerInfoSvr.GetSingerInfo`
   - data 内字段：`errMsg`、`singer`、`album_num`、`concern_num`、`concern_status`
@@ -301,7 +302,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `userInfo.BaseUserInfoServer/get_user_baseinfo_v2`
 
 - 功能：基础用户信息
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：1 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - module：`userInfo.BaseUserInfoServer`　method：`get_user_baseinfo_v2`
 - 请求参数样例（已脱敏）：
   ```json
@@ -315,7 +316,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.salecgi.ScanOrderCgi/GetScanOrder`
 
 - 功能：查询扫码订单
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：42 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：43 次　匿名可测：是（无需登录即可取数）
 - module：`music.salecgi.ScanOrderCgi`　method：`GetScanOrder`
 - 请求参数样例（已脱敏）：
   ```json
@@ -328,7 +329,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.salecgi.ScanOrderCgi/GetScanOrderState`
 
 - 功能：轮询订单状态
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：42 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：43 次　匿名可测：是（无需登录即可取数）
 - module：`music.salecgi.ScanOrderCgi`　method：`GetScanOrderState`
 - 请求参数样例（已脱敏）：
   ```json
@@ -341,7 +342,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.salecgi.ScanOrderCgi/PlaceScanOrder`
 
 - 功能：扫码下单
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：5 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：6 次　匿名可测：是（无需登录即可取数）
 - module：`music.salecgi.ScanOrderCgi`　method：`PlaceScanOrder`
 - 请求参数样例（已脱敏）：
   ```json
@@ -354,7 +355,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.shortUrl.sUrl/LongToShort`
 
 - 功能：长链转短链
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：5 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：6 次　匿名可测：是（无需登录即可取数）
 - module：`music.shortUrl.sUrl`　method：`LongToShort`
 - 请求参数样例（已脱敏）：
   ```json
@@ -367,7 +368,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `music.vipsalecgi.CarCashierCgi/GetCarVipCashier`
 
 - 功能：车机会员收银台
-- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：5 次
+- 宿主：`u6.y.qq.com`　通道：`u6-musics`　抓包出现：6 次　匿名可测：是（无需登录即可取数）
 - module：`music.vipsalecgi.CarCashierCgi`　method：`GetCarVipCashier`
 - 请求参数样例（已脱敏）：
   ```json
@@ -377,14 +378,14 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - 响应字段（ret=0）：`code`、`ts`、`start_ts`、`traceid`、`req_0`、`req_1`、`req_2`、`req_3`、`req_4`、`req_5`
   - data 内字段：`cashier`、`banners`、`channelID`、`priorities`、`extra`
 
-## 4. 开放平台 music_open_api.fcg（GET 查询类）（25 个）
+## 4. 开放平台 music_open_api.fcg（GET 查询类）（31 个）
 
 ### 专辑页/听书详情/有声详情
 
 #### `opi:fcg_music_custom_get_album_detail.fcg`
 
 - 功能：专辑/有声书详情
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：42 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：44 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_album_detail.fcg`
 - query 参数（35）：`album_id`, `album_mid`, `extr_info_key`, `fav_state`, `page`, `size`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`, `begin`, `begin_song_id`, `sort_conf`, `token`, `sort_by`
 - 业务参数：`album_id=13210184`；`album_mid=`；`extr_info_key=<REDACTED>`；`fav_state=1`；`page=0`；`size=1`；`begin=0`；`begin_song_id=270384124`；`sort_conf=2`；`token=<REDACTED>`；`sort_by=-3`
@@ -395,7 +396,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_get_cdn_config.fcg`
 
 - 功能：CDN 域名配置
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_get_cdn_config.fcg`
 - query 参数（28）：`guid`, `use_new_domain`, `protocol`, `use_ipv6`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`guid=<REDACTED>`；`use_new_domain=1`；`protocol=1`；`use_ipv6=<REDACTED>`
@@ -404,7 +405,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_get_ocs_config.fcg`
 
 - 功能：OCS/配置下发
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_get_ocs_config.fcg`
 - query 参数（24）：`opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`vipProfit`、`vipIcon`、`clientParams`、`atmosConfig`、`excellentConfig`、`volume`、`soundEffectinfos`、`customSoundEffects`、`blockVoiceInfos`、`masterTapeConfig`、`appClientParams`、`sqLiteConfig`、`picRegReplaceConfig`、`multiTracksEffect`
@@ -412,7 +413,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_report_iot_device_info.fcg`
 
 - 功能：上报 IoT 设备信息
-- 宿主：`qplaycloud.y.qq.com`　通道：`opi-get`　抓包出现：2 次
+- 宿主：`qplaycloud.y.qq.com`　通道：`opi-get`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_report_iot_device_info.fcg`
 - query 参数（7）：`app_id`, `deviceInfo`, `device_id`, `opi_cmd`, `sign_version`, `timestamp`, `sign`
 - 业务参数：`deviceInfo={"androidrom":"PD2344","…<TRUNC>`；`sign=<REDACTED>`
@@ -423,7 +424,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_oauth_get_accesstoken.fcg`
 
 - 功能：刷新开放平台 access_token
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_oauth_get_accesstoken.fcg`
 - query 参数（25）：`cmd`, `qqmusic_refresh_token`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`cmd=refreshToken`；`qqmusic_refresh_token=<REDACTED>`
@@ -434,7 +435,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_buy_record.fcg`
 
 - 功能：购买记录
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_buy_record.fcg`
 - query 参数（26）：`pageToken`, `tag`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`pageToken=<REDACTED>`；`tag=1`
@@ -443,7 +444,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_songlist_self.fcg`
 
 - 功能：自建歌单列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_get_songlist_self.fcg`
 - query 参数（24）：`opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`data`
@@ -451,7 +452,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_oper_songlist_square.fcg`
 
 - 功能：歌单广场操作(cmd=3)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_oper_songlist_square.fcg`
 - query 参数（26）：`cmd`, `dissid`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`cmd=3`；`dissid=<REDACTED>`
@@ -462,7 +463,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_rpc_green_vip_info.fcg`
 
 - 功能：绿钻会员信息
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_rpc_green_vip_info.fcg`
 - query 参数（25）：`need_acct_info`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`need_acct_info=1`
@@ -473,7 +474,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_get_fav_album_list.fcg`
 
 - 功能：收藏专辑列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_get_fav_album_list.fcg`
 - query 参数（27）：`limit`, `offset`, `type`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`limit=200`；`offset=0`；`type=2`
@@ -484,7 +485,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_get_long_audio_fav_list.fcg`
 
 - 功能：收藏有声列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：2 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_get_long_audio_fav_list.fcg`
 - query 参数（27）：`limit`, `offset`, `type`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`limit=500`；`offset=0`；`type=2`
@@ -495,7 +496,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_therapy_list.fcg`
 
 - 功能：疗愈/助眠列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_get_therapy_list.fcg`
 - query 参数（24）：`opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`list`、`enter_page_file`
@@ -503,7 +504,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_individual_radio.fcg`
 
 - 功能：个性电台
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_individual_radio.fcg`
 - query 参数（25）：`scene`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`scene=0`
@@ -514,7 +515,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_otherplat_listeninglist.fcg`
 
 - 功能：其他平台迁移歌单
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：2 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_get_otherplat_listeninglist.fcg`
 - query 参数（24）：`opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`ct`、`cv`、`updateTimestampSec`、`playList`、`listeningSongID`、`text`、`keepSec`、`song_name`、`singer_name`、`pic`
@@ -524,7 +525,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_area.fcg`
 
 - 功能：内容专区(排行榜/分类)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：7 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：8 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_area.fcg`
 - query 参数（26）：`id`, `types`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`id=660`；`types=1004,1006,1005`
@@ -535,7 +536,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_hotkeylist.fcg`
 
 - 功能：热搜榜/搜索发现
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：5 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_hotkeylist.fcg`
 - query 参数（26）：`mod`, `t`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`mod=1`；`t=0,2,1,5,6,9`
@@ -544,7 +545,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_smartbox.fcg`
 
 - 功能：输入联想
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_smartbox.fcg`
 - query 参数（25）：`w`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`w=l`
@@ -553,7 +554,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_search.fcg`
 
 - 功能：搜索结果(t=999综合/0歌曲/3歌单/8专辑/15歌手/12有声/视频)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：7 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：8 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_search.fcg`
 - query 参数（33）：`num`, `exclude_types`, `file_format`, `w`, `max_file_type`, `p`, `source`, `support_dolby`, `t`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`num=30`；`exclude_types=`；`file_format=264`；`w=慌啥子嘛`；`max_file_type=50`；`p=1`；`source=0`；`support_dolby=0`；`t=12`
@@ -564,7 +565,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_query_singer_list.fcg`
 
 - 功能：歌手列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_query_singer_list.fcg`
 - query 参数（27）：`page`, `query`, `page_size`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`page=1`；`query=love`；`page_size=20`
@@ -575,7 +576,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_song_info_batch.fcg`
 
 - 功能：批量歌曲信息(含播放链接)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：22 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：34 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_song_info_batch.fcg`
 - query 参数（29）：`no_url`, `player_status`, `song_id`, `song_mid`, `song_token`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`no_url=0`；`player_status=1`；`song_id=1340103`；`song_mid=`；`song_token=<REDACTED>`
@@ -586,7 +587,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_lyric.fcg`
 
 - 功能：歌词(QRC)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：9 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：12 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_lyric.fcg`
 - query 参数（27）：`qrc_no_enc`, `song_id`, `song_mid`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`qrc_no_enc=0`；`song_id=371951260`；`song_mid=001jiVJZ45D0Ee`
@@ -595,7 +596,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_report_listening_music.fcg`
 
 - 功能：上报收听(听歌报告/猜你喜欢)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：8 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：12 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_report_listening_music.fcg`
 - query 参数（32）：`PauseFlag`, `PlayList`, `RemainingTime`, `Songid`, `Songmid`, `SongPlayTime`, `Songtype`, `speed`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`PauseFlag=false`；`PlayList=731759374,575619120,5757…<TRUNC>`；`RemainingTime=213930`；`Songid=371951260`；`Songmid=001jiVJZ45D0Ee`；`SongPlayTime=213930`；`Songtype=13`；`speed=1.0`
@@ -604,7 +605,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_report_play_recently.fcg`
 
 - 功能：上报最近播放
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：10 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：14 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_report_play_recently.fcg`
 - query 参数（27）：`id`, `type`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`, `auxillary_id`
 - 业务参数：`id=371951260`；`type=2`；`auxillary_id=13210184`
@@ -615,31 +616,80 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:fcg_music_custom_get_play_recently.fcg`
 
 - 功能：最近播放(type=1歌曲/2专辑/3歌单/4有声/6播客/12MV/14?)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：19 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：19 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_custom_get_play_recently.fcg`
 - query 参数（26）：`type`, `updateTime`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`type=1`；`updateTime=0`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`data`、`updateTime`
+
+### 未分类
+
+#### `opi:fcg_music_custom_get_singer_album.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_singer_album.fcg`
+- query 参数（29）：`page_index`, `singer_id`, `singer_mid`, `num_per_page`, `order`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 业务参数：`page_index=0`；`singer_id=0`；`singer_mid=0025NhlN2yWrP4`；`num_per_page=50`；`order=0`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`total`、`album_list`、`has_more`
+
+#### `opi:fcg_music_custom_get_singer_info.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：3 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_singer_info.fcg`
+- query 参数（31）：`fav_state`, `wiki`, `page_index`, `singer_id`, `singer_mid`, `num_per_page`, `order`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 业务参数：`fav_state=1`；`wiki=1`；`page_index=0`；`singer_id=0`；`singer_mid=0025NhlN2yWrP4`；`num_per_page=1`；`order=1`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`singer_id`、`singer_name`、`singer_translator_name`、`singer_mid`、`area`、`singer_pic`、`song_sum`、`songlist`、`wikiInfo`、`fav_state`、`type`、`identity`、`has_more`、`concern_num`
+
+#### `opi:fcg_music_custom_get_singer_list.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_singer_list.fcg`
+- query 参数（29）：`area`, `page_num`, `genre`, `index`, `type`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 业务参数：`area=-100`；`page_num=1`；`genre=-100`；`index=hot`；`type=-100`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`singer_list`、`hot_singer_list`
+
+#### `opi:fcg_music_custom_get_songlist_meta.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：4 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_songlist_meta.fcg`
+- query 参数（28）：`category_id`, `cmd`, `size`, `page`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 业务参数：`category_id=100823`；`cmd=2`；`size=20`；`page=0`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`diss_info`、`has_more`
+
+#### `opi:fcg_music_custom_get_toplist.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_toplist.fcg`
+- query 参数（24）：`opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`group_list`
+
+#### `opi:fcg_music_custom_get_toplist_info.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`fcg_music_custom_get_toplist_info.fcg`
+- query 参数（27）：`page_size`, `page`, `top_id`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
+- 业务参数：`page_size=50`；`page=0`；`top_id=62`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`top_id`、`top_type`、`listen_num`、`total_num`、`top_name`、`top_desc`、`top_header_pic`、`top_banner_pic`、`songlist`、`has_more`、`updateTime`、`tracklist`
 
 ### 歌单详情
 
 #### `opi:fcg_music_custom_get_songlist_detail.fcg`
 
 - 功能：歌单详情
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：5 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：9 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`fcg_music_custom_get_songlist_detail.fcg`
 - query 参数（31）：`lastUpdateTime`, `page_size`, `page`, `pagemode`, `passback`, `dissid`, `source`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`lastUpdateTime=0`；`page_size=50`；`page=0`；`pagemode=0`；`passback=`；`dissid=<REDACTED>`；`source=0`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`diss_id`、`diss_title`、`hot`、`owner_flag`、`pic_url`、`total_num`、`automix`、`song_list`、`play_cnt`、`fav_cnt`、`has_more`、`desc`、`passback`、`lastUpdateTime`
 
-## 5. 开放平台 music_open_api.fcg（POST  commerce / AI 类）（14 个）
+## 5. 开放平台 music_open_api.fcg（POST  commerce / AI 类）（18 个）
 
 ### 会员/高品质
 
 #### `opi:ListMemberGuideItems`
 
 - 功能：会员引导项
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：14 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：20 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`ListMemberGuideItems`
 - POST cgi 字段：`opi_cmd`、`params`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -650,7 +700,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:IotCommerceRegisterPushDeviceInfo`
 
 - 功能：注册推送设备
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：2 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`IotCommerceRegisterPushDeviceInfo`
 - POST cgi 字段：`opi_cmd`、`qqmusic`
 - POST comm 字段：`aes_version`、`app_id`、`bus_cv`、`chid`、`client_ip`、`com_sdk_ct`、`com_sdk_cv`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`sign_version`、`timestamp`、`uid`、`user_login_type`
@@ -661,7 +711,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetSearchEntryConf`
 
 - 功能：搜索页入口配置(歌手/排行榜/分类歌单/热搜)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：5 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`GetSearchEntryConf`
 - POST cgi 字段：`opi_cmd`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -672,9 +722,9 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetSimpleTrackInfoForSdkInit`
 
 - 功能：简化曲目信息(SDK 初始化/播放队列)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：5 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：6 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`GetSimpleTrackInfoForSdkInit`
-- POST cgi 字段：`opi_cmd`、`song_id`、`player_status`、`simple_mode`、`song_token`
+- POST cgi 字段：`opi_cmd`、`song_id`、`player_status`、`simple_mode`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`songlist`、`simple_songlist`
 
@@ -683,7 +733,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:IotCommerceQueryUnblockInfo`
 
 - 功能：播放拦截/试听权限判定
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：2 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：3 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`IotCommerceQueryUnblockInfo`
 - POST cgi 字段：`opi_cmd`、`blockID`、`bizType`、`code`、`access`、`cOrder`、`unplayCode`、`bizID`、`darkMode`、`scene`
 - POST comm 字段：`aes_version`、`app_id`、`bus_cv`、`chid`、`client_ip`、`com_sdk_ct`、`com_sdk_cv`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`sign_version`、`timestamp`、`uid`、`user_login_type`
@@ -694,7 +744,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetCommerceCardInfo`
 
 - 功能：商业化引导卡片
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：5 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：8 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`GetCommerceCardInfo`
 - POST cgi 字段：`opi_cmd`、`upgrade`、`upgradeNum`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -705,7 +755,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:AIDJAiAssist`
 
 - 功能：AI 助手对话
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`AIDJAiAssist`
 - POST cgi 字段：`opi_cmd`、`userMsgText`、`sessionID`、`option`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -714,7 +764,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetAIDJSongText`
 
 - 功能：AI DJ 歌曲解说文本
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：76 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：76 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`GetAIDJSongText`
 - POST cgi 字段：`opi_cmd`、`sessionId`、`songId`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -723,7 +773,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetAiDJSongTTS`
 
 - 功能：AI DJ 解说 TTS
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：4 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：4 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`GetAiDJSongTTS`
 - POST cgi 字段：`opi_cmd`、`text`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -732,18 +782,52 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:PollAIDJAiAssistMessageChunk`
 
 - 功能：拉取 AI 回复分片(流式)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：26 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：26 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`PollAIDJAiAssistMessageChunk`
 - POST cgi 字段：`opi_cmd`、`abortReason`、`lastChunkIdx`、`msgID`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`retCode`、`retMsg`、`safety`、`respMsg`
+
+### 未分类
+
+#### `opi:GetAlgorithmPlConf`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`GetAlgorithmPlConf`
+- POST cgi 字段：`opi_cmd`、`placeholder`
+- POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`code`、`msg`、`info`、`timestamp`
+
+#### `opi:GetPremiumAlbumList`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`GetPremiumAlbumList`
+- POST cgi 字段：`opi_cmd`、`pageIndex`、`pageSize`、`order`
+- POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`tags`、`albums`、`has_more`
+
+#### `opi:GetSingerSecondPageTopFromOPI`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
+- opi_cmd：`GetSingerSecondPageTopFromOPI`
+- POST cgi 字段：`opi_cmd`、`posFlag`
+- POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`newAlbumInfo`、`oftenListenSingerList`
+
+#### `opi:GetSquareTab`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：2 次　匿名可测：是（无需登录即可取数）
+- opi_cmd：`GetSquareTab`
+- POST cgi 字段：`opi_cmd`
+- POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
+- 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`tabList`
 
 ### 设置→装扮中心 / 播放页
 
 #### `opi:GetPlayerStyleList`
 
 - 功能：播放器样式列表(黑胶/唱片机)
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：7 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：7 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`GetPlayerStyleList`
 - POST cgi 字段：`opi_cmd`、`page_index`、`type`、`page_size`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -754,7 +838,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:GetCommerceGlobalConf`
 
 - 功能：全局商业化配置
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：3 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：3 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`GetCommerceGlobalConf`
 - POST cgi 字段：`opi_cmd`
 - POST comm 字段：`aes_version`、`app_id`、`bus_cv`、`chid`、`client_ip`、`com_sdk_ct`、`com_sdk_cv`、`ct`、`cv`、`device_id`、`opi_device_id`、`qimei36`、`qqmusic_open_appid`、`sign_version`、`timestamp`、`uid`
@@ -765,7 +849,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:IotCommerceListSoundQualityInfos`
 
 - 功能：可用音质档位列表
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：3 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：3 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`IotCommerceListSoundQualityInfos`
 - POST cgi 字段：`opi_cmd`
 - POST comm 字段：`aes_version`、`app_id`、`bus_cv`、`chid`、`client_ip`、`com_sdk_ct`、`com_sdk_cv`、`ct`、`cv`、`device_id`、`opi_device_id`、`qimei36`、`qqmusic_open_appid`、`sign_version`、`timestamp`、`uid`
@@ -776,7 +860,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `opi:ListPopupQueue`
 
 - 功能：弹窗队列
-- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-post`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
 - opi_cmd：`ListPopupQueue`
 - POST cgi 字段：`opi_cmd`、`extra`、`scene`
 - POST comm 字段：`aes_version`、`app_id`、`brand`、`bus_cv`、`car_type`、`chid`、`client_ip`、`ct`、`cv`、`device_id`、`login_type`、`opi_device_id`、`qimei36`、`qqmusic_access_token`、`qqmusic_open_appid`、`qqmusic_open_id`、`screen_id`、`sign`、`sign_version`、`stream_format`、`tech_version`、`timestamp`、`uid`、`user_login_type`
@@ -789,21 +873,21 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:ad.tencentmusic.com/config/uni`
 
 - 功能：广告统一配置
-- 宿主：`ad.tencentmusic.com`　通道：`other`　抓包出现：1 次
+- 宿主：`ad.tencentmusic.com`　通道：`other`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（6）：`mid`, `userId`, `userIdType`, `reqType`, `memberLevel`, `uuid`
 - 业务参数：`mid=1580803053957682983`；`userId=84339075`；`userIdType=0`；`reqType=1`；`memberLevel=0`；`uuid=<REDACTED>`
 
 #### `host:ad.tencentmusic.com/sdk/config`
 
 - 功能：广告 SDK 配置
-- 宿主：`ad.tencentmusic.com`　通道：`other`　抓包出现：3 次
+- 宿主：`ad.tencentmusic.com`　通道：`other`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`version`
 - 业务参数：`version=v_20261209113652`
 
 #### `host:c.y.qq.com/base/fcgi-bin/fcg_check`
 
 - 功能：出口 IP 检测
-- 宿主：`c.y.qq.com`　通道：`other`　抓包出现：3 次
+- 宿主：`c.y.qq.com`　通道：`other`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（2）：`cid`, `uin`
 - 业务参数：`cid=205365557`；`uin=<REDACTED>`
 - 响应字段（ret=None）：`ipv4`
@@ -811,18 +895,18 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:c6.y.qq.com/base/fcgi-bin/getsession`
 
 - 功能：会话/登录态
-- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：6 次
+- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：6 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:c6.y.qq.com/musichall/fcgi-bin/fcg_iphone_lua_scripts.fcg`
 
 - 功能：Lua 脚本下发
-- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：8 次
+- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：9 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=None）：`msg`、`patchs`
 
 #### `host:httpdns.kg.qq.com/api/v2/d`
 
 - 功能：HTTPDNS 解析
-- 宿主：`httpdns.kg.qq.com`　通道：`other`　抓包出现：3 次
+- 宿主：`httpdns.kg.qq.com`　通道：`other`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（2）：`format`, `host`
 - 业务参数：`format=json`；`host=tmead.y.qq.com`
 - 响应字段（ret=None）：`retCode`、`msg`、`data`
@@ -830,49 +914,49 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:report.tencentmusic.com/api/v1/crash`
 
 - 功能：崩溃上报
-- 宿主：`report.tencentmusic.com`　通道：`other`　抓包出现：4 次
+- 宿主：`report.tencentmusic.com`　通道：`other`　抓包出现：4 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`aid`
 - 业务参数：`aid=d025501e-c7a2-4c04-8d18-…<TRUNC>`
 
 #### `host:report.tencentmusic.com/api/v1/perf`
 
 - 功能：性能上报
-- 宿主：`report.tencentmusic.com`　通道：`other`　抓包出现：5 次
+- 宿主：`report.tencentmusic.com`　通道：`other`　抓包出现：5 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:stat.y.qq.com/sdk/fcgi-bin/sdk.fcg`
 
 - 功能：灯塔统计 SDK
-- 宿主：`stat.y.qq.com`　通道：`other`　抓包出现：43 次
+- 宿主：`stat.y.qq.com`　通道：`other`　抓包出现：50 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=0）：`code`、`msg`
 
 #### `host:stat6.y.qq.com/android/fcgi-bin/imusic_tj`
 
 - 功能：客户端行为上报
-- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：25 次
+- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：29 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=0）：`code`、`msg`
 
 #### `host:stat6.y.qq.com/ext/fcgi-bin/fcg_web_access_stat.fcg`
 
 - 功能：H5 访问统计
-- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：11 次
+- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：12 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=0）：`code`、`subcode`、`message`
 
 #### `host:stat6.y.qq.com/h5/`
 
 - 功能：H5 统计上报
-- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：5 次
+- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：6 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=None）：`Code`、`Message`
 
 #### `host:stat6.y.qq.com/sdk/fcgi-bin/sdk.fcg`
 
 - 功能：灯塔统计 SDK
-- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：54 次
+- 宿主：`stat6.y.qq.com`　通道：`other`　抓包出现：59 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=0）：`code`、`msg`
 
 #### `host:tmead.y.qq.com/mareportsimp/ReportSimpleBatch`
 
 - 功能：广告曝光上报
-- 宿主：`tmead.y.qq.com`　通道：`other`　抓包出现：4 次
+- 宿主：`tmead.y.qq.com`　通道：`other`　抓包出现：4 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=None）：`ret_code`、`err_msg`
 
 ### 我的→会员中心
@@ -880,12 +964,12 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:y.qq.com/favicon.ico`
 
 - 功能：H5 站点图标
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：4 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：5 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:y.qq.com/lib/commercial/tracer/dyeing.json`
 
 - 功能：H5 埋点/染色配置
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：5 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：6 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`r`
 - 业务参数：`r=0.0435471554715301`
 - 响应字段（ret=None）：`data`
@@ -893,19 +977,19 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:y.qq.com/mediastyle/global/fonts/gilroy-bold.otf`
 
 - 功能：H5 字体资源
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：5 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：6 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:y.qq.com/n2/m/basic/client/carvip/home/index.html`
 
 - 功能：车机会员 H5(收银台/权益页)
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：4 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：5 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（13）：`aid`, `cOrder`, `carid`, `entry`, `sg`, `showCloseBtn`, `songid`, `tab1`, `tab2`, `token`, `tokenuin`, `ts`, `vcbiz`
 - 业务参数：`aid=music.car.sdk.song.svip`；`cOrder=`；`carid=10049404`；`entry=2`；`sg=<REDACTED>`；`showCloseBtn=1`；`songid=664069`；`tab1=svip`；`tab2=cjhy`；`token=<REDACTED>`；`tokenuin=<REDACTED>`；`ts=1798598456`；`vcbiz=10049404`
 
 #### `host:y.qq.com/n2/m/basic/client/carvip/vip_center/index.html`
 
 - 功能：车机会员 H5(收银台/权益页)
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（11）：`aid`, `cOrder`, `carid`, `sg`, `showCloseBtn`, `tab1`, `tab2`, `token`, `tokenuin`, `ts`, `vcbiz`
 - 业务参数：`aid=music.car.vipCard.vip`；`cOrder=`；`carid=10049404`；`sg=<REDACTED>`；`showCloseBtn=1`；`tab1=svip`；`tab2=cjhy`；`token=<REDACTED>`；`tokenuin=<REDACTED>`；`ts=1798597840`；`vcbiz=10049404`
 
@@ -914,17 +998,17 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:113.96.19.166/maproxy/getPbCompressAd`
 
 - 功能：压缩广告(按 IP 直连)
-- 宿主：`113.96.19.166`　通道：`other`　抓包出现：3 次
+- 宿主：`113.96.19.166`　通道：`other`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:14.116.241.68/maproxy/getPbCompressAd`
 
 - 功能：压缩广告(按 IP 直连)
-- 宿主：`14.116.241.68`　通道：`other`　抓包出现：3 次
+- 宿主：`14.116.241.68`　通道：`other`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:tmead.y.qq.com/maproxy/getAd`
 
 - 功能：广告请求
-- 宿主：`tmead.y.qq.com`　通道：`other`　抓包出现：2 次
+- 宿主：`tmead.y.qq.com`　通道：`other`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 - 响应字段（ret=0）：`ret`、`user_info`、`rpt_msg_pos_ad_info`、`msg`、`time`、`rpt_msg_neg_feedback`、`cookie`、`ad_channel_id`、`req_type`、`seq`、`piano_error`、`use_local_clock`、`conf_update_time`、`disable_feature_splash`、`ad_cache_list`、`dynamic_splash_ecpm_floor`、`local_cache_pick`、`gdt_contract_splash_pak`、`gdt_contract_splash_pak_ver`、`real_member_level`
 
 ### 播放页→AI 伴听
@@ -932,7 +1016,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `host:szugcfile.y.qq.com/iotmodiovoice`
 
 - 功能：AI DJ 语音(TTS)静态音频
-- 宿主：`szugcfile.y.qq.com`　通道：`other`　抓包出现：9 次
+- 宿主：`szugcfile.y.qq.com`　通道：`other`　抓包出现：9 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`sign`
 - 业务参数：`sign=<REDACTED>`
 
@@ -940,30 +1024,30 @@ H5 车机会员中心 ───────────────► y.qq.com/
 
 #### `host:127.0.0.1/vod.p2p.com/ping_server`
 
-- 宿主：`127.0.0.1`　通道：`other`　抓包出现：1 次
+- 宿主：`127.0.0.1`　通道：`other`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 
 #### `host:y.qq.com/m/basic/client/carvip/vip_center/index.08b061993.css`
 
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`max_age`
 - 业务参数：`max_age=604800`
 
 #### `host:y.qq.com/m/basic/client/carvip/vip_center/index.c8c30676f.js`
 
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`max_age`
 - 业务参数：`max_age=604800`
 
 #### `host:y.qq.com/m/resource/calendar/1230_300.jpg`
 
-- 宿主：`y.qq.com`　通道：`other`　抓包出现：2 次
+- 宿主：`y.qq.com`　通道：`other`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 
 ### 设置
 
 #### `host:c6.y.qq.com/upgrade/fcgi-bin/fcg_unite_update`
 
 - 功能：版本更新检查
-- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：2 次
+- 宿主：`c6.y.qq.com`　通道：`other`　抓包出现：2 次　匿名可测：否（需登录态/动态上下文）
 
 ## 7. 静态资源 CDN（5 个）
 
@@ -972,33 +1056,33 @@ H5 车机会员中心 ───────────────► y.qq.com/
 #### `cdn:isure6-stream-xyy6.tencentmusic.com`
 
 - 功能：封面/歌单图/音频流 CDN
-- 宿主：`isure6-stream-xyy6.tencentmusic.com`　通道：`cdn`　抓包出现：47 次
+- 宿主：`isure6-stream-xyy6.tencentmusic.com`　通道：`cdn`　抓包出现：50 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（7）：`vkey`, `guid`, `uin`, `fromtag`, `trace`, `deny_xcdn`, `src`
 - 业务参数：`vkey=<REDACTED>`；`guid=<REDACTED>`；`uin=<REDACTED>`；`fromtag=3`；`trace=4c7746b41a049330`；`deny_xcdn=1`；`src=O4M00028f5kc4f7huV.mgg`
 
 #### `cdn:isure6.stream.qqmusic.qq.com`
 
 - 功能：封面/歌单图/音频流 CDN
-- 宿主：`isure6.stream.qqmusic.qq.com`　通道：`cdn`　抓包出现：4 次
+- 宿主：`isure6.stream.qqmusic.qq.com`　通道：`cdn`　抓包出现：4 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（4）：`vkey`, `guid`, `uin`, `fromtag`
 - 业务参数：`vkey=<REDACTED>`；`guid=<REDACTED>`；`uin=<REDACTED>`；`fromtag=3`
 
 #### `cdn:music-file.y.qq.com`
 
 - 功能：封面/歌单图/音频流 CDN
-- 宿主：`music-file.y.qq.com`　通道：`cdn`　抓包出现：14 次
+- 宿主：`music-file.y.qq.com`　通道：`cdn`　抓包出现：27 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（2）：`imageView2/4/w/600/h/600`, `imageView2/4/w/300/h/300`
 - 业务参数：`imageView2/4/w/600/h/600=`；`imageView2/4/w/300/h/300=`
 
 #### `cdn:qpic.y.qq.com`
 
 - 功能：封面/歌单图/音频流 CDN
-- 宿主：`qpic.y.qq.com`　通道：`cdn`　抓包出现：34 次
+- 宿主：`qpic.y.qq.com`　通道：`cdn`　抓包出现：50 次　匿名可测：否（需登录态/动态上下文）
 - query 参数（1）：`n`
 - 业务参数：`n=1`
 
 #### `cdn:y.gtimg.cn`
 
 - 功能：封面/歌单图/音频流 CDN
-- 宿主：`y.gtimg.cn`　通道：`cdn`　抓包出现：498 次
+- 宿主：`y.gtimg.cn`　通道：`cdn`　抓包出现：604 次　匿名可测：否（需登录态/动态上下文）
 

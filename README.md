@@ -12,12 +12,38 @@
 | --- | --- |
 | 抓包请求（两轮） | `flows_car.jsonl` 1111 + `flows_car2.jsonl` 170 条 |
 | UI 遍历动作 | 260 条（`data/ui_actions.json`） |
-| 汇总 API | **93 个**（`data/apis.json`） |
-| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 25 / opi-post 14 / other 28 / cdn 5 |
-| 全量真打冒烟 | **PASS 58 / FAIL 0 / SKIP 2 / TOTAL 60**（`data/test_report.json`） |
+| 汇总 API | **103 个**（`data/apis.json`） |
+| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 31 / opi-post 18 / other 28 / cdn 5 |
+| 全量真打冒烟（带登录凭证） | **PASS 68 / FAIL 0 / SKIP 2 / TOTAL 70**（`data/test_report.json`） |
+| 零环境依赖（匿名）可测 | **49 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
 
 两条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg`（登录维护类，需 refresh_token，未提供则跳过）、
 `opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）。
+
+## 本地测试平台（无环境依赖，零 npm 依赖）
+
+```bash
+node server.js                # 默认 http://127.0.0.1:8787
+# 或 npm start / npm run dev
+```
+
+启动后**不需要任何环境变量**，直接打开 <http://127.0.0.1:8787>：
+
+- 左侧按 4 条通道分组列出全部 70 个接口，绿色「匿名可测」= 不登录也能取到真实数据（49 个），黄色「需登录」= 需登录态/动态上下文；
+- 点任意接口 → 右侧自动带出参数模板 → 「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
+- 「匿名自测」一键跑完 49 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
+- 提供 REST 入口，方便从命令行/脚本调用：
+
+```bash
+curl -s http://127.0.0.1:8787/api/health
+curl -s http://127.0.0.1:8787/api/apis                      # 接口清单（含 anon 标记）
+curl -s 'http://127.0.0.1:8787/api/selftest?anon=1'         # 匿名自测，返回 PASS/FAIL 明细
+curl -s -X POST http://127.0.0.1:8787/api/call \
+  -H 'Content-Type: application/json' \
+  -d '{"id":"opi:fcg_music_custom_search.fcg","param":{"w":"周杰伦","num":5}}'
+```
+
+平台完全自包含：`server.js` + `public/index.html` + `lib/car.js` + `lib/templates.js` + `data/apis.json`，不依赖 `scripts/` 下的抓包与冒烟脚本，也不需要 `apk-car/` 原始数据。
 
 ## 三条通道（均已实测调通）
 
@@ -57,6 +83,7 @@ export CAR_QIMEI36='…'
 export CAR_DEVICE_ID='…'
 export CAR_OPI_DEVICE_ID='…'
 
+node server.js                            # 启动本地测试平台（匿名即可用）
 node scripts/smoke_api.js                 # 全量真打，写 data/test_report.json
 node scripts/smoke_api.js --channel opi-get
 node scripts/smoke_api.js --api search
@@ -75,14 +102,17 @@ await openApi('IotCommerceListSoundQualityInfos', {}, { body:true });   // POST 
 ## 目录
 
 ```
+server.js               本地测试平台（REST + 静态页，零 npm 依赖）
+public/index.html       测试平台前端（接口列表 / 发送请求 / 数据浏览 / 自测结果）
 lib/car.js              三条通道：carCgi / h5Cgi / openApi + opiSign + 便捷封装
+lib/templates.js        测试平台内置参数模板（含 anon 匿名可用标记）
 lib/zzc.js              zzc 签名与保序 JSON（JObj）
 scripts/build_catalog.py  抓包 JSONL → data/apis.json + data/ui_actions.json（自动脱敏）
 scripts/gen_docs.py       apis.json → docs/API.md
 scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
-data/apis.json            93 个 API（module/method/参数样例/响应字段/页面归属）
+data/apis.json            103 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
 data/ui_actions.json      260 条 UI 动作 → API 映射
-data/test_report.json     最后一次全量实测结果（PASS 58 / FAIL 0 / SKIP 2）
+data/test_report.json     最后一次全量实测结果（PASS 68 / FAIL 0 / SKIP 2）
 docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细）
 samples/                  脱敏后的请求/响应样例
 ```

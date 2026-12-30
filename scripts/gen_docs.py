@@ -72,7 +72,7 @@ A("")
 
 A("## 1. 功能板块 → API 对照总表")
 A("")
-A("| 页面/板块/按钮 | API | 关键参数 | 通道 | 实测 |")
+A("| 页面/板块/按钮 | API | 关键参数 | 通道 | 实测（带登录凭证）/ 匿名 |")
 A("| --- | --- | --- | --- | --- |")
 for f in doc["features"]:
     A(f"| {f['feature']} | `{f['api']}` | {f['param']} | {f['channel']} | {f['note']} |")
@@ -95,7 +95,7 @@ for title, pred in GROUPS:
         A("")
         if e.get("feature"):
             A(f"- 功能：{e['feature']}")
-        A(f"- 宿主：`{e['host']}`　通道：`{e['channel']}`　抓包出现：{e['count']} 次")
+        A(f"- 宿主：`{e['host']}`　通道：`{e['channel']}`　抓包出现：{e['count']} 次　匿名可测：{'是（无需登录即可取数）' if e.get('anon') else '否（需登录态/动态上下文）'}")
         if e.get("method"):
             A(f"- module：`{e['module']}`　method：`{e['method']}`")
         if e.get("opi_cmd"):

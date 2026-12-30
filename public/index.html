@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QQ音乐车机版 API · 本地测试台</title>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2129; --line:#2d333b; --tx:#e6edf3; --tx2:#9aa7b4;
+  --acc:#2f81f7; --ok:#3fb950; --bad:#f85149; --warn:#d29922; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--line);flex:none}
+header h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap}
+header .sub{color:var(--tx2);font-size:12px}
+header .grow{flex:1}
+button{font:inherit;color:var(--tx);background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#444d56;background:#222831}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.primary:hover{background:#388bfd}
+button.ghost{background:transparent}
+button.sm{padding:4px 9px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{display:flex;flex:1;min-height:0}
+aside{width:330px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg2)}
+.tools{padding:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tools input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:6px 8px;font:inherit;outline:none}
+.tools input:focus{border-color:var(--acc)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--tx2);background:var(--bg)}
+.chip.on{color:#fff;border-color:var(--acc);background:rgba(47,129,247,.18)}
+.list{flex:1;overflow:auto;padding:4px 0}
+.ch{font-size:11px;color:var(--tx2);padding:9px 12px 4px;text-transform:uppercase;letter-spacing:.06em;background:var(--bg2);position:sticky;top:0}
+.it{padding:6px 12px;cursor:pointer;border-left:3px solid transparent;display:flex;flex-direction:column;gap:1px}
+.it:hover{background:#1d232c}
+.it.sel{background:#1f2a36;border-left-color:var(--acc)}
+.it .id{font-family:var(--mono);font-size:11.5px;color:#cdd9e5;word-break:break-all}
+.it .tt{font-size:12px;color:var(--tx2);display:flex;gap:6px;align-items:center}
+.badge{font-size:10px;padding:0 5px;border-radius:4px;line-height:16px}
+.b-anon{background:rgba(63,185,80,.16);color:var(--ok);border:1px solid rgba(63,185,80,.35)}
+.b-auth{background:rgba(210,153,34,.14);color:var(--warn);border:1px solid rgba(210,153,34,.32)}
+.b-ok{background:rgba(63,185,80,.16);color:var(--ok)}
+.b-bad{background:rgba(248,81,73,.15);color:var(--bad)}
+.b-wait{background:rgba(154,167,180,.12);color:var(--tx2)}
+section{flex:1;display:flex;flex-direction:column;min-width:0}
+.work{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg2);flex:none;max-height:56vh;overflow:auto}
+.work h2{margin:0 0 2px;font-size:14px;font-family:var(--mono);word-break:break-all}
+.work .meta{font-size:12px;color:var(--tx2);margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:flex-start}
+textarea{flex:1;min-height:110px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:8px 10px;font:12.5px/1.55 var(--mono);outline:none;resize:vertical}
+textarea:focus{border-color:var(--acc)}
+.sidebtns{display:flex;flex-direction:column;gap:6px;width:118px;flex:none}
+.out{flex:1;display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:2px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:var(--bg2);flex:none}
+.tab{padding:6px 12px;font-size:12.5px;color:var(--tx2);cursor:pointer;border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0}
+.tab.on{color:var(--tx);background:var(--bg);border-color:var(--line);margin-bottom:-1px}
+.pane{flex:1;overflow:auto;padding:12px 16px}
+pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;color:#cdd9e5}
+.empty{color:var(--tx2);padding:40px 0;text-align:center}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);flex:none;padding:4px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:12.5px;margin-bottom:10px}
+.kv .k{color:var(--tx2)}
+.kv .v{font-family:var(--mono);word-break:break-all}
+.msg{padding:8px 12px;border-radius:6px;margin-bottom:10px;font-size:13px}
+.msg.bad{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.35);color:#ffa198}
+.msg.good{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.35);color:#7ee787}
+.msg.warn{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.35);color:#e3b341}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:820px){main{flex-direction:column}aside{width:100%;height:42vh;border-right:none;border-bottom:1px solid var(--line)}.work{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>QQ 音乐车机版 · API 本地测试台</h1>
+  <span class="sub" id="hdrSub">加载中…</span>
+  <div class="grow"></div>
+  <button class="sm" id="btnAnonTest" title="只跑无环境依赖（匿名）接口">匿名自测</button>
+  <button class="sm" id="btnAllTest" title="真打全部接口（含需登录的，会失败）">全量自测</button>
+</header>
+<main>
+  <aside>
+    <div class="tools">
+      <input id="q" placeholder="搜索接口 / 模块 / 页面…" autocomplete="off" />
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <section>
+    <div class="work">
+      <h2 id="tTitle">选择左侧接口</h2>
+      <div class="meta" id="tMeta"></div>
+      <div class="row">
+        <textarea id="param" spellcheck="false" placeholder="请求参数（JSON）"></textarea>
+        <div class="sidebtns">
+          <button class="primary" id="btnSend">发送请求</button>
+          <button class="sm" id="btnReset">重置参数</button>
+          <button class="sm" id="btnCurl">复制 cURL</button>
+        </div>
+      </div>
+    </div>
+    <div class="status" id="status">就绪</div>
+    <div class="out">
+      <div class="tabs">
+        <div class="tab on" data-pane="resp">响应</div>
+        <div class="tab" data-pane="pretty">数据浏览</div>
+        <div class="tab" data-pane="req">请求详情</div>
+      </div>
+      <div class="pane" id="paneResp"><div class="empty">点「发送请求」查看真实响应</div></div>
+      <div class="pane" id="panePretty" style="display:none"></div>
+      <div class="pane" id="paneReq" style="display:none"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CH = { 'car-cgi':'车机模块 carCgi', 'u6-musics':'会员 H5 h5Cgi', 'opi-get':'开放平台 GET', 'opi-post':'开放平台 POST' };
+let ALL = [], CUR = null, CUR_TAB = 'resp', LAST = null;
+
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1800); }
+
+async function boot(){
+  const r = await fetch('/api/apis'); const d = await r.json();
+  ALL = d.items;
+  $('hdrSub').textContent = `${d.total} 个接口 · ${d.anonCount} 个匿名可测（无需任何环境变量）`;
+  renderFilters(d.channels);
+  renderList();
+  const q = new URLSearchParams(location.search);
+  if (q.get('api')) select(q.get('api'));
+}
+let FILTER = { ch: '', anon: false, kw: '' };
+function renderFilters(channels){
+  const f = $('filters'); f.innerHTML = '';
+  const mk = (label, key, val) => { const el=document.createElement('span'); el.className='chip'; el.textContent=label; el.dataset.k=key; el.dataset.v=val; f.appendChild(el); };
+  mk('全部','ch',''); channels.forEach(c => mk(CH[c]||c, 'ch', c));
+  mk('仅匿名可测','anon','1');
+  f.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{
+    if(el.dataset.k==='anon'){ FILTER.anon=!FILTER.anon; if(FILTER.anon){ FILTER.ch=''; } }
+    else { FILTER.ch=el.dataset.v; if(FILTER.ch) FILTER.anon=false; }
+    syncChips(); renderList();
+  });
+  syncChips();
+}
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(el=>{
+    let on=false;
+    if(el.dataset.k==='ch') on = !FILTER.anon && FILTER.ch===el.dataset.v;
+    if(el.dataset.k==='anon') on = FILTER.anon;
+    el.classList.toggle('on', on);
+  });
+}
+function renderList(){
+  const list = $('list'); list.innerHTML='';
+  const kw = FILTER.kw.trim().toLowerCase();
+  let items = ALL.filter(x => (!FILTER.ch || x.channel===FILTER.ch) && (!FILTER.anon || x.anon) &&
+    (!kw || (x.id+' '+x.title+' '+x.page).toLowerCase().includes(kw)));
+  for(const ch of Object.keys(CH)){
+    const part = items.filter(x=>x.channel===ch); if(!part.length) continue;
+    const h=document.createElement('div'); h.className='ch'; h.textContent=`${CH[ch]}（${part.length}）`; list.appendChild(h);
+    for(const x of part){
+      const el=document.createElement('div'); el.className='it'+(CUR&&CUR.id===x.id?' sel':''); el.dataset.id=x.id;
+      el.innerHTML=`<div class="id">${esc(x.id)}</div>
+        <div class="tt"><span class="badge ${x.anon?'b-anon':'b-auth'}">${x.anon?'匿名可测':'需登录'}</span>
+        <span>${esc(x.title||'')}</span></div>`;
+      el.title = x.page || '';
+      el.onclick=()=>select(x.id);
+      list.appendChild(el);
+    }
+  }
+  if(!items.length){ list.innerHTML='<div class="empty">没有匹配的接口</div>'; }
+}
+function select(id){
+  const x = ALL.find(a=>a.id===id); if(!x) return;
+  CUR = x; renderList();
+  $('tTitle').textContent = x.id;
+  $('tMeta').innerHTML = `<span class="badge ${x.anon?'b-anon':'b-auth'}">${x.anon?'无需环境变量即可取数':'需要登录/动态上下文'}</span>
+    <span>${esc(CH[x.channel]||x.channel)}</span>${x.page?`<span>页面：${esc(x.page)}</span>`:''}${x.title?`<span>${esc(x.title)}</span>`:''}`;
+  $('param').value = JSON.stringify(x.param, null, 2);
+  $('paneResp').innerHTML='<div class="empty">点「发送请求」查看真实响应</div>';
+  $('panePretty').innerHTML=''; $('paneReq').innerHTML=''; LAST=null;
+  setTab('resp'); $('status').textContent='就绪';
+}
+function setTab(t){
+  CUR_TAB=t;
+  document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('on', el.dataset.pane===t));
+  ['resp','pretty','req'].forEach(p=>{ $('pane'+p[0].toUpperCase()+p.slice(1)).style.display = p===t ? '' : 'none'; });
+}
+document.querySelectorAll('.tab').forEach(el=>el.onclick=()=>setTab(el.dataset.pane));
+
+async function send(){
+  if(!CUR) return toast('先选一个接口');
+  let param;
+  try{ param = JSON.parse($('param').value || '{}'); }catch(e){ return toast('参数不是合法 JSON：'+e.message); }
+  $('btnSend').disabled=true; $('status').innerHTML='请求中…';
+  const t0=performance.now();
+  try{
+    const r = await fetch('/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:CUR.id,param})});
+    const d = await r.json();
+    LAST = d; renderResp(d, Math.round(performance.now()-t0));
+  }catch(e){ $('status').textContent='请求异常'; $('paneResp').innerHTML=`<div class="msg bad">${esc(e.message)}</div>`; }
+  $('btnSend').disabled=false;
+}
+function renderResp(d, wall){
+  const ok = d.ok;
+  const det = d.detail || {};
+  let tip='';
+  if(d.error) tip=`<div class="msg bad">调用异常：${esc(d.error)}</div>`;
+  else if(!ok){
+    const m = det.msg || (det.code!==undefined?('code='+det.code):('ret='+det.ret));
+    if(d.needsAuth) tip=`<div class="msg warn">该接口在匿名模式下无法取数（${esc(m)}）——需要登录态/动态上下文，非代码错误。</div>`;
+    else tip=`<div class="msg bad">调用失败：${esc(m)}</div>`;
+  } else tip=`<div class="msg good">调用成功，已拿到真实数据（${wall} ms）。</div>`;
+  const kv = d.error ? '' : `<div class="kv">
+    <div class="k">状态</div><div class="v">${ok?'<span class="badge b-ok">成功</span>':'<span class="badge b-bad">失败</span>'}</div>
+    <div class="k">通道</div><div class="v">${esc(d.channel)}</div>
+    <div class="k">HTTP</div><div class="v">${esc(d.http??'-')}</div>
+    ${d.channel&&d.channel.startsWith('opi') ? `<div class="k">ret / sub_ret</div><div class="v">${esc(det.ret)} / ${esc(det.sub_ret)} ${esc(det.msg||'')}</div>` : `<div class="k">code</div><div class="v">${esc(det.code)} ${esc(det.msg||'')}</div>`}
+    <div class="k">耗时</div><div class="v">${esc(d.ms)} ms</div>
+  </div>`;
+  $('status').innerHTML = ok ? `<span class="badge b-ok">PASS</span> ${d.ms}ms` : `<span class="badge b-bad">FAIL</span> ${esc((det.msg||d.error||''))}`;
+  $('paneResp').innerHTML = tip + kv + `<pre>${esc(JSON.stringify(d.data===undefined?d:d.data, null, 2))}</pre>`;
+  // 数据浏览：把顶层数组/关键结构列出来
+  $('panePretty').innerHTML = ok ? renderPretty(d.data) : '<div class="empty">无可用数据</div>';
+  $('paneReq').innerHTML = `<pre>${esc(JSON.stringify({ api:d.api, param:d.param, url:d.url }, null, 2))}</pre>`;
+  setTab('resp');
+}
+function renderPretty(o, depth=0, maxDepth=2){
+  if(o===null||typeof o!=='object') return `<span>${esc(o)}</span>`;
+  if(Array.isArray(o)){
+    if(depth>=maxDepth) return `<span class="meta">Array(${o.length})</span>`;
+    const items = o.slice(0,8).map(v=>`<div style="padding-left:14px;border-left:2px solid var(--line);margin:2px 0">${renderPretty(v,depth+1,maxDepth)}</div>`).join('');
+    return `<div><b>Array(${o.length})</b>${items}${o.length>8?`<div class="meta" style="padding-left:14px">… 其余 ${o.length-8} 项</div>`:''}</div>`;
+  }
+  const keys = Object.keys(o).slice(0,30);
+  const rows = keys.map(k=>{
+    const v=o[k];
+    const isObj = v && typeof v==='object';
+    return `<div style="margin:2px 0"><span style="color:#79c0ff">${esc(k)}</span>: ${isObj && depth<maxDepth ? renderPretty(v,depth+1,maxDepth) : `<span>${esc(isObj?JSON.stringify(v).slice(0,120):v)}</span>`}</div>`;
+  }).join('');
+  return `<div>${rows}${Object.keys(o).length>30?`<div class="meta">… 其余 ${Object.keys(o).length-30} 个字段</div>`:''}</div>`;
+}
+function toCurl(){
+  if(!CUR) return toast('先选一个接口');
+  let param; try{ param=JSON.parse($('param').value||'{}'); }catch(e){ return toast('参数不是合法 JSON'); }
+  const body = JSON.stringify({id:CUR.id,param});
+  const cmd = `curl -sS -X POST http://127.0.0.1:${location.port||8787}/api/call \\\n  -H 'Content-Type: application/json' \\\n  -d '${body.replace(/'/g,"'\\''")}'`;
+  navigator.clipboard?.writeText(cmd).then(()=>toast('已复制 cURL')).catch(()=>toast(cmd));
+}
+
+$('btnSend').onclick = send;
+$('param').addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter') send(); });
+$('btnReset').onclick = ()=>{ if(CUR){ $('param').value=JSON.stringify(CUR.param,null,2); toast('已重置参数'); } };
+$('btnCurl').onclick = toCurl;
+$('q').oninput = e=>{ FILTER.kw=e.target.value; renderList(); };
+
+async function selftest(onlyAnon){
+  const list = ALL.filter(x=>!onlyAnon || x.anon);
+  $('status').innerHTML='自测中…';
+  const r = await fetch(`/api/selftest?anon=${onlyAnon?1:0}`); const d = await r.json();
+  const bad = d.results.filter(x=>!x.ok);
+  $('status').innerHTML = `<span class="badge b-ok">PASS ${d.pass}</span> <span class="badge b-bad">FAIL ${d.fail}</span> / ${d.total}`;
+  const rows = d.results.map(x=>`<tr><td>${x.ok?'<span class=badge b-ok>PASS</span>':'<span class=badge b-bad>FAIL</span>'}</td>
+    <td style="font-family:var(--mono);font-size:11.5px">${esc(x.api)}</td><td>${x.ms??''}ms</td>
+    <td style="color:var(--tx2)">${esc(x.ok?'':((x.detail&&x.detail.msg)||x.error||''))}</td></tr>`).join('');
+  $('paneResp').innerHTML=`<div class="msg ${bad.length?'warn':'good'}">自测完成：PASS ${d.pass} / FAIL ${d.fail} / 共 ${d.total}（${onlyAnon?'仅匿名可测接口':'全量，含需登录接口'}）</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="color:var(--tx2);text-align:left"><th>结果</th><th>接口</th><th>耗时</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('panePretty').innerHTML=''; $('paneReq').innerHTML=''; setTab('resp');
+}
+$('btnAnonTest').onclick=()=>selftest(true);
+$('btnAllTest').onclick=()=>selftest(false);
+
+boot();
+</script>
+</body>
+</html>

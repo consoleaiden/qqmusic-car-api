@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-30T04:39:49.565Z",
+ "generatedAt": "2026-12-30T05:10:09.991Z",
  "base": "u6(default)",
- "total": 60,
- "pass": 58,
+ "total": 70,
+ "pass": 68,
  "fail": 0,
  "skip": 2,
  "results": [
@@ -1267,6 +1267,246 @@
    "note": "",
    "counts": {
     "list": 3
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_toplist_info.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "top_id",
+    "top_type",
+    "listen_num",
+    "total_num",
+    "top_name",
+    "top_desc"
+   ],
+   "note": "",
+   "counts": {
+    "songlist": 50
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_toplist.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "group_list"
+   ],
+   "note": "",
+   "counts": {
+    "group_list": 4
+   }
+  },
+  {
+   "api": "opi:GetAlgorithmPlConf",
+   "channel": "opi-post",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "code",
+    "msg",
+    "info",
+    "timestamp"
+   ],
+   "note": "",
+   "counts": {
+    "info": 1
+   }
+  },
+  {
+   "api": "opi:GetPremiumAlbumList",
+   "channel": "opi-post",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "tags",
+    "albums",
+    "has_more"
+   ],
+   "note": "",
+   "counts": {
+    "tags": 4,
+    "albums": 10
+   }
+  },
+  {
+   "api": "opi:GetSquareTab",
+   "channel": "opi-post",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "tabList"
+   ],
+   "note": "",
+   "counts": {
+    "tabList": 8
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_songlist_meta.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "success",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "diss_info",
+    "has_more"
+   ],
+   "note": "",
+   "counts": {
+    "diss_info": 20
+   }
+  },
+  {
+   "api": "opi:GetSingerSecondPageTopFromOPI",
+   "channel": "opi-post",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "newAlbumInfo",
+    "oftenListenSingerList"
+   ],
+   "note": "",
+   "counts": {
+    "newAlbumInfo": 0,
+    "oftenListenSingerList": 7
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_singer_list.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "success",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "singer_list",
+    "hot_singer_list"
+   ],
+   "note": "",
+   "counts": {
+    "singer_list": 1000,
+    "hot_singer_list": 200
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_singer_info.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "singer_id",
+    "singer_name",
+    "singer_translator_name",
+    "singer_mid",
+    "area",
+    "singer_pic"
+   ],
+   "note": "",
+   "counts": {
+    "songlist": 1
+   }
+  },
+  {
+   "api": "opi:fcg_music_custom_get_singer_album.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "http": 200,
+   "ret": 0,
+   "msg": "ok",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "total",
+    "album_list",
+    "has_more"
+   ],
+   "note": "",
+   "counts": {
+    "album_list": 44
    }
   }
  ]
