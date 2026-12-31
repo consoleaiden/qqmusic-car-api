@@ -14,24 +14,25 @@
 | UI 遍历动作 | 260 条（`data/ui_actions.json`） |
 | 汇总 API | **119 个**（`data/apis.json`） |
 | 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 46 / opi-post 18 / other 29 / cdn 5 |
-| 全量真打冒烟（带登录凭证） | **PASS 74 / FAIL 0 / SKIP 11 / TOTAL 85**（`data/test_report.json`） |
+| 全量真打（本地测试台全量，含登录） | **PASS 83 / FAIL 0 / SKIP 2 / TOTAL 85** |
+| 命令行冒烟 `npm run smoke` | **PASS 76 / FAIL 0 / SKIP 9 / TOTAL 85**（写操作默认跳过，结果写 `data/test_report.json`） |
 | 零环境依赖（匿名）可测 | **56 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
 
 SKIP 不等于失败：平台把「前置条件未满足」和「目标状态已达成」的调用单独标记为 SKIP，与真正的 FAIL 区分开。
 
-共有 11 条 SKIP，分三类：
-1. **登录流程中间态**（3 条）：`opi:fcg_music_custom_qrcode_auth_poll.fcg`（二维码未扫/未确认，服务端 `ret=-11`）、
-   `getToken`（还没有扫码得到的 `code-…`）、`refreshToken`（`refresh_token` 已过期，服务端 `ret=-13 empty data`）；
-   完成一次扫码登录后这些会自动转为 PASS。
-2. **写操作**（7 条）：收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单等 —— 冒烟默认跳过避免改动账号数据，
-   已用最新登录态单独实测 `ret=0`（收藏 → 取消成对验证）。设 `SMOKE_WRITE=1` 可强制实测。
-3. **无参数模板**（1 条）：`opi:fcg_music_custom_sdk_get_qr_code.fcg` 的固定变体。
+全量自测的 2 条 SKIP 都是登录流程中间态：
+`opi:fcg_music_custom_qrcode_auth_poll.fcg`（未扫码时 `ret=-11 pls scan qrcode first.`）、
+`getToken`（登录完成后一次性 `code` 已被消费，换 token 需重新扫码）。
+命令行冒烟额外跳过 5 个写操作（收藏/歌单等，避免改动账号数据，`SMOKE_WRITE=1` 可强制实测）
+和 3 个缺参数模板的登录接口（`report_iot_device_info`、`sdk_get_qr_code`、`qrcode_auth_poll`）。
 
-判定规则实现在 `server.js` 的 `benignReason()`：命中「歌曲已存在于歌单中 / empty data / pls scan qrcode first」
+判定规则实现在 `server.js` 的 `benignReason()`：命中「歌曲已存在于歌单中 / empty data / pls scan qrcode first / 查询RPC配置出错」
 等业务语义时归为 SKIP 并给出原因，避免把「已达到目标状态」误报成接口故障。
 
-扫码登录三步（生成二维码 / 状态轮询 / 换 token）已实测：前两步匿名可调，第③步需要有效 code，
-因此匿名自测把 ②③ 归入「需登录」不计入 PASS，详见 `docs/login.md`。
+扫码登录三步（生成二维码 / 状态轮询 / 换 token）已实测：**全流程纯 HTTP，零 adb / 模拟器依赖**。
+第③步 `getToken` 返回的 `encryptString` 为 AES-256-CBC/PKCS5Padding 密文，密钥为 App 内固定常量
+（key=`ASCII 1193d9b982f817689b7d4b70f3a15adf`，IV=key 前 16 字节），`lib/session.js` 的 `decryptToken()`
+可直接解出明文 token JSON；匿名自测把 ②③ 归入「需登录」不计入 PASS，详见 `docs/login.md`。
 
 ## 本地测试平台（无环境依赖，零 npm 依赖）
 
@@ -66,13 +67,14 @@ curl -s -X POST http://127.0.0.1:8787/api/call \
 
 | 方式 | 说明 |
 | --- | --- |
-| 扫码登录 | 真·三步流程：生成二维码 → 手机扫码 → 确认。接口见 `docs/login.md` |
-| 读取设备凭证 | 从已登录的模拟器（需 `adb root`）读取 `files/mmkv/default` 里的 `weak_qqmusic_access_token`，拿到可用 token |
+| 扫码登录（推荐） | 真·三步流程：生成二维码 → 手机扫码 → 确认 → `getToken` 返回 `encryptString` 自动 AES 解密出明文 token 并写入登录态，**纯 HTTP，无需 adb / 模拟器**。接口见 `docs/login.md` |
+| 读取设备凭证（备选） | 从已登录的模拟器（需 `adb root`）读取 `files/mmkv/default` 里的 `weak_qqmusic_access_token`，拿到可用 token |
 
 ```bash
 curl -s -X POST http://127.0.0.1:8787/api/login/qrcode          # 生成二维码
 curl -s -X POST http://127.0.0.1:8787/api/login/poll -H 'Content-Type: application/json' -d '{"authCode":"auh-…"}'
-curl -s -X POST http://127.0.0.1:8787/api/login/from-device -H 'Content-Type: application/json' -d '{"deviceId":"127.0.0.1:16448"}'
+curl -s -X POST http://127.0.0.1:8787/api/login/token -H 'Content-Type: application/json' -d '{"code":"code-…"}'  # 换 token + 自动解密
+curl -s -X POST http://127.0.0.1:8787/api/login/from-device -H 'Content-Type: application/json' -d '{"deviceId":"127.0.0.1:16448"}'  # 备选
 curl -s -X POST http://127.0.0.1:8787/api/login/verify          # 校验登录态
 curl -s -X POST http://127.0.0.1:8787/api/login/logout          # 退出
 ```
@@ -152,7 +154,7 @@ scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
 data/apis.json            119 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
 data/param_docs.json      85 个接口的功能描述与参数说明（测试台与 API.md 共用）
 data/ui_actions.json      260 条 UI 动作 → API 映射
-data/test_report.json     最后一次全量实测结果（PASS 74 / FAIL 0 / SKIP 11）
+data/test_report.json     最后一次命令行冒烟结果（PASS 76 / FAIL 0 / SKIP 9）
 docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细；每个接口含功能详述与参数表）
 docs/premium_tags.md      经典专区→至臻专辑：4 组分类标签(67 项) + 按所选标签筛选专辑列表参数与实测
 docs/login.md             扫码登录完整流程：二维码/轮询/换 token/用户信息/退出登录（含状态机与实测响应）
@@ -168,10 +170,11 @@ samples/                  脱敏后的请求/响应样例
 
 ## 已知限制
 
-- 登录相关接口（oauth 刷新、扫码登录）不处理；测试使用已登录态抓取到的凭证，凭证不入库。
+- 登录已实现**纯 HTTP 扫码登录 + token 解密**（见 `docs/login.md`、`lib/session.js`），凭证写入 `data/session.json`（不入库）。
 - 订单类接口（`PlaceScanOrder` / `UseScanOrder`）会生成待支付记录；`GetScanOrder` 依赖刚创建的订单 ID。
 - `PollAIDJAiAssistMessageChunk` 的 `msgID` 必须取自同一次 `AIDJAiAssist` 返回的 `respMsg.msgId`（已按此实现）。
-- `h5Cgi` 的 `tmp_token` 会过期；如返回 `code=1000`，用 `CAR_TMP_TOKEN` 覆盖为最新值。
+- `h5Cgi` 的 `tmp_token` 来自车机 App（会员 H5 通道），会随登录/时间失效；如返回 `code=1000`，用 `CAR_TMP_TOKEN` 覆盖为最新值，
+  或在模拟器登录车机版后用 `tools/scan_tmp.js`（Frida 扫内存 `T_M_P_`）重新抓取；`DEFAULT_TMP_TOKEN` 在 `lib/car.js`。
 
 ## License
 

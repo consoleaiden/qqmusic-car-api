@@ -10,6 +10,12 @@ const fs = require('fs');
 const path = require('path');
 const { carCgi, h5Cgi, openApi } = require('../lib/car');
 
+// 登录态：环境变量优先，其次读 data/session.json（扫码登录后自动可用，无需手工 export）
+let _sess = null;
+try { _sess = require('../lib/session').getSession(); } catch (e) { /* 未登录 */ }
+const ACCESS_TOKEN = process.env.CAR_ACCESS_TOKEN || (_sess && _sess.accessToken) || '';
+const REFRESH_TOKEN = process.env.CAR_REFRESH_TOKEN || (_sess && _sess.refreshToken) || '';
+
 const BASE = path.join(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(BASE, 'data', 'apis.json'), 'utf8'));
 
@@ -201,7 +207,7 @@ function summarize(d) {
       if (e.channel === 'car-cgi' || e.channel === 'u6-musics') {
         const p = CAR_PARAMS[e.api] || U6_PARAMS[e.api] || U6_PARAMS_EXTRA[e.api] || {};
         const isCommercial = (CAR_PARAMS[e.api] === undefined && U6_PARAMS[e.api] !== undefined);
-        if (U6_LOGIN.has(e.api) && !process.env.CAR_ACCESS_TOKEN) { r.ok = null; r.note = '需登录态(CAR_ACCESS_TOKEN)'; results.push(r); continue; }
+        if (U6_LOGIN.has(e.api) && !ACCESS_TOKEN) { r.ok = null; r.note = '需登录态（扫码登录或设置 CAR_ACCESS_TOKEN）'; results.push(r); continue; }
         let out;
         if (isCommercial) {
           // 商业/VIP 模块走 h5 comm（tmp_token + traceid）
@@ -232,8 +238,8 @@ function summarize(d) {
       } else if (e.channel === 'opi-get') {
         const cmd = e.opi_cmd;
         const p = OPI_GET_PARAMS[cmd];
-        if (cmd === 'fcg_music_oauth_get_accesstoken.fcg' && !process.env.CAR_REFRESH_TOKEN) {
-          r.ok = null; r.note = '登录维护接口（刷新 token），需 CAR_REFRESH_TOKEN（已提供则自动测）';
+        if (cmd === 'fcg_music_oauth_get_accesstoken.fcg' && !REFRESH_TOKEN) {
+          r.ok = null; r.note = '登录维护接口（刷新 token），需 refresh_token（扫码登录或设置 CAR_REFRESH_TOKEN）';
           results.push(r); continue;
         }
         if (!p) {
@@ -244,7 +250,7 @@ function summarize(d) {
           r.ok = null; r.note = '写操作（已单独实测 ret=0），冒烟默认跳过以免修改账号数据；SMOKE_WRITE=1 可强制实测';
           results.push(r); continue;
         }
-        if (cmd === 'fcg_music_oauth_get_accesstoken.fcg') p.qqmusic_refresh_token = process.env.CAR_REFRESH_TOKEN;
+        if (cmd === 'fcg_music_oauth_get_accesstoken.fcg') p.qqmusic_refresh_token = REFRESH_TOKEN;
         const out = await openApi(cmd, p || {});
         r.http = out.status;
         r.ret = out.ret;

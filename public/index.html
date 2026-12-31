@@ -264,17 +264,34 @@ async function pollQr(){
   else if (d.state === 'waiting_confirm'){ $('qrState').innerHTML = '<b style="color:#1a8f4a">已扫码，请在手机上确认登录</b>'; }
   else if (d.state === 'authorized'){
     stopPoll();
-    $('qrState').innerHTML = '<b style="color:#1a8f4a">扫码成功，正在获取登录态…</b>';
-    await finishLogin();
+    $('qrState').innerHTML = '<b style="color:#1a8f4a">扫码成功，正在换取登录态…</b>';
+    await finishLogin(d.code);
   } else if (d.state === 'error'){
     stopPoll(); $('qrState').innerHTML = `<span style="color:#e33">${esc(d.msg||'轮询失败')}</span>`;
   }
 }
 
-async function finishLogin(){
-  // 二维码授权成功后，手机上确认的那一刻 App 会把新 token 落到 files/mmkv，
+async function finishLogin(code){
+  // 纯 HTTP 路径：用扫码得到的 code 调 getToken，encryptString 在服务端解密（AES-256-CBC），
+  // 全程不依赖 adb / 模拟器；仅当失败时才回退到从设备读取凭证。
+  $('qrState').innerHTML = '<b style="color:#1a8f4a">授权成功，正在换取登录态…</b>';
+  if (code) {
+    try {
+      const r = await fetch('/api/login/token', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+      const d = await r.json();
+      if (d.ok) {
+        LOGIN_SESSION = d.session; renderLoginBox();
+        $('qrState').innerHTML = `<b style="color:#1a8f4a">登录成功：${esc((d.session&&d.session.nick)||'')}</b>`;
+        $('devMsg').textContent = `HTTP 登录｜昵称 ${(d.verify&&d.verify.nick)||''}｜token ${(d.session&&d.session.accessToken)||''}`;
+        toast('登录成功，需登录接口现在可测');
+        setTimeout(()=>$('loginModal').classList.remove('on'), 1200);
+        return;
+      }
+      $('devMsg').textContent = `HTTP 换 token 失败：${d.msg || d.ret || ''}，尝试读取设备凭证…`;
+    } catch (e) { $('devMsg').textContent = 'HTTP 换 token 异常，尝试读取设备凭证…'; }
+  }
+  // 回退：二维码授权成功后，手机上确认的那一刻 App 会把新 token 落到 files/mmkv，
   // 等 1.5s 再读设备凭证即可拿到刚登录的 token。
-  $('qrState').innerHTML = '<b style="color:#1a8f4a">授权成功，正在同步登录态…</b>';
   const dev = $('devId').value.trim();
   for (let i = 0; i < 4; i++){
     await new Promise(s=>setTimeout(s, i === 0 ? 1500 : 1200));

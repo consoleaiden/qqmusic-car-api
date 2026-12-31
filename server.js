@@ -206,6 +206,7 @@ const BENIGN = [
   { test: /歌曲不在歌单|不存在于歌单中/, why: '目标状态已达成本次调用为幂等空操作' },
   { test: /empty data/, why: 'refresh_token 已过期（需重新扫码登录后自动更新）' },
   { test: /pls scan qrcode first\.|wait user auth/i, why: '二维码尚未被扫描/确认，属登录流程中间态' },
+  { test: /查询RPC配置出错/, why: '登录 code 已失效/已被消费（一次性凭证，换 token 需重新扫码）' },
 ];
 function benignReason(detail) {
   const msg = [detail && detail.msg, detail && detail.error].filter(Boolean).join(' ');

@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-31T01:55:00.737Z",
+ "generatedAt": "2026-12-31T05:02:42.377Z",
  "base": "u6(default)",
  "total": 85,
- "pass": 74,
+ "pass": 76,
  "fail": 0,
- "skip": 11,
+ "skip": 9,
  "results": [
   {
    "api": "opi:IotCommerceListSoundQualityInfos",
@@ -75,8 +75,21 @@
    "api": "opi:fcg_music_oauth_get_accesstoken.fcg",
    "channel": "opi-get",
    "page": "全局(登录)",
-   "ok": null,
-   "note": "登录维护接口（刷新 token），需 CAR_REFRESH_TOKEN（已提供则自动测）"
+   "http": 200,
+   "ret": 0,
+   "msg": "OK",
+   "ok": true,
+   "dataKeys": [
+    "vcheck",
+    "traceId",
+    "ts",
+    "ret",
+    "sub_ret",
+    "msg",
+    "encryptString"
+   ],
+   "note": "",
+   "counts": {}
   },
   {
    "api": "opi:fcg_music_get_cdn_config.fcg",
@@ -316,8 +329,17 @@
    "api": "userInfo.BaseUserInfoServer/get_user_baseinfo_v2",
    "channel": "u6-musics",
    "page": "全局",
-   "ok": null,
-   "note": "需登录态(CAR_ACCESS_TOKEN)"
+   "http": 200,
+   "code": 0,
+   "outer": 0,
+   "dataKeys": [
+    "code",
+    "map_userinfo",
+    "map_celebrity_info"
+   ],
+   "ok": true,
+   "note": "",
+   "counts": {}
   },
   {
    "api": "music.shortUrl.sUrl/LongToShort",
@@ -1047,7 +1069,7 @@
    ],
    "note": "",
    "counts": {
-    "popUpItems": 0
+    "popUpItems": 1
    }
   },
   {
@@ -1422,7 +1444,7 @@
    "note": "",
    "counts": {
     "newAlbumInfo": 1,
-    "oftenListenSingerList": 9
+    "oftenListenSingerList": 10
    }
   },
   {

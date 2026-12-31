@@ -13,9 +13,13 @@
         ↓  ret=-11 "wait user auth"          → 已扫码，等手机确认
         ↓  ret=0   encryptString="code-…"    → 登录成功，拿到一次性 code
 ③ 换取 token  fcg_music_oauth_get_accesstoken.fcg    → cmd=getToken&code=code-…
-        ↓  返回 encryptString（AES 加密的 token 包）
+        ↓  返回 encryptString（AES-256-CBC 加密的 token 包）
+        ↓  本地解密：AES-256-CBC/PKCS5Padding，key=ASCII "1193d9b982f817689b7d4b70f3a15adf"，IV=key 前 16 字节
+        ↓  明文 JSON → qqmusic_access_token / qqmusic_refresh_token / qqmusic_open_id / expireTime
 ④ 用户信息    fcg_music_rpc_green_vip_info.fcg       → 昵称 / 头像 / 各 VIP 标记
 ```
+
+**全流程纯 HTTP，不需要 adb / 模拟器**（`/api/login/from-device` 仅作备选）。
 
 后续所有业务接口的 `comm` 都带：`qqmusic_access_token`、`qqmusic_open_id`、`login_type=5`、`user_login_type=6`。
 
@@ -94,12 +98,43 @@
 | --- | --- | --- |
 | `cmd` | 是 | `getToken`（首次登录换 token）/ `refreshToken`（续期） |
 | `code` | 条件必填 | 轮询成功返回的 `encryptString`（`code-…`），`cmd=getToken` 时必填 |
-| `refresh_token` | 条件必填 | `cmd=refreshToken` 时必填 |
+| `qqmusic_refresh_token` | 条件必填 | `cmd=refreshToken` 时必填（去掉 `A@` 前缀） |
+| `qqmusic_access_token` | 条件必填 | `cmd=refreshToken` 时必填（当前 access_token） |
 
 响应：`{"ret":0,"msg":"OK","encryptString":"<AES 加密的 token 包>"}`。
-该 `encryptString` 是加密串，解密后含 `access_token` / `refresh_token` / `open_id` / `expires_in`。
-车机端把 access/refresh token 明文落在 `files/mmkv/default` 里（键名 `weak_qqmusic_access_token` / `weak_qqmusic_refresh_token`），
-测试平台因此提供「从已登录设备读取凭证」的方式直接拿到可用 token。
+
+#### encryptString 解密（已实证）
+
+`encryptString` 是 Base64 的 **AES-256-CBC / PKCS5Padding** 密文，密钥为 App 内固定常量：
+
+| 项 | 值 |
+| --- | --- |
+| 算法 | `AES/CBC/PKCS5Padding`（AES-256） |
+| key | ASCII 字符串 `1193d9b982f817689b7d4b70f3a15adf`（32 字节） |
+| IV | key 的前 16 字节 ASCII `1193d9b982f8176`（即 `key[:16]`） |
+
+解密后明文为 JSON：
+
+```json
+{
+  "app_id": "10012",
+  "expireTime": "1798779381",
+  "login_type": "2",
+  "music_id": "84339075",
+  "qqmusic_access_token": "auh0393d8276e3b5c87d44473638ddcb5f77be7ca0122f3ca3c1a1a8636fa9c9971",
+  "qqmusic_open_id": "14975820195562818922",
+  "qqmusic_refresh_token": "023187ef7ba5fdee16631075d58dcc54f292d4a9a9be7ddb5b56188e0367eaa9",
+  "refresh_token_expireTime": "1829969781",
+  "scan_app": "qq"
+}
+```
+
+要点：
+- `qqmusic_access_token` / `qqmusic_open_id` 直接用于后续所有业务接口的 `comm`。
+- `expireTime` / `refresh_token_expireTime` 为 Unix 秒；到期前用 `cmd=refreshToken` 续期（同样返回 encryptString，按上表解密即可）。
+- 密钥来源：2026-12-31 对 App 运行期 Frida hook 抓取 `SecretKeySpec` / `IvParameterSpec` / `Cipher.init(ENCRYPT)` 实证（同一次登录里 App 用同一组 key 加密用户信息 JSON，并解密 encryptString）。
+- 项目实现见 `lib/session.js` 的 `decryptToken()`；`POST /api/login/token` 会自动解密并写入 `data/session.json`。
+- 车机端同时把 access/refresh token 明文落在 `files/mmkv/default`（`weak_qqmusic_access_token` / `weak_qqmusic_refresh_token`），`/api/login/from-device` 仍保留作为备选。
 
 ### ④ 用户信息（昵称 / 头像 / VIP）
 
@@ -151,12 +186,17 @@ curl -s -X POST http://127.0.0.1:8787/api/login/poll \
   -H 'Content-Type: application/json' -d '{"authCode":"auh-…"}'
 # → state: waiting_scan / waiting_confirm / authorized
 
-# 3) 直接载入可用登录态（从已登录的模拟器读取）
-curl -s -X POST http://127.0.0.1:8787/api/login/from-device \
-  -H 'Content-Type: application/json' -d '{"deviceId":"127.0.0.1:16448"}'
+# 3) 用 code 换 token（自动解密 encryptString 并写入 data/session.json）
+curl -s -X POST http://127.0.0.1:8787/api/login/token \
+  -H 'Content-Type: application/json' -d '{"code":"code-…"}'
+# → {ok:true, token:{accessToken, refreshToken, openId, expiresAt, …}, verify:{nick, avatar, vip}, session:{…}}
 
 # 4) 校验登录态
 curl -s -X POST http://127.0.0.1:8787/api/login/verify
+
+# 备选：直接载入设备上的登录态（需 adb，可读 /data/data）
+curl -s -X POST http://127.0.0.1:8787/api/login/from-device \
+  -H 'Content-Type: application/json' -d '{"deviceId":"127.0.0.1:16448"}'
 ```
 
 签名（与前文一致）：

@@ -688,11 +688,12 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - 宿主：`qplaycloud.y.qq.com`　通道：`opi-get`　抓包出现：3 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_report_iot_device_info.fcg`
 
-> **功能详述**：上报 IoT 设备信息（设备型号 / 系统 / 标识）
+> **功能详述**：上报 IoT 设备信息，返回设备评分（modelscore / level / credibility）
+> 提示：deviceInfo 是 JSON 字符串（不是对象），包含 rom、主板、内存、主频、屏幕密度等终端画像；缺失时服务端返回空 ret。
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
 | --- | --- | --- | --- | --- |
-| `deviceInfo` | string | 否 | `可选，不传` | 设备信息对象（androidrom / device_id 等） |
+| `deviceInfo` | string | 是 | `"{\"androidrom\":\"PD2344\",\"androidverison\":\"15\",\"a…` | 设备信息 JSON 字符串（androidrom / board / maxram / cpufrequency / screendensity 等） |
 
 - query 参数（7）：`app_id`, `deviceInfo`, `device_id`, `opi_cmd`, `sign_version`, `timestamp`, `sign`
 - 业务参数：`deviceInfo={"androidrom":"PD2344","…<TRUNC>`；`sign=<REDACTED>`
@@ -706,13 +707,14 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：6 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_oauth_get_accesstoken.fcg`
 
-> **功能详述**：刷新 access_token（登录维护接口）
-> 提示：需环境变量 CAR_REFRESH_TOKEN；未提供时平台不携带 refresh_token。
+> **功能详述**：刷新 access_token（登录态续期）
+> 提示：cmd=refreshToken 时必须同时带 qqmusic_refresh_token 与 qqmusic_access_token：缺 refresh_token 返回 ret=-4 invalid argument，令牌已失效返回 ret=-13 empty data。成功后返回新的 encryptString（token 包）。应用内大约每 30 分钟续期一次。
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
 | --- | --- | --- | --- | --- |
-| `cmd` | string | 否 | `"refreshToken"` | 固定 refreshToken |
-| `qqmusic_refresh_token` | string | 否 | `可选，不传` | 刷新令牌（取自环境变量 CAR_REFRESH_TOKEN） |
+| `cmd` | string | 否 | `"refreshToken"` | 固定 refreshToken<br>枚举：refreshToken |
+| `qqmusic_refresh_token` | string | 是 | `"__REFRESH_TOKEN__"` | 刷新令牌（取自登录/上次刷新的 refresh_token，需去掉 "A@" 前缀） |
+| `qqmusic_access_token` | string | 是 | `"__ACCESS_TOKEN__"` | 当前 access_token（与会话绑定，缺失会报 invalid argument） |
 
 - query 参数（25）：`cmd`, `qqmusic_refresh_token`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`cmd=refreshToken`；`qqmusic_refresh_token=<REDACTED>`
@@ -1325,12 +1327,12 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - opi_cmd：`fcg_music_oauth_get_accesstoken.fcg/getToken`
 
 > **功能详述**：用扫码成功得到的 code 换取 access_token（登录流程最后一步）；日常续期用 cmd=refreshToken
-> 提示：cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 AES 加密的 token 包，解密后含 access_token / refresh_token / open_id / expires_in。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。
+> 提示：cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 Base64 的 AES-256-CBC/PKCS5Padding 密文（key=ASCII 1193d9b982f817689b7d4b70f3a15adf，IV=key 前 16 字节），解密后为 JSON：qqmusic_access_token / qqmusic_refresh_token / qqmusic_open_id / music_id / app_id / login_type / expireTime / refresh_token_expireTime / scan_app。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
 | --- | --- | --- | --- | --- |
 | `cmd` | string | 是 | `"getToken"` | 操作类型<br>枚举：getToken（首次登录换 token） / refreshToken（续期） |
-| `code` | string | 否 | `"__AUTH_CODE__"` | 扫码成功后轮询响应里的 encryptString（cmd=getToken 时必填）<br>枚举：code-XXXXXXXXXXXX |
+| `code` | string | 否 | `"__CODE__"` | 扫码成功后轮询响应里的 encryptString（cmd=getToken 时必填）<br>枚举：code-XXXXXXXXXXXX |
 | `refresh_token` | string | 否 | `可选，不传` | 刷新令牌（cmd=refreshToken 时必填） |
 
 - 请求参数样例（已脱敏）：

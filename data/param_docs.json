@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T01:55:48.178Z",
+ "generatedAt": "2026-12-31T05:04:37.020Z",
  "total": 85,
  "apis": [
   {
@@ -2114,7 +2114,7 @@
    "title": "用 code 换取 access_token",
    "anon": false,
    "desc": "用扫码成功得到的 code 换取 access_token（登录流程最后一步）；日常续期用 cmd=refreshToken",
-   "note": "cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 AES 加密的 token 包，解密后含 access_token / refresh_token / open_id / expires_in。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。",
+   "note": "cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 Base64 的 AES-256-CBC/PKCS5Padding 密文（key=ASCII 1193d9b982f817689b7d4b70f3a15adf，IV=key 前 16 字节），解密后为 JSON：qqmusic_access_token / qqmusic_refresh_token / qqmusic_open_id / music_id / app_id / login_type / expireTime / refresh_token_expireTime / scan_app。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。",
    "params": [
     {
      "name": "cmd",
