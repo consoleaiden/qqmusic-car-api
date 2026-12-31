@@ -83,6 +83,11 @@ H5 车机会员中心 ───────────────► y.qq.com/
 | 推荐 → 经典专区（经典推荐+至臻专辑） | `opi:GetPremiumAlbumList（标签+专辑）、opi:GetAlgorithmPlConf(placeholder=aiPlayList)` | pageIndex/pageSize/order | 开放平台 POST | 已实测 PASS |
 | 经典专区 → 至臻专辑 分类标签（奖项/年代/语种/流派） | `opi:GetPremiumAlbumList 返回的 tags（4 组：奖项25项/年代8项/语种7项/流派27项，格式 tagId:tagName / subTags[].tagId）` | pageIndex=0&pageSize=20&order=0 | 开放平台 POST | 已实测 PASS |
 | 经典专区 → 至臻专辑 按所选标签筛选专辑列表 | `opi:GetPremiumAlbumList 传 tags 数组，元素格式「分类id:子标签id」如 ["6:11"]（格莱美）/ ["6:11","53:919"]（格莱美+00年代）/ ["53:920"]（10年代）` | pageIndex&pageSize&order(0默认/1最新/2最热)&tags | 开放平台 POST | 已实测 PASS |
+| 登录 → 生成扫码二维码 | `opi:fcg_music_custom_sdk_get_qr_code.fcg` | qqmusic_qrcode_type=universal&qqmusic_encrypt_auth={"response_type":"code","callbackUrl":"https://y.qq.com"} | 开放平台 GET（匿名） | 已实测 ret=0 返回 sdk_qr_code+auth_code |
+| 登录 → 扫码状态轮询 | `opi:fcg_music_custom_qrcode_auth_poll.fcg` | qqmusic_openid_authCode=<生成二维码返回的 auth_code> | 开放平台 GET（匿名） | 已实测：未扫码 -11 / 已扫码 wait user auth / 成功 ret=0 返回 code-… |
+| 登录 → code 换 token | `opi:fcg_music_oauth_get_accesstoken.fcg（cmd=getToken&code=code-…）` | cmd=getToken&code=<轮询返回的 encryptString> | 开放平台 GET（匿名） | 已实测 ret=0 返回 encryptString 加密 token 包 |
+| 登录 → 用户资料（昵称/头像/VIP） | `opi:fcg_music_rpc_green_vip_info.fcg` | need_acct_info=1（需登录态） | 开放平台 GET | 已实测 ret=0，返回 nick_name / head_img_url 及各 VIP 标记 |
+| 退出登录 | `车机通道 car.y.qq.com/cgi-bin/musics.fcg（m1 加密，清本地登录态）` |  | 车机 musics.fcg | 已实测退出后 GetMineConfV3 的 show_sku_type 归 0、会员信息清空 |
 | 推荐 → 分类歌单（全部歌单分类） | `opi:fcg_music_custom_get_songlist_meta.fcg(cmd=1 全部分类 / cmd=2 分类下歌单)；opi:GetSquareTab；opi:fcg_music_custom_get_songlist_square.fcg` | category_id=100823/59…&cmd=1/2&size&page | 开放平台 GET/POST | 已实测 PASS |
 | 歌手 → 歌手列表/分类 | `opi:fcg_music_custom_get_singer_list.fcg（area 地区/genre 流派/index 首字母/type/page_num）` | area=-100&genre=-100&index=hot&type=-100 | 开放平台 GET | 已实测 PASS |
 | 歌手 → 歌手详情（歌曲列表） | `opi:fcg_music_custom_get_singer_info.fcg（songlist/song_sum/fav_state）、opi:GetSingerSecondPageTopFromOPI` | singer_mid=0025NhlN2yWrP4&num_per_page=100 | 开放平台 GET/POST | 已实测 PASS |
@@ -535,7 +540,7 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - 响应字段（ret=0）：`code`、`ts`、`start_ts`、`traceid`、`req_0`、`req_1`、`req_2`、`req_3`、`req_4`、`req_5`
   - data 内字段：`cashier`、`banners`、`channelID`、`priorities`、`extra`
 
-## 4. 开放平台 music_open_api.fcg（GET 查询类）（43 个）
+## 4. 开放平台 music_open_api.fcg（GET 查询类）（46 个）
 
 ### MV
 
@@ -842,11 +847,12 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：9 次　匿名可测：否（需登录态/动态上下文）
 - opi_cmd：`fcg_music_rpc_green_vip_info.fcg`
 
-> **功能详述**：绿钻 / 会员信息（需登录）
+> **功能详述**：绿钻/会员信息 + 用户资料：返回各类 VIP 标记与到期时间，以及 nick_name（昵称）、head_img_url（头像）
+> 提示：登录后最先调用的用户信息接口，「我的」页头部昵称与头像即取自此处。关键字段：green_vip_flag（绿钻）/ super_green_vip_flag（超级会员）/ huge_vip_flag（豪华绿钻）/ year_huge_vip_flag（年费豪华绿钻）/ icur_level（等级）/ nick_name / head_img_url / userinfo_ui（会员图标列表）。need_acct_info=1 才会返回账号信息。
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
 | --- | --- | --- | --- | --- |
-| `need_acct_info` | int | 否 | `1` | 是否需要账号信息：1 需要 / 0 不需要 |
+| `need_acct_info` | int | 否 | `1` | 是否返回账号信息（昵称/头像/会员图标），1 = 返回<br>枚举：1 是 |
 
 - query 参数（25）：`need_acct_info`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`need_acct_info=1`
@@ -1263,6 +1269,77 @@ H5 车机会员中心 ───────────────► y.qq.com/
 - query 参数（26）：`type`, `updateTime`, `opi_cmd`, `qqmusic_access_token`, `aes_version`, `app_id`, `brand`, `bus_cv`, `car_type`, `chid`, `client_ip`, `ct`, `cv`, `device_id`, `login_type`, `qqmusic_open_appid`, `qqmusic_open_id`, `opi_device_id`, `qimei36`, `screen_id`, `sign_version`, `stream_format`, `timestamp`, `uid`, `user_login_type`, `tech_version`
 - 业务参数：`type=1`；`updateTime=0`
 - 响应字段（ret=0）：`vcheck`、`traceId`、`ts`、`ret`、`sub_ret`、`msg`、`data`、`updateTime`
+
+### 未分类
+
+#### `opi:fcg_music_custom_qrcode_auth_poll.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
+- module：`None`　method：`GET`
+- opi_cmd：`fcg_music_custom_qrcode_auth_poll.fcg`
+
+> **功能详述**：扫码状态轮询：用生成二维码拿到的 auth_code 查询「未扫码 / 已扫码待确认 / 登录成功并下发 code」
+> 提示：状态机实测：ret=-11 + msg="pls scan qrcode first." → 未扫码；ret=-11 + msg="wait user auth" → 已扫码、等手机端点确认；ret=0 + msg="OK" + encryptString="code-…" → 登录成功，把该 code 交给 fcg_music_oauth_get_accesstoken.fcg 的 cmd=getToken 换 token。App 轮询间隔约 1 秒，二维码刷一次会并行轮询多个 auth_code。
+
+| 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
+| --- | --- | --- | --- | --- |
+| `qqmusic_openid_authCode` | string | 是 | `"__AUTH_CODE__"` | 生成二维码接口返回的 auth_code（auh-… 开头）<br>枚举：auh-XXXXXXXXXXXX |
+| `qqmusic_openid_appId` | int | 是 | `10012` | 开放平台 app_id，固定 10012（缺该字段服务端返回 ret=-1 invalid argument）<br>枚举：10012 |
+
+- 请求参数样例（已脱敏）：
+  ```json
+  null
+  ```
+- query 参数（1）：`qqmusic_openid_authCode`
+- 业务参数：`qqmusic_openid_authCode=`
+- 响应字段（ret=-11）：`ret`、`msg`、`encryptString`
+
+#### `opi:fcg_music_custom_sdk_get_qr_code.fcg`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：是（无需登录即可取数）
+- module：`None`　method：`GET`
+- opi_cmd：`fcg_music_custom_sdk_get_qr_code.fcg`
+
+> **功能详述**：生成扫码登录二维码：返回 sdk_qr_code（二维码原始内容）与 auth_code（轮询凭证），用于车机版扫码登录第一步
+> 提示：返回 { ret:0, sdk_qr_code:"https://y.qq.com/m/client/iot_authorize/?a=10012&c=<auth_code>&type=universal&lid=10012&chid=10049404", auth_code, wx_qrcode_image:"" }。sdk_qr_code 是链接不是图片，需自行渲染成二维码让手机扫；auth_code 有效期约 5 分钟，过期需重新生成。匿名可调（无需登录态）。
+
+| 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
+| --- | --- | --- | --- | --- |
+| `qqmusic_dev_name` | string | 否 | `"com.tencent.qqmusiccar"` | 调用方包名（车机版固定 com.tencent.qqmusiccar）<br>枚举：com.tencent.qqmusiccar |
+| `qqmusic_package_name` | string | 否 | `"com.tencent.qqmusiccar"` | 同 qqmusic_dev_name，SDK 会同时带两个<br>枚举：com.tencent.qqmusiccar |
+| `qqmusic_encrypt_auth` | string | 否 | `"{\"response_type\":\"code\",\"callbackUrl\":\"https://y.…` | 授权参数 JSON 字符串：response_type 固定 code，callbackUrl 为授权回跳域名<br>枚举：{"response_type":"code","callbackUrl":"https://y.qq.com"} |
+| `qqmusic_qrcode_type` | string | 否 | `"universal"` | 二维码类型<br>枚举：universal 通用授权链接 |
+
+- 请求参数样例（已脱敏）：
+  ```json
+  null
+  ```
+- query 参数（4）：`qqmusic_dev_name`, `qqmusic_package_name`, `qqmusic_encrypt_auth`, `qqmusic_qrcode_type`
+- 业务参数：`qqmusic_dev_name=`；`qqmusic_package_name=`；`qqmusic_encrypt_auth=`；`qqmusic_qrcode_type=`
+- 响应字段（ret=0）：`sdk_qr_code`、`auth_code`、`wx_qrcode_image`
+
+#### `opi:fcg_music_oauth_get_accesstoken.fcg/getToken`
+
+- 宿主：`qplaycloud-quic.y.qq.com`　通道：`opi-get`　抓包出现：1 次　匿名可测：否（需登录态/动态上下文）
+- module：`None`　method：`GET`
+- opi_cmd：`fcg_music_oauth_get_accesstoken.fcg/getToken`
+
+> **功能详述**：用扫码成功得到的 code 换取 access_token（登录流程最后一步）；日常续期用 cmd=refreshToken
+> 提示：cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 AES 加密的 token 包，解密后含 access_token / refresh_token / open_id / expires_in。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。
+
+| 参数 | 类型 | 必填 | 默认值 | 说明 / 枚举 |
+| --- | --- | --- | --- | --- |
+| `cmd` | string | 是 | `"getToken"` | 操作类型<br>枚举：getToken（首次登录换 token） / refreshToken（续期） |
+| `code` | string | 否 | `"__AUTH_CODE__"` | 扫码成功后轮询响应里的 encryptString（cmd=getToken 时必填）<br>枚举：code-XXXXXXXXXXXX |
+| `refresh_token` | string | 否 | `可选，不传` | 刷新令牌（cmd=refreshToken 时必填） |
+
+- 请求参数样例（已脱敏）：
+  ```json
+  null
+  ```
+- query 参数（2）：`cmd`, `code`
+- 业务参数：`cmd=`；`code=`
+- 响应字段（ret=0）：`encryptString`
 
 ### 歌单详情
 

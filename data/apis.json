@@ -7,7 +7,7 @@
    "../apk-car/flows_car.jsonl",
    "../apk-car/flows_car2.jsonl"
   ],
-  "api_count": 116
+  "api_count": 119
  },
  "apis": [
   {
@@ -9122,6 +9122,140 @@
    "page": "分类歌单",
    "feature": "场景歌单分类(心情等，匿名可用)",
    "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_sdk_get_qr_code.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_sdk_get_qr_code.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "qqmusic_dev_name",
+      "sample": ""
+     },
+     {
+      "name": "qqmusic_package_name",
+      "sample": ""
+     },
+     {
+      "name": "qqmusic_encrypt_auth",
+      "sample": ""
+     },
+     {
+      "name": "qqmusic_qrcode_type",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "生成扫码登录二维码（实测匿名 ret=0，返回 sdk_qr_code 授权链接 + auth_code 轮询凭证）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "sdk_qr_code",
+     "auth_code",
+     "wx_qrcode_image"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "未分类",
+   "feature": "",
+   "anon": true
+  },
+  {
+   "api": "opi:fcg_music_custom_qrcode_auth_poll.fcg",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_custom_qrcode_auth_poll.fcg",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "qqmusic_openid_authCode",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "扫码状态轮询（实测：未扫码 ret=-11 pls scan qrcode first. / 已扫码 ret=-11 wait user auth / 成功 ret=0 返回 encryptString=code-…）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "ret",
+     "msg",
+     "encryptString"
+    ],
+    "ret": -11
+   },
+   "verified_live": true,
+   "page": "未分类",
+   "feature": "",
+   "anon": false
+  },
+  {
+   "api": "opi:fcg_music_oauth_get_accesstoken.fcg/getToken",
+   "channel": "opi-get",
+   "host": "qplaycloud-quic.y.qq.com",
+   "module": null,
+   "method": "GET",
+   "opi_cmd": "fcg_music_oauth_get_accesstoken.fcg/getToken",
+   "count": 1,
+   "quantities": {
+    "query": [
+     {
+      "name": "cmd",
+      "sample": ""
+     },
+     {
+      "name": "code",
+      "sample": ""
+     }
+    ]
+   },
+   "methods": [
+    "GET"
+   ],
+   "samples": [
+    {
+     "method": "GET",
+     "param": null,
+     "seq": null,
+     "note": "用扫码得到的 code 换 access_token（cmd=getToken&code=code-…；日常续期用 cmd=refreshToken）"
+    }
+   ],
+   "response": {
+    "keys": [
+     "encryptString"
+    ],
+    "ret": 0
+   },
+   "verified_live": true,
+   "page": "未分类",
+   "feature": "",
+   "anon": false
   }
  ],
  "features": [
@@ -9341,6 +9475,41 @@
    "param": "pageIndex&pageSize&order(0默认/1最新/2最热)&tags",
    "channel": "开放平台 POST",
    "note": "已实测 PASS"
+  },
+  {
+   "feature": "登录 → 生成扫码二维码",
+   "api": "opi:fcg_music_custom_sdk_get_qr_code.fcg",
+   "param": "qqmusic_qrcode_type=universal&qqmusic_encrypt_auth={\"response_type\":\"code\",\"callbackUrl\":\"https://y.qq.com\"}",
+   "channel": "开放平台 GET（匿名）",
+   "note": "已实测 ret=0 返回 sdk_qr_code+auth_code"
+  },
+  {
+   "feature": "登录 → 扫码状态轮询",
+   "api": "opi:fcg_music_custom_qrcode_auth_poll.fcg",
+   "param": "qqmusic_openid_authCode=<生成二维码返回的 auth_code>",
+   "channel": "开放平台 GET（匿名）",
+   "note": "已实测：未扫码 -11 / 已扫码 wait user auth / 成功 ret=0 返回 code-…"
+  },
+  {
+   "feature": "登录 → code 换 token",
+   "api": "opi:fcg_music_oauth_get_accesstoken.fcg（cmd=getToken&code=code-…）",
+   "param": "cmd=getToken&code=<轮询返回的 encryptString>",
+   "channel": "开放平台 GET（匿名）",
+   "note": "已实测 ret=0 返回 encryptString 加密 token 包"
+  },
+  {
+   "feature": "登录 → 用户资料（昵称/头像/VIP）",
+   "api": "opi:fcg_music_rpc_green_vip_info.fcg",
+   "param": "need_acct_info=1（需登录态）",
+   "channel": "开放平台 GET",
+   "note": "已实测 ret=0，返回 nick_name / head_img_url 及各 VIP 标记"
+  },
+  {
+   "feature": "退出登录",
+   "api": "车机通道 car.y.qq.com/cgi-bin/musics.fcg（m1 加密，清本地登录态）",
+   "param": "",
+   "channel": "车机 musics.fcg",
+   "note": "已实测退出后 GetMineConfV3 的 show_sku_type 归 0、会员信息清空"
   },
   {
    "feature": "推荐 → 分类歌单（全部歌单分类）",

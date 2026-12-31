@@ -12,14 +12,18 @@
 | --- | --- |
 | 抓包请求（两轮） | `flows_car.jsonl` 1111 + `flows_car2.jsonl` 2213 条 |
 | UI 遍历动作 | 260 条（`data/ui_actions.json`） |
-| 汇总 API | **116 个**（`data/apis.json`） |
-| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 43 / opi-post 18 / other 29 / cdn 5 |
+| 汇总 API | **119 个**（`data/apis.json`） |
+| 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 46 / opi-post 18 / other 29 / cdn 5 |
 | 全量真打冒烟（带登录凭证） | **PASS 75 / FAIL 0 / SKIP 7 / TOTAL 82**（`data/test_report.json`） |
-| 零环境依赖（匿名）可测 | **54 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
+| 零环境依赖（匿名）可测 | **55 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
 
-七条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg`（登录维护类，需 refresh_token，未提供则跳过）、
-`opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）、以及 5 个写操作
-（收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单）—— 冒烟默认跳过避免修改账号数据，均已用最新登录态单独实测 ret=0（收藏→取消成对验证）。
+九条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg` 的两个变体（`cmd=refreshToken` 需 refresh_token、`cmd=getToken` 需扫码后的 code，都没有则跳过）、
+`opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）、`opi:fcg_music_custom_qrcode_auth_poll.fcg`（需现场生成的 auth_code，平台会自动生成一个二维码再轮询）、
+以及 5 个写操作（收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单）—— 冒烟默认跳过避免修改账号数据，
+均已用最新登录态单独实测 ret=0（收藏→取消成对验证）。
+
+扫码登录三步（生成二维码 / 状态轮询 / 换 token）已实测：前两步匿名可调，第③步需要有效 code，
+因此匿名自测把 ②③ 归入「需登录」不计入 PASS，详见 `docs/login.md`。
 
 ## 本地测试平台（无环境依赖，零 npm 依赖）
 
@@ -30,11 +34,13 @@ node server.js                # 默认 http://127.0.0.1:8787
 
 启动后**不需要任何环境变量**，直接打开 <http://127.0.0.1:8787>：
 
-- 左侧按 4 条通道分组列出全部 82 个接口，绿色「匿名可测」= 不登录也能取到真实数据（54 个），黄色「需登录」= 需登录态/动态上下文；
+- 左侧按 4 条通道分组列出全部 85 个接口，绿色「匿名可测」= 不登录也能取到真实数据（55 个），黄色「需登录」= 需登录态/动态上下文；
 - 点任意接口 → 右侧显示 **功能描述 + 注意事项 + 参数说明表**（参数名 / 类型 / 必填 / 默认值 / 说明·枚举 / 操作），
   默认模板参数已预填进参数 JSON；仅文档记录的可选参数（如 `tags`、`exclude_types`）显示绿色「+ 加入」按钮，点击即可加入请求；
   随后「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
-- 「匿名自测」一键跑完 54 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
+- 「匿名自测」一键跑完 55 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
+- **右上角「扫码登录」**：登录后 token 写入 `data/session.json`（已 gitignore），所有「需登录」接口自动带上登录态即可取到真实数据；
+  登录前调用需登录接口返回 `ret=10701 该接口必须登录使用`，登录后返回真实昵称/头像/收藏等数据；
 - 提供 REST 入口，方便从命令行/脚本调用：
 
 ```bash
@@ -45,6 +51,25 @@ curl -s -X POST http://127.0.0.1:8787/api/call \
   -H 'Content-Type: application/json' \
   -d '{"id":"opi:fcg_music_custom_search.fcg","param":{"w":"周杰伦","num":5}}'
 ```
+
+### 登录后测试「需登录」接口
+
+平台内置两种登录方式（右上角「扫码登录」）：
+
+| 方式 | 说明 |
+| --- | --- |
+| 扫码登录 | 真·三步流程：生成二维码 → 手机扫码 → 确认。接口见 `docs/login.md` |
+| 读取设备凭证 | 从已登录的模拟器（需 `adb root`）读取 `files/mmkv/default` 里的 `weak_qqmusic_access_token`，拿到可用 token |
+
+```bash
+curl -s -X POST http://127.0.0.1:8787/api/login/qrcode          # 生成二维码
+curl -s -X POST http://127.0.0.1:8787/api/login/poll -H 'Content-Type: application/json' -d '{"authCode":"auh-…"}'
+curl -s -X POST http://127.0.0.1:8787/api/login/from-device -H 'Content-Type: application/json' -d '{"deviceId":"127.0.0.1:16448"}'
+curl -s -X POST http://127.0.0.1:8787/api/login/verify          # 校验登录态
+curl -s -X POST http://127.0.0.1:8787/api/login/logout          # 退出
+```
+
+登录态存于 `data/session.json`（已 gitignore，不入库），`lib/car.js` 的 `envCtx()` 会优先使用它，因此无需改任何代码。
 
 平台完全自包含：`server.js` + `public/index.html` + `lib/car.js` + `lib/templates.js` + `data/apis.json`，不依赖 `scripts/` 下的抓包与冒烟脚本，也不需要 `apk-car/` 原始数据。
 
@@ -109,18 +134,20 @@ server.js               本地测试平台（REST + 静态页，零 npm 依赖�
 public/index.html       测试平台前端（接口列表 / 发送请求 / 数据浏览 / 自测结果）
 lib/car.js              三条通道：carCgi / h5Cgi / openApi + opiSign + 便捷封装
 lib/templates.js        测试平台内置参数模板（含 anon 匿名可用标记）
-lib/param_docs.js       82 个接口的功能描述 + 参数文档（类型/必填/默认值/枚举/说明，共 199 个参数）
+lib/param_docs.js       85 个接口的功能描述 + 参数文档（类型/必填/默认值/枚举/说明，共 208 个参数）
+lib/session.js          登录态：扫码三步（二维码/轮询/换 token）+ 从模拟器读取凭证 + 登录态持久化
 lib/zzc.js              zzc 签名与保序 JSON（JObj）
 scripts/build_catalog.py  抓包 JSONL → data/apis.json + data/ui_actions.json（自动脱敏）
 scripts/gen_param_docs.js  param_docs.js + templates.js + apis.json → data/param_docs.json
 scripts/gen_docs.py       apis.json + param_docs.json → docs/API.md
 scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
-data/apis.json            116 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
-data/param_docs.json      82 个接口的功能描述与参数说明（测试台与 API.md 共用）
+data/apis.json            119 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
+data/param_docs.json      85 个接口的功能描述与参数说明（测试台与 API.md 共用）
 data/ui_actions.json      260 条 UI 动作 → API 映射
 data/test_report.json     最后一次全量实测结果（PASS 75 / FAIL 0 / SKIP 7）
 docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细；每个接口含功能详述与参数表）
 docs/premium_tags.md      经典专区→至臻专辑：4 组分类标签(67 项) + 按所选标签筛选专辑列表参数与实测
+docs/login.md             扫码登录完整流程：二维码/轮询/换 token/用户信息/退出登录（含状态机与实测响应）
 samples/                  脱敏后的请求/响应样例
 ```
 
@@ -128,6 +155,7 @@ samples/                  脱敏后的请求/响应样例
 
 - `docs/API.md`：0 架构与请求格式 → 1 功能板块→API 对照总表 → 2~7 分通道接口明细（含参数样例、响应字段）
 - `docs/premium_tags.md`：经典专区「至臻专辑」分类标签（奖项/年代/语种/流派）与筛选入参 `tags` 的完整对照表
+- `docs/login.md`：扫码登录全链路（生成二维码 → 扫码轮询 → 换 token → 用户信息），含三种轮询状态与退出登录对比
 - 每个接口标注来自哪个页面、哪个板块、哪个按钮（`data/ui_actions.json` 可回溯到 UI 动作）
 
 ## 已知限制

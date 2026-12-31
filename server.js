@@ -12,6 +12,7 @@ const path = require('path');
 const { carCgi, h5Cgi, openApi } = require('./lib/car');
 const T = require('./lib/templates');
 const PD = require('./lib/param_docs');
+const S = require('./lib/session');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -98,6 +99,29 @@ function readBody(req, limit = 2 * 1024 * 1024) {
   });
 }
 
+// ───────────── 登录态 ─────────────
+// 登录后会把 token 写入 data/session.json，envCtx() 自动优先使用它，
+// 因此「需登录」接口登录前返回 11108/1000，登录后即可直接取到数据。
+const loginRoutes = {
+  'GET /api/login/status': () => ({ session: S.sessionView(), login: { authCode: S.LOGIN.authCode, pollAt: S.LOGIN.lastPoll, polls: S.LOGIN.polls, hasCode: !!S.LOGIN.code } }),
+  'POST /api/login/qrcode': async () => S.genQrCode(),
+  'POST /api/login/poll': async (req, body) => S.pollQrCode(body && body.authCode),
+  'POST /api/login/token': async (req, body) => S.getToken(body || {}),
+  'POST /api/login/verify': async () => S.verifySession(),
+  'POST /api/login/from-device': async (req, body) => {
+    const r = await S.loadFromDevice(body && body.deviceId);
+    if (!r.ok) return r;
+    S.saveSession({ source: 'device', accessToken: r.accessToken, refreshToken: r.refreshToken, openId: r.openId, uid: r.uid || '0' });
+    const v = await S.verifySession();
+    if (v.ok) {
+      S.saveSession({ source: 'device', accessToken: r.accessToken, refreshToken: r.refreshToken, openId: r.openId, uid: r.uid || '0', nick: v.nick, avatar: v.avatar, vipFlags: v.vip });
+    }
+    return { ok: true, device: r.device, verify: v, session: S.sessionView() };
+  },
+  'POST /api/login/logout': async () => { S.clearSession(); return { ok: true, session: S.sessionView() }; },
+  'GET /api/devices': async () => ({ devices: await S.adbDevices() }),
+};
+
 // ───────────── 动态上下文：订单 ID / AI msgID ─────────────
 // 注意：扫码订单在新建后短时间内可能尚未落库（GetScanOrder 返回 14942724），
 // 因此这里每次都新建一个订单并校验其可查，成功后才缓存（约 3 分钟过期）。
@@ -115,6 +139,15 @@ async function ensureScanOrder(force = false) {
   }
   throw new Error('未能创建可查询的扫码订单（PlaceScanOrder 连续未落库）');
 }
+/** 扫码登录的 auth_code：现场生成一个二维码并缓存（轮询接口的参数占位符 __AUTH_CODE__ 用它） */
+async function ensureAuthCode(force = false) {
+  if (!force && ctx.authCode && Date.now() - ctx.authAt < 4 * 60 * 1000) return ctx.authCode;
+  const r = await S.genQrCode();
+  if (!r.ok) throw new Error('生成二维码失败: ' + (r.msg || r.ret));
+  ctx.authCode = r.authCode; ctx.authAt = Date.now();
+  return ctx.authCode;
+}
+
 async function ensureAiMsg(force = false) {
   if (!force && ctx.aiMsgID && Date.now() - ctx.at < 10 * 60 * 1000) return ctx.aiMsgID;
   const a = await openApi('AIDJAiAssist', T['opi:AIDJAiAssist'].param, { body: true });
@@ -172,6 +205,8 @@ async function runItem(id, rawParam) {
   const param = resolveParam(item, rawParam);
   // 动态占位符解析
   for (const k of Object.keys(param)) {
+    // __AUTH_CODE__：扫码登录的轮询凭证，需现场生成一个二维码才有
+    if (param[k] === '__AUTH_CODE__' && id.includes('qrcode_auth_poll')) param[k] = await ensureAuthCode(false);
     if (param[k] === '__AUTO__' || param[k] === 'AUTO') {
       if (id.includes('PollAIDJAiAssistMessageChunk')) param[k] = await ensureAiMsg(false);
       else if (id.includes('ScanOrderCgi')) param[k] = await ensureScanOrder(false);
@@ -218,7 +253,8 @@ async function runSelftest({ ids, onlyAnon, channel } = {}) {
 
 // ───────────── 路由 ─────────────
 const routes = {
-  'GET /api/health': () => ({ ok: true, name: 'qqmusic-car-api local test platform', apis: INDEX.length, anon: INDEX.filter((x) => x.anon).length, node: process.version }),
+  ...loginRoutes,
+  'GET /api/health': () => ({ ok: true, name: 'qqmusic-car-api local test platform', apis: INDEX.length, anon: INDEX.filter((x) => x.anon).length, loggedIn: S.sessionView().loggedIn, node: process.version }),
   'GET /api/apis': () => ({
     total: INDEX.length,
     anonCount: INDEX.filter((x) => x.anon).length,

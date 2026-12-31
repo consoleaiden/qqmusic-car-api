@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-30T08:45:37.588Z",
- "total": 82,
+ "generatedAt": "2026-12-31T00:54:15.145Z",
+ "total": 85,
  "apis": [
   {
    "id": "music.qqmusicCar.HomePageSvr/GetNavTabConf",
@@ -1857,18 +1857,18 @@
    "id": "opi:fcg_music_rpc_green_vip_info.fcg",
    "channel": "opi-get",
    "page": "我的/会员",
-   "title": "绿钻信息",
+   "title": "绿钻信息 + 用户资料（昵称/头像）",
    "anon": false,
-   "desc": "绿钻 / 会员信息（需登录）",
-   "note": "",
+   "desc": "绿钻/会员信息 + 用户资料：返回各类 VIP 标记与到期时间，以及 nick_name（昵称）、head_img_url（头像）",
+   "note": "登录后最先调用的用户信息接口，「我的」页头部昵称与头像即取自此处。关键字段：green_vip_flag（绿钻）/ super_green_vip_flag（超级会员）/ huge_vip_flag（豪华绿钻）/ year_huge_vip_flag（年费豪华绿钻）/ icur_level（等级）/ nick_name / head_img_url / userinfo_ui（会员图标列表）。need_acct_info=1 才会返回账号信息。",
    "params": [
     {
      "name": "need_acct_info",
      "def": 1,
      "type": "int",
      "req": false,
-     "en": "",
-     "desc": "是否需要账号信息：1 需要 / 0 不需要"
+     "en": "1 是",
+     "desc": "是否返回账号信息（昵称/头像/会员图标），1 = 返回"
     }
    ]
   },
@@ -2027,6 +2027,112 @@
      "req": false,
      "en": "",
      "desc": "设备信息对象（androidrom / device_id 等）",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "opi:fcg_music_custom_sdk_get_qr_code.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "title": "生成扫码登录二维码",
+   "anon": true,
+   "desc": "生成扫码登录二维码：返回 sdk_qr_code（二维码原始内容）与 auth_code（轮询凭证），用于车机版扫码登录第一步",
+   "note": "返回 { ret:0, sdk_qr_code:\"https://y.qq.com/m/client/iot_authorize/?a=10012&c=<auth_code>&type=universal&lid=10012&chid=10049404\", auth_code, wx_qrcode_image:\"\" }。sdk_qr_code 是链接不是图片，需自行渲染成二维码让手机扫；auth_code 有效期约 5 分钟，过期需重新生成。匿名可调（无需登录态）。",
+   "params": [
+    {
+     "name": "qqmusic_dev_name",
+     "def": "com.tencent.qqmusiccar",
+     "type": "string",
+     "req": false,
+     "en": "com.tencent.qqmusiccar",
+     "desc": "调用方包名（车机版固定 com.tencent.qqmusiccar）"
+    },
+    {
+     "name": "qqmusic_package_name",
+     "def": "com.tencent.qqmusiccar",
+     "type": "string",
+     "req": false,
+     "en": "com.tencent.qqmusiccar",
+     "desc": "同 qqmusic_dev_name，SDK 会同时带两个"
+    },
+    {
+     "name": "qqmusic_encrypt_auth",
+     "def": "{\"response_type\":\"code\",\"callbackUrl\":\"https://y.qq.com\"}",
+     "type": "string",
+     "req": false,
+     "en": "{\"response_type\":\"code\",\"callbackUrl\":\"https://y.qq.com\"}",
+     "desc": "授权参数 JSON 字符串：response_type 固定 code，callbackUrl 为授权回跳域名"
+    },
+    {
+     "name": "qqmusic_qrcode_type",
+     "def": "universal",
+     "type": "string",
+     "req": false,
+     "en": "universal 通用授权链接",
+     "desc": "二维码类型"
+    }
+   ]
+  },
+  {
+   "id": "opi:fcg_music_custom_qrcode_auth_poll.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "title": "扫码状态轮询",
+   "anon": false,
+   "desc": "扫码状态轮询：用生成二维码拿到的 auth_code 查询「未扫码 / 已扫码待确认 / 登录成功并下发 code」",
+   "note": "状态机实测：ret=-11 + msg=\"pls scan qrcode first.\" → 未扫码；ret=-11 + msg=\"wait user auth\" → 已扫码、等手机端点确认；ret=0 + msg=\"OK\" + encryptString=\"code-…\" → 登录成功，把该 code 交给 fcg_music_oauth_get_accesstoken.fcg 的 cmd=getToken 换 token。App 轮询间隔约 1 秒，二维码刷一次会并行轮询多个 auth_code。",
+   "params": [
+    {
+     "name": "qqmusic_openid_authCode",
+     "def": "__AUTH_CODE__",
+     "type": "string",
+     "req": true,
+     "en": "auh-XXXXXXXXXXXX",
+     "desc": "生成二维码接口返回的 auth_code（auh-… 开头）"
+    },
+    {
+     "name": "qqmusic_openid_appId",
+     "def": 10012,
+     "type": "int",
+     "req": true,
+     "en": "10012",
+     "desc": "开放平台 app_id，固定 10012（缺该字段服务端返回 ret=-1 invalid argument）"
+    }
+   ]
+  },
+  {
+   "id": "opi:fcg_music_oauth_get_accesstoken.fcg/getToken",
+   "channel": "opi-get",
+   "page": "未分类",
+   "title": "用 code 换取 access_token",
+   "anon": false,
+   "desc": "用扫码成功得到的 code 换取 access_token（登录流程最后一步）；日常续期用 cmd=refreshToken",
+   "note": "cmd=getToken 搭配 code=code-…（来自轮询响应 encryptString）；cmd=refreshToken 搭配 refresh_token=…。两者都返回 encryptString，是 AES 加密的 token 包，解密后含 access_token / refresh_token / open_id / expires_in。拿到 access_token 后所有业务接口的 comm 都带 qqmusic_access_token + qqmusic_open_id + login_type=5 + user_login_type=6。",
+   "params": [
+    {
+     "name": "cmd",
+     "def": "getToken",
+     "type": "string",
+     "req": true,
+     "en": "getToken（首次登录换 token） / refreshToken（续期）",
+     "desc": "操作类型"
+    },
+    {
+     "name": "code",
+     "def": "__AUTH_CODE__",
+     "type": "string",
+     "req": false,
+     "en": "code-XXXXXXXXXXXX",
+     "desc": "扫码成功后轮询响应里的 encryptString（cmd=getToken 时必填）"
+    },
+    {
+     "name": "refresh_token",
+     "def": null,
+     "type": "string",
+     "req": false,
+     "en": "",
+     "desc": "刷新令牌（cmd=refreshToken 时必填）",
      "optional": true
     }
    ]

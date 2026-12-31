@@ -33,7 +33,8 @@ def is_sensitive(key):
 
 
 # 无登录凭证（无任何环境变量）也能拿到数据的接口（实测清单，见 README / 本地测试台）
-ANON_APIS = set("""music.qqmusicCar.HomePageSvr/GetNavTabConf
+ANON_APIS = set("""opi:fcg_music_custom_sdk_get_qr_code.fcg
+music.qqmusicCar.HomePageSvr/GetNavTabConf
 music.qqmusicCar.HomePageSvr/GetRecmPageConfV3
 music.qqmusicCar.AdvertConfSvr/GetAdvertConf
 music.qqmusicCar.MinePageSvr/GetMineConfV3
@@ -112,6 +113,17 @@ SUPPLEMENT_APIS = [
     ("opi:fcg_music_get_scene_songlist_category.fcg", "GET", "opi-get",
      [], ["data", "group_list"], 0,
      "场景歌单分类：心情等（实测匿名 ret=0）"),
+    # ── 扫码登录流程（2026-12-31 实测抓取，签名算法与全站一致，均可复现）──
+    ("opi:fcg_music_custom_sdk_get_qr_code.fcg", "GET", "opi-get",
+     ["qqmusic_dev_name", "qqmusic_package_name", "qqmusic_encrypt_auth", "qqmusic_qrcode_type"],
+     ["sdk_qr_code", "auth_code", "wx_qrcode_image"], 0,
+     "生成扫码登录二维码（实测匿名 ret=0，返回 sdk_qr_code 授权链接 + auth_code 轮询凭证）"),
+    ("opi:fcg_music_custom_qrcode_auth_poll.fcg", "GET", "opi-get",
+     ["qqmusic_openid_authCode"], ["ret", "msg", "encryptString"], -11,
+     "扫码状态轮询（实测：未扫码 ret=-11 pls scan qrcode first. / 已扫码 ret=-11 wait user auth / 成功 ret=0 返回 encryptString=code-…）"),
+    ("opi:fcg_music_oauth_get_accesstoken.fcg/getToken", "GET", "opi-get",
+     ["cmd", "code"], ["encryptString"], 0,
+     "用扫码得到的 code 换 access_token（cmd=getToken&code=code-…；日常续期用 cmd=refreshToken）"),
 ]
 
 
@@ -525,6 +537,11 @@ def main():
         ("推荐 → 经典专区（经典推荐+至臻专辑）", "opi:GetPremiumAlbumList（标签+专辑）、opi:GetAlgorithmPlConf(placeholder=aiPlayList)", "pageIndex/pageSize/order", "开放平台 POST", "已实测 PASS"),
         ("经典专区 → 至臻专辑 分类标签（奖项/年代/语种/流派）", "opi:GetPremiumAlbumList 返回的 tags（4 组：奖项25项/年代8项/语种7项/流派27项，格式 tagId:tagName / subTags[].tagId）", "pageIndex=0&pageSize=20&order=0", "开放平台 POST", "已实测 PASS"),
         ("经典专区 → 至臻专辑 按所选标签筛选专辑列表", "opi:GetPremiumAlbumList 传 tags 数组，元素格式「分类id:子标签id」如 [\"6:11\"]（格莱美）/ [\"6:11\",\"53:919\"]（格莱美+00年代）/ [\"53:920\"]（10年代）", "pageIndex&pageSize&order(0默认/1最新/2最热)&tags", "开放平台 POST", "已实测 PASS"),
+        ("登录 → 生成扫码二维码", "opi:fcg_music_custom_sdk_get_qr_code.fcg", "qqmusic_qrcode_type=universal&qqmusic_encrypt_auth={\"response_type\":\"code\",\"callbackUrl\":\"https://y.qq.com\"}", "开放平台 GET（匿名）", "已实测 ret=0 返回 sdk_qr_code+auth_code"),
+        ("登录 → 扫码状态轮询", "opi:fcg_music_custom_qrcode_auth_poll.fcg", "qqmusic_openid_authCode=<生成二维码返回的 auth_code>", "开放平台 GET（匿名）", "已实测：未扫码 -11 / 已扫码 wait user auth / 成功 ret=0 返回 code-…"),
+        ("登录 → code 换 token", "opi:fcg_music_oauth_get_accesstoken.fcg（cmd=getToken&code=code-…）", "cmd=getToken&code=<轮询返回的 encryptString>", "开放平台 GET（匿名）", "已实测 ret=0 返回 encryptString 加密 token 包"),
+        ("登录 → 用户资料（昵称/头像/VIP）", "opi:fcg_music_rpc_green_vip_info.fcg", "need_acct_info=1（需登录态）", "开放平台 GET", "已实测 ret=0，返回 nick_name / head_img_url 及各 VIP 标记"),
+        ("退出登录", "车机通道 car.y.qq.com/cgi-bin/musics.fcg（m1 加密，清本地登录态）", "", "车机 musics.fcg", "已实测退出后 GetMineConfV3 的 show_sku_type 归 0、会员信息清空"),
         ("推荐 → 分类歌单（全部歌单分类）", "opi:fcg_music_custom_get_songlist_meta.fcg(cmd=1 全部分类 / cmd=2 分类下歌单)；opi:GetSquareTab；opi:fcg_music_custom_get_songlist_square.fcg", "category_id=100823/59…&cmd=1/2&size&page", "开放平台 GET/POST", "已实测 PASS"),
         ("歌手 → 歌手列表/分类", "opi:fcg_music_custom_get_singer_list.fcg（area 地区/genre 流派/index 首字母/type/page_num）", "area=-100&genre=-100&index=hot&type=-100", "开放平台 GET", "已实测 PASS"),
         ("歌手 → 歌手详情（歌曲列表）", "opi:fcg_music_custom_get_singer_info.fcg（songlist/song_sum/fav_state）、opi:GetSingerSecondPageTopFromOPI", "singer_mid=0025NhlN2yWrP4&num_per_page=100", "开放平台 GET/POST", "已实测 PASS"),

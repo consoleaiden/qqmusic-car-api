@@ -83,7 +83,30 @@ pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-
 .pbtn.add{border-color:rgba(63,185,80,.5);color:var(--ok)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
-@media (max-width:820px){main{flex-direction:column}aside{width:100%;height:42vh;border-right:none;border-bottom:1px solid var(--line)}.work{max-height:none}}
+/* 登录 */
+.loginbox{display:flex;align-items:center;gap:8px}
+.lcbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;font-size:12px}
+.lcbtn:hover{border-color:var(--accent)}
+.lcbtn img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#eee}
+.lcbtn .av{width:22px;height:22px;border-radius:50%;background:#e8eaf0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.loginmodal{display:none;position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:60;align-items:center;justify-content:center}
+.loginmodal.on{display:flex}
+.loginpanel{background:#fff;border-radius:14px;width:min(720px,94vw);box-shadow:0 18px 60px rgba(0,0,0,.28);overflow:hidden}
+.lmhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.lmhead .close{cursor:pointer;font-size:20px;line-height:1;color:#888;padding:0 4px}
+.lmhead .close:hover{color:#e33}
+.lmbody{display:flex;gap:18px;padding:16px}
+.lmleft{width:200px;flex:0 0 auto;text-align:center}
+.qrwrap{width:180px;height:180px;margin:0 auto;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fafbfc;overflow:hidden}
+.qrwrap img{width:100%;height:100%;object-fit:contain}
+.qrhint{font-size:12px;color:#9aa3ae}
+.qrstate{font-size:12px;margin:8px 0;min-height:18px;color:#556}
+.lmright{flex:1;min-width:0}
+.lmtip{font-size:12px;color:#666;margin:2px 0 6px;font-weight:600}
+.lmtxt{font-size:11px;color:#889;word-break:break-all;margin:4px 0 12px;line-height:1.5}
+.row2{display:flex;gap:8px;margin-bottom:8px}
+.row2 input{flex:1;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+@media (max-width:820px){main{flex-direction:column}aside{width:100%;height:42vh;border-right:none;border-bottom:1px solid var(--line)}.work{max-height:none}.lmbody{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -91,9 +114,35 @@ pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-
   <h1>QQ 音乐车机版 · API 本地测试台</h1>
   <span class="sub" id="hdrSub">加载中…</span>
   <div class="grow"></div>
+  <div class="loginbox" id="loginBox"></div>
   <button class="sm" id="btnAnonTest" title="只跑无环境依赖（匿名）接口">匿名自测</button>
-  <button class="sm" id="btnAllTest" title="真打全部接口（含需登录的，会失败）">全量自测</button>
+  <button class="sm" id="btnAllTest" title="真打全部接口（含需登录的，登录后可用）">全量自测</button>
 </header>
+<div class="loginmodal" id="loginModal">
+  <div class="loginpanel">
+    <div class="lmhead">
+      <b>扫码登录（车机版账号）</b>
+      <span class="close" id="btnLoginClose">×</span>
+    </div>
+    <div class="lmbody">
+      <div class="lmleft">
+        <div class="qrwrap" id="qrWrap"><div class="qrhint">点「生成二维码」</div></div>
+        <div class="qrstate" id="qrState"></div>
+        <button class="primary" id="btnGenQr">生成二维码</button>
+      </div>
+      <div class="lmright">
+        <div class="lmtip">方式一：扫码登录（真·登录流程：生成二维码 → 手机扫码 → 确认）</div>
+        <div class="lmtxt" id="qrUrl"></div>
+        <div class="lmtip">方式二：从已登录的模拟器读取凭证（需 adb 可读 App 私有目录）</div>
+        <div class="row2">
+          <input id="devId" placeholder="设备 ID（留空自动选第一个，如 127.0.0.1:16448）" />
+          <button class="sm" id="btnFromDevice">读取设备凭证</button>
+        </div>
+        <div class="lmtxt" id="devMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
 <main>
   <aside>
     <div class="tools">
@@ -139,14 +188,142 @@ let ALL = [], CUR = null, CUR_TAB = 'resp', LAST = null;
 
 function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1800); }
 
+/* ───────── 登录 ───────── */
+let LOGIN_SESSION = { loggedIn:false };
+let QR_TIMER = null, QR_AUTHCODE = null;
+
+async function refreshLogin(){
+  try{
+    const r = await fetch('/api/login/status'); const d = await r.json();
+    LOGIN_SESSION = d.session || { loggedIn:false };
+    renderLoginBox();
+  }catch(e){ /* 忽略 */ }
+}
+
+function renderLoginBox(){
+  const box = $('loginBox');
+  if (LOGIN_SESSION.loggedIn){
+    const av = LOGIN_SESSION.avatar
+      ? `<img src="${esc(LOGIN_SESSION.avatar)}" alt="">`
+      : `<div class="av">${esc((LOGIN_SESSION.nick||'U').slice(0,1))}</div>`;
+    box.innerHTML = `<button class="lcbtn" id="btnLogin" title="已登录：${esc(LOGIN_SESSION.nick||'')}｜点击管理登录态">
+      ${av}<span>${esc(LOGIN_SESSION.nick || '已登录')}</span></button>`;
+  } else {
+    box.innerHTML = `<button class="lcbtn" id="btnLogin" title="扫码登录后可测试需登录接口">
+      <div class="av">登</div><span>扫码登录</span></button>`;
+  }
+  $('btnLogin').onclick = openLogin;
+}
+
+async function openLogin(){
+  $('loginModal').classList.add('on');
+  await refreshLogin();   // 先拉一次最新登录态，避免刚启动时误判为未登录
+  if (LOGIN_SESSION.loggedIn){
+    $('qrWrap').innerHTML = LOGIN_SESSION.avatar ? `<img src="${esc(LOGIN_SESSION.avatar)}">` : '<div class="qrhint">已登录</div>';
+    $('qrState').innerHTML = `已登录为 <b>${esc(LOGIN_SESSION.nick||'-')}</b>（${esc(LOGIN_SESSION.source||'')}）<br><a href="#" id="btnLogout" style="color:#e33">退出登录</a>`;
+    const lo = $('btnLogout'); if (lo) lo.onclick = logout;
+    $('btnGenQr').textContent = '重新扫码登录';
+  }
+}
+
+async function logout(){
+  await fetch('/api/login/logout', {method:'POST'});
+  stopPoll(); LOGIN_SESSION = { loggedIn:false };
+  $('qrWrap').innerHTML = '<div class="qrhint">已退出登录</div>';
+  $('qrState').textContent = '';
+  $('btnGenQr').textContent = '生成二维码';
+  await refreshLogin(); toast('已退出登录');
+}
+
+function stopPoll(){ if (QR_TIMER){ clearInterval(QR_TIMER); QR_TIMER=null; } }
+
+// 用 canvas 画二维码（不引外部库）：调用后端返回的 qrUrl 太长，这里改用在线渲染不放外链，
+// 实际做法是把 qrUrl 交给用户手机扫描或显示原文；为离线可用，用简易 QR 渲染不可靠，
+// 因此这里直接展示授权链接，并提示可用任意二维码工具生成。
+async function genQr(){
+  stopPoll();
+  $('qrState').textContent = '生成中…';
+  const r = await fetch('/api/login/qrcode', {method:'POST'}); const d = await r.json();
+  if (!d.ok){ $('qrState').innerHTML = `<span style="color:#e33">${esc(d.msg||'生成失败')}</span>`; return; }
+  QR_AUTHCODE = d.authCode;
+  $('qrWrap').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(d.qrUrl)}" alt="二维码"
+      onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'qrhint',textContent:'二维码图片加载失败，请手动用链接生成'}))">`;
+  $('qrUrl').textContent = d.qrUrl;
+  $('qrState').textContent = '等待扫码…';
+  QR_TIMER = setInterval(pollQr, 1200);
+}
+
+async function pollQr(){
+  if (!QR_AUTHCODE) return stopPoll();
+  let d;
+  try{
+    const r = await fetch('/api/login/poll', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({authCode:QR_AUTHCODE})});
+    d = await r.json();
+  }catch(e){ return; }
+  if (d.state === 'waiting_scan'){ $('qrState').textContent = '等待扫码…'; }
+  else if (d.state === 'waiting_confirm'){ $('qrState').innerHTML = '<b style="color:#1a8f4a">已扫码，请在手机上确认登录</b>'; }
+  else if (d.state === 'authorized'){
+    stopPoll();
+    $('qrState').innerHTML = '<b style="color:#1a8f4a">扫码成功，正在获取登录态…</b>';
+    await finishLogin();
+  } else if (d.state === 'error'){
+    stopPoll(); $('qrState').innerHTML = `<span style="color:#e33">${esc(d.msg||'轮询失败')}</span>`;
+  }
+}
+
+async function finishLogin(){
+  // 二维码授权成功后，手机上确认的那一刻 App 会把新 token 落到 files/mmkv，
+  // 等 1.5s 再读设备凭证即可拿到刚登录的 token。
+  $('qrState').innerHTML = '<b style="color:#1a8f4a">授权成功，正在同步登录态…</b>';
+  const dev = $('devId').value.trim();
+  for (let i = 0; i < 4; i++){
+    await new Promise(s=>setTimeout(s, i === 0 ? 1500 : 1200));
+    let d;
+    try{
+      const r = await fetch('/api/login/from-device', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deviceId:dev||undefined})});
+      d = await r.json();
+    }catch(e){ continue; }
+    if (d.ok && d.verify && d.verify.ok){
+      LOGIN_SESSION = d.session; renderLoginBox();
+      $('qrState').innerHTML = `<b style="color:#1a8f4a">登录成功：${esc(d.session.nick||'')}</b>`;
+      $('devMsg').textContent = `设备 ${d.device}｜昵称 ${d.verify.nick}｜token ${d.session.accessToken}`;
+      toast('登录成功，需登录接口现在可测');
+      setTimeout(()=>$('loginModal').classList.remove('on'), 1200);
+      return;
+    }
+    $('devMsg').textContent = `同步中…（${i+1}/4）${d && d.msg ? d.msg : ''}`;
+  }
+  $('qrState').innerHTML = '<span style="color:#e88a00">已授权，但未能自动读取到 token</span>';
+  $('devMsg').innerHTML = '请确认模拟器已 <code>adb root</code>，再点右侧「读取设备凭证」';
+}
+
+async function fromDevice(){
+  const dev = $('devId').value.trim();
+  $('devMsg').textContent = '读取中…';
+  const r = await fetch('/api/login/from-device', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deviceId:dev||undefined})});
+  const d = await r.json();
+  if (!d.ok){ $('devMsg').innerHTML = `<span style="color:#e33">${esc(d.msg||'读取失败')}</span>`; return; }
+  LOGIN_SESSION = d.session; renderLoginBox();
+  $('devMsg').innerHTML = `设备 ${esc(d.device)}｜昵称 <b>${esc((d.verify&&d.verify.nick)||'')}</b>｜token ${esc(d.session.accessToken)}`;
+  $('qrWrap').innerHTML = d.session.avatar ? `<img src="${esc(d.session.avatar)}">` : '<div class="qrhint">已登录</div>';
+  $('qrState').innerHTML = `<b style="color:#1a8f4a">登录成功</b>`;
+  toast('已载入登录态');
+}
+
 async function boot(){
   const r = await fetch('/api/apis'); const d = await r.json();
   ALL = d.items;
   $('hdrSub').textContent = `${d.total} 个接口 · ${d.anonCount} 个匿名可测（无需任何环境变量）`;
   renderFilters(d.channels);
   renderList();
+  refreshLogin();
+  $('btnLoginClose').onclick = ()=>{ stopPoll(); $('loginModal').classList.remove('on'); };
+  $('btnGenQr').onclick = genQr;
+  $('btnFromDevice').onclick = fromDevice;
   const q = new URLSearchParams(location.search);
   if (q.get('api')) select(q.get('api'));
+  if (q.get('login') === '1') openLogin();
+  if (q.get('autoqr') === '1') setTimeout(genQr, 600);
 }
 let FILTER = { ch: '', anon: false, kw: '' };
 function renderFilters(channels){

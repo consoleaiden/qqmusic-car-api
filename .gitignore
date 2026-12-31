@@ -6,6 +6,7 @@ Thumbs.db
 
 # 凭证 / 抓包原始数据：绝不提交
 .env
+data/session.json
 .env.*
 *_env*.json
 apk-car/
