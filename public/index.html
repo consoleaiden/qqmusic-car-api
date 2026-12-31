@@ -501,12 +501,14 @@ async function selftest(onlyAnon){
   const list = ALL.filter(x=>!onlyAnon || x.anon);
   $('status').innerHTML='自测中…';
   const r = await fetch(`/api/selftest?anon=${onlyAnon?1:0}`); const d = await r.json();
-  const bad = d.results.filter(x=>!x.ok);
-  $('status').innerHTML = `<span class="badge b-ok">PASS ${d.pass}</span> <span class="badge b-bad">FAIL ${d.fail}</span> / ${d.total}`;
-  const rows = d.results.map(x=>`<tr><td>${x.ok?'<span class=badge b-ok>PASS</span>':'<span class=badge b-bad>FAIL</span>'}</td>
+  const bad = d.results.filter(x=>!x.ok && !x.skip);
+  const skips = d.results.filter(x=>!x.ok && x.skip);
+  $('status').innerHTML = `<span class="badge b-ok">PASS ${d.pass}</span> <span class="badge b-bad">FAIL ${d.fail}</span> <span class="badge">SKIP ${d.skip??skips.length}</span> / ${d.total}`;
+  const tagOf = x => x.ok ? '<span class=badge b-ok>PASS</span>' : (x.skip ? '<span class=badge>SKIP</span>' : '<span class=badge b-bad>FAIL</span>');
+  const rows = d.results.map(x=>`<tr><td>${tagOf(x)}</td>
     <td style="font-family:var(--mono);font-size:11.5px">${esc(x.api)}</td><td>${x.ms??''}ms</td>
-    <td style="color:var(--tx2)">${esc(x.ok?'':((x.detail&&x.detail.msg)||x.error||''))}</td></tr>`).join('');
-  $('paneResp').innerHTML=`<div class="msg ${bad.length?'warn':'good'}">自测完成：PASS ${d.pass} / FAIL ${d.fail} / 共 ${d.total}（${onlyAnon?'仅匿名可测接口':'全量，含需登录接口'}）</div>
+    <td style="color:var(--tx2)">${esc(x.ok?'':(x.reason||(x.detail&&x.detail.msg)||x.error||''))}</td></tr>`).join('');
+  $('paneResp').innerHTML=`<div class="msg ${bad.length?'warn':'good'}">自测完成：PASS ${d.pass} / FAIL ${d.fail} / SKIP ${d.skip??skips.length} / 共 ${d.total}（${onlyAnon?'仅匿名可测接口':'全量，含需登录接口'}）${skips.length?'　·　SKIP 为前置条件未满足或已达目标状态，非接口故障':''}</div>
     <table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="color:var(--tx2);text-align:left"><th>结果</th><th>接口</th><th>耗时</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>`;
   $('panePretty').innerHTML=''; $('paneReq').innerHTML=''; setTab('resp');
 }

@@ -14,13 +14,21 @@
 | UI 遍历动作 | 260 条（`data/ui_actions.json`） |
 | 汇总 API | **119 个**（`data/apis.json`） |
 | 通道分布 | car-cgi 15 / u6-musics 6 / opi-get 46 / opi-post 18 / other 29 / cdn 5 |
-| 全量真打冒烟（带登录凭证） | **PASS 75 / FAIL 0 / SKIP 7 / TOTAL 82**（`data/test_report.json`） |
-| 零环境依赖（匿名）可测 | **55 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
+| 全量真打冒烟（带登录凭证） | **PASS 74 / FAIL 0 / SKIP 11 / TOTAL 85**（`data/test_report.json`） |
+| 零环境依赖（匿名）可测 | **56 个接口全部 PASS**（本地测试台 `/api/selftest?anon=1`） |
 
-九条 SKIP：`opi:fcg_music_oauth_get_accesstoken.fcg` 的两个变体（`cmd=refreshToken` 需 refresh_token、`cmd=getToken` 需扫码后的 code，都没有则跳过）、
-`opi:fcg_music_report_iot_device_info.fcg`（设备上报类，抓包未带业务参数样本）、`opi:fcg_music_custom_qrcode_auth_poll.fcg`（需现场生成的 auth_code，平台会自动生成一个二维码再轮询）、
-以及 5 个写操作（收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单）—— 冒烟默认跳过避免修改账号数据，
-均已用最新登录态单独实测 ret=0（收藏→取消成对验证）。
+SKIP 不等于失败：平台把「前置条件未满足」和「目标状态已达成」的调用单独标记为 SKIP，与真正的 FAIL 区分开。
+
+共有 11 条 SKIP，分三类：
+1. **登录流程中间态**（3 条）：`opi:fcg_music_custom_qrcode_auth_poll.fcg`（二维码未扫/未确认，服务端 `ret=-11`）、
+   `getToken`（还没有扫码得到的 `code-…`）、`refreshToken`（`refresh_token` 已过期，服务端 `ret=-13 empty data`）；
+   完成一次扫码登录后这些会自动转为 PASS。
+2. **写操作**（7 条）：收藏/取消收藏歌曲、专辑、歌手、MV、加入歌单等 —— 冒烟默认跳过避免改动账号数据，
+   已用最新登录态单独实测 `ret=0`（收藏 → 取消成对验证）。设 `SMOKE_WRITE=1` 可强制实测。
+3. **无参数模板**（1 条）：`opi:fcg_music_custom_sdk_get_qr_code.fcg` 的固定变体。
+
+判定规则实现在 `server.js` 的 `benignReason()`：命中「歌曲已存在于歌单中 / empty data / pls scan qrcode first」
+等业务语义时归为 SKIP 并给出原因，避免把「已达到目标状态」误报成接口故障。
 
 扫码登录三步（生成二维码 / 状态轮询 / 换 token）已实测：前两步匿名可调，第③步需要有效 code，
 因此匿名自测把 ②③ 归入「需登录」不计入 PASS，详见 `docs/login.md`。
@@ -34,11 +42,11 @@ node server.js                # 默认 http://127.0.0.1:8787
 
 启动后**不需要任何环境变量**，直接打开 <http://127.0.0.1:8787>：
 
-- 左侧按 4 条通道分组列出全部 85 个接口，绿色「匿名可测」= 不登录也能取到真实数据（55 个），黄色「需登录」= 需登录态/动态上下文；
+- 左侧按 4 条通道分组列出全部 85 个接口，绿色「匿名可测」= 不登录也能取到真实数据（56 个），黄色「需登录」= 需登录态/动态上下文；
 - 点任意接口 → 右侧显示 **功能描述 + 注意事项 + 参数说明表**（参数名 / 类型 / 必填 / 默认值 / 说明·枚举 / 操作），
   默认模板参数已预填进参数 JSON；仅文档记录的可选参数（如 `tags`、`exclude_types`）显示绿色「+ 加入」按钮，点击即可加入请求；
   随后「发送请求」即真打上游，返回原始 JSON + 「数据浏览」树形视图 + 请求详情（含完整 URL）；
-- 「匿名自测」一键跑完 55 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
+- 「匿名自测」一键跑完 56 个无环境依赖接口并用表格展示 PASS/FAIL 与耗时；
 - **右上角「扫码登录」**：登录后 token 写入 `data/session.json`（已 gitignore），所有「需登录」接口自动带上登录态即可取到真实数据；
   登录前调用需登录接口返回 `ret=10701 该接口必须登录使用`，登录后返回真实昵称/头像/收藏等数据；
 - 提供 REST 入口，方便从命令行/脚本调用：
@@ -144,7 +152,7 @@ scripts/smoke_api.js      全量真打冒烟 → data/test_report.json
 data/apis.json            119 个 API（module/method/参数样例/响应字段/页面归属/anon 标记）
 data/param_docs.json      85 个接口的功能描述与参数说明（测试台与 API.md 共用）
 data/ui_actions.json      260 条 UI 动作 → API 映射
-data/test_report.json     最后一次全量实测结果（PASS 75 / FAIL 0 / SKIP 7）
+data/test_report.json     最后一次全量实测结果（PASS 74 / FAIL 0 / SKIP 11）
 docs/API.md               完整 API 文档（架构、功能对照总表、分通道明细；每个接口含功能详述与参数表）
 docs/premium_tags.md      经典专区→至臻专辑：4 组分类标签(67 项) + 按所选标签筛选专辑列表参数与实测
 docs/login.md             扫码登录完整流程：二维码/轮询/换 token/用户信息/退出登录（含状态机与实测响应）

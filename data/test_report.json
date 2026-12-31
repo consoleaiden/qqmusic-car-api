@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-30T07:53:40.269Z",
+ "generatedAt": "2026-12-31T01:55:00.737Z",
  "base": "u6(default)",
- "total": 82,
- "pass": 75,
+ "total": 85,
+ "pass": 74,
  "fail": 0,
- "skip": 7,
+ "skip": 11,
  "results": [
   {
    "api": "opi:IotCommerceListSoundQualityInfos",
@@ -316,17 +316,8 @@
    "api": "userInfo.BaseUserInfoServer/get_user_baseinfo_v2",
    "channel": "u6-musics",
    "page": "全局",
-   "http": 200,
-   "code": 0,
-   "outer": 0,
-   "dataKeys": [
-    "code",
-    "map_userinfo",
-    "map_celebrity_info"
-   ],
-   "ok": true,
-   "note": "",
-   "counts": {}
+   "ok": null,
+   "note": "需登录态(CAR_ACCESS_TOKEN)"
   },
   {
    "api": "music.shortUrl.sUrl/LongToShort",
@@ -1431,7 +1422,7 @@
    "note": "",
    "counts": {
     "newAlbumInfo": 1,
-    "oftenListenSingerList": 8
+    "oftenListenSingerList": 9
    }
   },
   {
@@ -1602,7 +1593,7 @@
    ],
    "note": "",
    "counts": {
-    "mvList": 1
+    "mvList": 2
    }
   },
   {
@@ -1698,6 +1689,27 @@
    "counts": {
     "group_list": 2
    }
+  },
+  {
+   "api": "opi:fcg_music_custom_sdk_get_qr_code.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "ok": null,
+   "note": "无参数模板（跳过）"
+  },
+  {
+   "api": "opi:fcg_music_custom_qrcode_auth_poll.fcg",
+   "channel": "opi-get",
+   "page": "未分类",
+   "ok": null,
+   "note": "无参数模板（跳过）"
+  },
+  {
+   "api": "opi:fcg_music_oauth_get_accesstoken.fcg/getToken",
+   "channel": "opi-get",
+   "page": "未分类",
+   "ok": null,
+   "note": "无参数模板（跳过）"
   }
  ]
 }

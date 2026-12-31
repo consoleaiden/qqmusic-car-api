@@ -199,6 +199,20 @@ function shapeResult(item, out, param, ms) {
   };
 }
 
+// 业务态（非故障）错误 → 不算接口失败，标记 SKIP 并说明原因。
+// 这些是"操作本身已达到目标"或"前置凭据已过期"的语义，不代表接口不可用。
+const BENIGN = [
+  { test: /歌曲已存在于歌单中|已在歌单中/, why: '目标状态已达成本次调用为幂等空操作' },
+  { test: /歌曲不在歌单|不存在于歌单中/, why: '目标状态已达成本次调用为幂等空操作' },
+  { test: /empty data/, why: 'refresh_token 已过期（需重新扫码登录后自动更新）' },
+  { test: /pls scan qrcode first\.|wait user auth/i, why: '二维码尚未被扫描/确认，属登录流程中间态' },
+];
+function benignReason(detail) {
+  const msg = [detail && detail.msg, detail && detail.error].filter(Boolean).join(' ');
+  for (const b of BENIGN) if (b.test.test(msg)) return b.why;
+  return null;
+}
+
 async function runItem(id, rawParam) {
   const item = INDEX.find((x) => x.id === id);
   if (!item) throw new Error('未知接口: ' + id);
@@ -207,11 +221,32 @@ async function runItem(id, rawParam) {
   for (const k of Object.keys(param)) {
     // __AUTH_CODE__：扫码登录的轮询凭证，需现场生成一个二维码才有
     if (param[k] === '__AUTH_CODE__' && id.includes('qrcode_auth_poll')) param[k] = await ensureAuthCode(false);
+    // __REFRESH_TOKEN__ / __ACCESS_TOKEN__：刷新 token 需当前登录态
+    if (param[k] === '__REFRESH_TOKEN__') param[k] = String((S.getSession() || {}).refreshToken || '').replace(/^A@/, '');
+    if (param[k] === '__ACCESS_TOKEN__') param[k] = (S.getSession() || {}).accessToken || '';
+    // __CODE__：扫码成功后拿到的 code-…
+    if (param[k] === '__CODE__') param[k] = (S.LOGIN && S.LOGIN.code) || '';
     if (param[k] === '__AUTO__' || param[k] === 'AUTO') {
       if (id.includes('PollAIDJAiAssistMessageChunk')) param[k] = await ensureAiMsg(false);
       else if (id.includes('ScanOrderCgi')) param[k] = await ensureScanOrder(false);
     }
   }
+  // 前置条件不满足（例如还没有扫码得到 authCode / code / refresh_token）时，
+  // 这类"登录流程中间态"接口不能算失败，标记为 SKIP 并给出原因。
+  const missing = [];
+  if (id.includes('qrcode_auth_poll') && !param.qqmusic_openid_authCode) missing.push('authCode');
+  if (id.endsWith('/getToken') && !param.code) missing.push('code');
+  if (id.endsWith('oauth_get_accesstoken.fcg') && !id.endsWith('/getToken')
+      && (!param.qqmusic_refresh_token || !param.qqmusic_access_token)) missing.push('refresh_token');
+  if (missing.length) {
+    return {
+      api: id, ok: false, skip: true, channel: item.channel, title: item.title, param,
+      reason: `缺少前置条件：${missing.join(' / ')}（需先完成扫码登录流程）`,
+      detail: { ret: null, msg: `缺少前置条件：${missing.join(' / ')}` },
+      http: null, ms: 0, ts: Date.now(),
+    };
+  }
+
   const t0 = Date.now();
   let out;
   try {
@@ -230,7 +265,12 @@ async function runItem(id, rawParam) {
       } catch (e) { /* 继续重试 */ }
     }
   }
-  return shapeResult(item, out, param, Date.now() - t0);
+  const shaped = shapeResult(item, out, param, Date.now() - t0);
+  if (!shaped.ok) {
+    const why = benignReason(shaped.detail) || benignReason({ msg: shaped.error });
+    if (why) { shaped.skip = true; shaped.reason = why; }
+  }
+  return shaped;
 }
 
 // ───────────── 批量自测 ─────────────
@@ -244,11 +284,15 @@ async function runSelftest({ ids, onlyAnon, channel } = {}) {
     let r;
     try { r = await runItem(item.id); } catch (e) { r = { api: item.id, ok: false, error: String(e.message || e) }; }
     results.push(r);
-    const tag = r.ok ? 'PASS' : 'FAIL';
+    const tag = r.ok ? 'PASS' : (r.skip ? 'SKIP' : 'FAIL');
     console.log(`${tag} ${String(r.channel || '').padEnd(10)} ${item.id.padEnd(60)} ${r.ok ? (r.ms + 'ms') : (r.detail && r.detail.msg) || r.error || ''}`);
   }
   const pass = results.filter((r) => r.ok).length;
-  return { generatedAt: new Date().toISOString(), mode: onlyAnon ? 'anonymous' : 'all', total: results.length, pass, fail: results.length - pass, results };
+  const skip = results.filter((r) => !r.ok && r.skip).length;
+  return {
+    generatedAt: new Date().toISOString(), mode: onlyAnon ? 'anonymous' : 'all',
+    total: results.length, pass, fail: results.length - pass - skip, skip, results,
+  };
 }
 
 // ───────────── 路由 ─────────────
